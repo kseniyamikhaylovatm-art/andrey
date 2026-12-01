@@ -79,13 +79,44 @@ export function createApp(store:Store) {
   app.use('/api',(req,res,next)=>{const principal=access.principal(req);if(!principal){res.status(401).json({error:'Войдите по личному коду доступа.'});return;}res.locals.principal=principal;next();});
   app.post('/api/logout',(_req,res)=>{res.setHeader('Set-Cookie','mi_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0');res.json({ok:true});});
   const teacherOnly:express.RequestHandler=(_req,res,next)=>{if((res.locals.principal as Principal).role!=='teacher'){res.status(403).json({error:'Это действие доступно только преподавателю.'});return;}next();};
+  const colleagueId=(res:express.Response)=>{
+    const principal=res.locals.principal as Principal;
+    return principal.role==='teacher'?principal.colleagueId??null:null;
+  };
+  const ownerOnly:express.RequestHandler=(req,res,next)=>teacherOnly(req,res,()=>{
+    if(colleagueId(res)){res.status(403).json({error:'Это действие доступно только владельцу сайта.'});return;}
+    next();
+  });
+  app.use('/api/colleagues',ownerOnly);
+  app.get('/api/colleagues',(_req,res)=>res.json({colleagues:store.listColleagues()}));
+  app.post('/api/colleagues',(req,res)=>{
+    const {name}=z.object({name:z.string().trim().min(1).max(120)}).parse(req.body);
+    res.status(201).json(store.createColleague(name));
+  });
+  app.delete('/api/colleagues/:id',(req,res)=>{
+    if(!store.revokeColleague(req.params.id))throw new AppError(404,'Доступ не найден.');
+    res.json({ok:true});
+  });
   app.use('/api/students',teacherOnly);
-  app.get('/api/students',(req,res)=>{const archived=z.enum(['true','false']).optional().parse(req.query.archived);res.json({students:store.listStudents(archived==='true')});});
+  app.param('studentId',(_req,res,next,id)=>{
+    const owner=colleagueId(res);
+    if(owner&&store.student(id,true)?.colleague_id!==owner){
+      res.status(404).json({error:'Ученик не найден.'});return;
+    }
+    next();
+  });
+  app.get('/api/students',(req,res)=>{
+    const archived=z.enum(['true','false']).optional().parse(req.query.archived);
+    const owner=colleagueId(res);
+    const requested=z.string().regex(/^[a-f0-9]{32}$/).optional().parse(req.query.colleague);
+    if(owner&&requested&&requested!==owner)throw new AppError(404,'Список учеников не найден.');
+    res.json({students:store.listStudents(archived==='true',owner??requested??null)});
+  });
   app.delete('/api/students/:studentId',(req,res)=>{if(!store.archiveStudent(req.params.studentId))throw new AppError(404,'Ученик не найден.');res.json({ok:true});});
   app.post('/api/students/:studentId/restore',(req,res)=>{if(!store.student(req.params.studentId,true)?.archived_at)throw new AppError(404,'Кабинет не найден в архиве.');res.json(store.restoreStudent(req.params.studentId));});
   app.post('/api/students',(req,res)=>{
     const input=z.object({name:z.string().trim().min(1).max(120),level:z.string().trim().min(1).max(80).default('A1'),examples:z.boolean().default(false)}).parse(req.body);
-    res.status(201).json(store.createStudent(input.name,input.level,input.examples));
+    res.status(201).json(store.createStudent(input.name,input.level,input.examples,colleagueId(res)));
   });
   app.post('/api/students/:studentId/code',(req,res)=>{if(!store.student(req.params.studentId))throw new AppError(404,'Ученик не найден.');res.json({code:store.rotateCode(req.params.studentId)});});
   app.patch('/api/students/:studentId',(req,res)=>{if(!store.student(req.params.studentId))throw new AppError(404,'Ученик не найден.');const {name,level,miroBoardUrl}=z.object({name:z.string().trim().min(1).max(120),level:z.enum(['A1','A2','B1','B2','C1','C2']).optional(),miroBoardUrl:miroUrl.optional()}).parse(req.body);store.withStudent(req.params.studentId,()=>store.mutate(state=>{store.renameStudent(req.params.studentId,name);if(level)state.plan.level=level;if(miroBoardUrl!==undefined)state.plan.miroBoardUrl=miroBoardUrl;}));res.json(store.profile(req.params.studentId));});
@@ -95,7 +126,12 @@ export function createApp(store:Store) {
     if(selected!==undefined&&typeof selected!=='string'){res.status(400).json({error:'Выберите кабинет ученика.'});return;}
     if(principal.role==='student'&&selected&&selected!==principal.studentId){res.status(403).json({error:'Доступ к другому кабинету закрыт.'});return;}
     const studentId=principal.role==='student'?principal.studentId:selected||'legacy';
-    if(!store.student(studentId)){res.status(404).json({error:'Кабинет не найден.'});return;}
+    const student=store.student(studentId);
+    const owner=colleagueId(res);
+    if(owner&&student?.colleague_id!==owner){
+      res.status(404).json({error:'Кабинет не найден.'});return;
+    }
+    if(!student){res.status(404).json({error:'Кабинет не найден.'});return;}
     res.locals.studentId=studentId;
     store.withStudent(studentId,next);
   });
@@ -117,14 +153,14 @@ export function createApp(store:Store) {
   });
   app.put('/api/attendance/schedule',teacherOnly,(req,res)=>res.json(store.mutate(state=>saveAttendanceSchedule(state,store.student(res.locals.studentId)!.name,req.body,new Date(),madridDay(store.student(res.locals.studentId)!.created_at)))));
   app.post('/api/attendance/slots/:date',teacherOnly,(req,res)=>res.json(store.mutate(state=>saveAttendanceSlot(state,store.student(res.locals.studentId)!.name,z.string().parse(req.params.date),req.body,new Date(),madridDay(store.student(res.locals.studentId)!.created_at)))));
-  app.get('/api/state',(_req,res)=>res.json({state:store.read(),meta:{ai:aiReady(),miro:Boolean(process.env.MIRO_ACCESS_TOKEN),protected:access.session(res.locals.principal).protected,verbs:knownVerbs,demo:process.env.DEMO_MODE==='true',role:(res.locals.principal as Principal).role,student:store.profile(res.locals.studentId)}}));
+  app.get('/api/state',(_req,res)=>res.json({state:store.read(),meta:{colleague:Boolean(colleagueId(res)),ai:aiReady(),miro:!colleagueId(res)&&Boolean(process.env.MIRO_ACCESS_TOKEN),protected:access.session(res.locals.principal).protected,verbs:knownVerbs,demo:process.env.DEMO_MODE==='true',role:(res.locals.principal as Principal).role,student:store.profile(res.locals.studentId)}}));
   app.get('/api/export',(_req,res)=>{res.setHeader('Content-Disposition','attachment; filename="mi-espanol-backup.json"');res.json({version:2,exportedAt:new Date().toISOString(),student:store.profile(res.locals.studentId),state:store.read()});});
   app.get('/api/library/books',(req,res)=>{const level=req.query.level===undefined?undefined:readingLevel.parse(req.query.level);res.json({books:library.list(level)});});
-  app.post('/api/library/books',teacherOnly,express.raw({type:'application/pdf',limit:'30mb'}),async(req,res)=>{if(!Buffer.isBuffer(req.body))throw new AppError(400,'Выберите PDF до 30 МБ.');res.status(201).json(await library.add(req.body,req.query));});
+  app.post('/api/library/books',ownerOnly,express.raw({type:'application/pdf',limit:'30mb'}),async(req,res)=>{if(!Buffer.isBuffer(req.body))throw new AppError(400,'Выберите PDF до 30 МБ.');res.status(201).json(await library.add(req.body,req.query));});
   app.get('/api/library/books/:id/pdf',(req,res)=>{const bookId=z.uuid().parse(req.params.id);res.setHeader('Content-Type','application/pdf');res.setHeader('Content-Disposition','inline; filename="book.pdf"');res.send(library.pdf(bookId));});
   app.patch('/api/library/books/:id/progress',(req,res)=>{const bookId=z.uuid().parse(req.params.id),book=library.book(bookId),{page}=z.object({page:z.number().int().min(1).max(book.pages.length)}).strict().parse(req.body);store.mutate(state=>{state.readingProgress??={};state.readingProgress[bookId]={page,updatedAt:new Date().toISOString()};});res.json({ok:true});});
   app.get('/api/library/templates',(_req,res)=>res.json({templates:library.templates()}));
-  app.post('/api/library/templates',teacherOnly,(req,res)=>res.status(201).json(library.addTemplate(req.body)));
+  app.post('/api/library/templates',ownerOnly,(req,res)=>res.status(201).json(library.addTemplate(req.body)));
   app.post('/api/reading/words',(req,res)=>res.json(addReadingWord(store,library,req.body)));
   app.patch('/api/reading/words/:id',(req,res)=>res.json(updateReadingTranslation(store,z.uuid().parse(req.params.id),req.body)));
   app.post('/api/quizlet/start',(req,res)=>{const input=z.object({mode:z.enum(['cards','learn','test']),direction:z.enum(['mixed','es-ru','ru-es']).default('mixed'),topic:z.string().max(4000).optional(),lessonId:z.string().max(100).optional(),limit:z.number().int().min(1).max(50).default(10)}).strict().parse(req.body);const result=quizlet.start(res.locals.studentId,store.read(),input);store.mutate(state=>beginPractice(state,{id:result.id,format:'quizlet',quizletMode:input.mode,direction:input.direction,startedAt:new Date().toISOString(),total:result.totalWords,topic:input.topic,lessonId:input.lessonId}));res.json(result);});
@@ -188,7 +224,7 @@ export function createApp(store:Store) {
   app.put('/api/plan',(req,res)=>{const p=planSchema.parse(req.body);store.mutate(s=>{s.plan=p;});res.json({ok:true});});
   app.post('/api/lessons',teacherOnly,(req,res)=>{const p=lessonInput.parse(req.body);const item={...p,id:id()};store.mutate(s=>{s.lessons.push(item);});res.json(item);});
   app.patch('/api/lessons/:id',teacherOnly,(req,res)=>{const p=lessonInput.partial().parse(req.body);store.mutate(s=>{const lesson=find(s.lessons,z.string().parse(req.params.id));if(p.status)delete lesson.attendanceExcused;Object.assign(lesson,p);});res.json({ok:true});});
-  app.post('/api/miro/text',async(_req,res)=>{const url=store.read().plan.miroBoardUrl;if(!url)throw new AppError(400,'Сначала укажите доску Miro в профиле ученика.');res.json(await readMiroBoard(url,process.env.MIRO_ACCESS_TOKEN||''));});
+  app.post('/api/miro/text',ownerOnly,async(_req,res)=>{const url=store.read().plan.miroBoardUrl;if(!url)throw new AppError(400,'Сначала укажите доску Miro в профиле ученика.');res.json(await readMiroBoard(url,process.env.MIRO_ACCESS_TOKEN||''));});
   app.post('/api/lesson-words/batch',(req,res)=>{const input=lessonWordsInput.parse(req.body);res.json(store.mutate(state=>addLessonWords(state,input)));});
   app.post('/api/lesson-words',(req,res)=>{const input=lessonWordInput.parse(req.body);res.json(store.mutate(state=>addLessonWord(state,input)));});
   app.delete('/api/lessons/:id/words/:cardId',(req,res)=>{store.mutate(state=>{const lesson=find(state.lessons,req.params.id);lesson.cardIds=(lesson.cardIds||[]).filter(key=>key!==req.params.cardId);});res.json({ok:true});});
@@ -196,8 +232,8 @@ export function createApp(store:Store) {
   app.patch('/api/assignments/:id',(req,res)=>{const p=z.object({done:z.boolean()}).parse(req.body);store.mutate(s=>Object.assign(find(s.assignments,req.params.id),p));res.json({ok:true});});
   app.post('/api/diary',(req,res)=>{const p=z.object({text:str,spoke:z.boolean(),avoided:z.boolean()}).parse(req.body);const item={...p,id:id(),date:new Date().toISOString()};store.mutate(s=>s.diary.push(item));res.json(item);});
   const paymentInput=z.object({date,lessons:z.number().int().min(1).max(1000).default(12),note:z.string().trim().max(1000).default('')});
-  app.post('/api/payments',teacherOnly,(req,res)=>{const {requestId,...p}=paymentInput.extend({requestId:z.uuid().optional()}).parse(req.body);store.mutate(s=>{const previous=requestId?s.payments.find(payment=>payment.id===requestId):undefined;if(previous){if(previous.date!==p.date||(previous.lessons??12)!==p.lessons||(previous.note||'')!==p.note)throw new AppError(409,'Эта оплата уже сохранена. Обновите страницу.');return;}s.payments.push({...p,id:requestId||id()});});res.json({ok:true});});
-  app.patch('/api/payments/:id',teacherOnly,(req,res)=>{const p=paymentInput.extend({lessons:z.number().int().min(1).max(1000)}).parse(req.body);store.mutate(s=>Object.assign(find(s.payments,z.string().parse(req.params.id)),p));res.json({ok:true});});
+  app.post('/api/payments',ownerOnly,(req,res)=>{const {requestId,...p}=paymentInput.extend({requestId:z.uuid().optional()}).parse(req.body);store.mutate(s=>{const previous=requestId?s.payments.find(payment=>payment.id===requestId):undefined;if(previous){if(previous.date!==p.date||(previous.lessons??12)!==p.lessons||(previous.note||'')!==p.note)throw new AppError(409,'Эта оплата уже сохранена. Обновите страницу.');return;}s.payments.push({...p,id:requestId||id()});});res.json({ok:true});});
+  app.patch('/api/payments/:id',ownerOnly,(req,res)=>{const p=paymentInput.extend({lessons:z.number().int().min(1).max(1000)}).parse(req.body);store.mutate(s=>Object.assign(find(s.payments,z.string().parse(req.params.id)),p));res.json({ok:true});});
   app.post('/api/audios',(req,res)=>{const p=audioInput.parse(req.body);const item={...p,id:id()};store.mutate(s=>s.audios.push(item));res.json(item);});
   app.post('/api/listening/review',(req,res)=>{
     const p=z.object({audioId:str,answer:str,seconds}).parse(req.body);const a=find(store.read().audios,p.audioId);

@@ -3,7 +3,7 @@ import type {Request,Response} from 'express';
 import type {Store} from './store.js';
 import type {AccessSession} from '../src/types.js';
 
-export type Principal={role:'teacher';tag:string}|{role:'student';studentId:string;revision:number};
+export type Principal={role:'teacher';tag:string;colleagueId?:string}|{role:'student';studentId:string;revision:number};
 const equal=(a:string,b:string)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
 const digest=(value:string)=>createHash('sha256').update(value).digest('hex');
 export function accessControl(store:Store){
@@ -24,6 +24,10 @@ export function accessControl(store:Store){
     try {
       const data=JSON.parse(Buffer.from(payload,'base64url').toString());
       if(data.v!==2||!Number.isFinite(data.exp)||data.exp<=Date.now())return null;
+      if(data.role==='teacher'&&typeof data.colleagueId==='string'){
+        const colleague=store.colleague(data.colleagueId);
+        return colleague?{role:'teacher',tag:'',colleagueId:colleague.id}:null;
+      }
       if(data.role==='teacher'&&teacher&&equal(data.tag||'',owner.tag))return owner;
       if(data.role==='student'&&typeof data.studentId==='string'){
         const student=store.student(data.studentId);
@@ -35,12 +39,13 @@ export function accessControl(store:Store){
   function login(code:unknown):Principal|null {
     if(typeof code!=='string'||code.length>512)return null;
     if(teacher&&equal(digest(code),digest(teacher)))return owner;
+    const colleague=store.findColleagueCode(code);if(colleague)return {role:'teacher',tag:'',colleagueId:colleague.id};
     const student=store.findCode(code);if(student)return {role:'student',studentId:student.id,revision:student.revision};
     const old=store.student('legacy');
     if(legacy&&old&&!old.code_hash&&equal(digest(code),digest(legacy)))return {role:'student',studentId:old.id,revision:old.revision};
     return null;
   }
-  function session(value:Principal|null):AccessSession{return {authenticated:Boolean(value),protected:!openDevelopment,teacherConfigured:Boolean(teacher)||openDevelopment,demo:process.env.DEMO_MODE==='true',...value?{role:value.role,...value.role==='student'?{studentId:value.studentId}:{}}:{}};}
+  function session(value:Principal|null):AccessSession{return {authenticated:Boolean(value),protected:!openDevelopment,teacherConfigured:Boolean(teacher)||openDevelopment,demo:process.env.DEMO_MODE==='true',...value?{role:value.role,...value.role==='student'?{studentId:value.studentId}:{colleague:Boolean(value.colleagueId)}}:{}};}
   function setCookie(res:Response,value:Principal){const payload=Buffer.from(JSON.stringify({...value,v:2,exp:Date.now()+7*86400000})).toString('base64url');res.setHeader('Set-Cookie',`mi_session=${payload}.${signature(payload)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800${production?'; Secure':''}`);}
   return {principal,login,session,setCookie};
 }
