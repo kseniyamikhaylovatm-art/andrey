@@ -131,3 +131,8 @@
   background: #fff0ee;
   border: 1px solid #d8756c;
 }
+
+.phrase-progress .section-heading { flex-wrap: wrap; gap: .75rem; }
+.phrase-progress-groups { display: grid; gap: .5rem; }
+.phrase-progress-groups button { text-align: start; }
+.phrase-progress-groups ul { max-height: 18rem; overflow: auto; overflow-wrap: anywhere; }

@@ -1,3 +1,4 @@
+import {phraseDeck,phraseRatings,phraseSchedule} from '../src/phrase-review.js';
 import {ReadingLibrary,readingLevel,addReadingWord,updateReadingTranslation,translateReadingWords,generateReadingPractice} from './reading.js';
 import {createMonthlyPlan,updateMonthlyPlan,reflectMonthlyPlan} from './monthly-plans.js';
 import {madridDay} from '../src/study-stats.js';
@@ -101,7 +102,7 @@ export function createApp(store:Store) {
   // Enforce permissions on the server, including requests made outside the interface.
   app.use('/api',(req,res,next)=>{
     if((res.locals.principal as Principal).role==='teacher'||['GET','HEAD','OPTIONS'].includes(req.method)){next();return;}
-    const permitted=(req.method==='POST'&&['/quizlet/start','/quizlet/reveal','/quizlet/answer','/quizlet/next','/reading/words','/ai/reading/translate','/ai/reading/practice','/monthly-plans','/anki/start','/anki/answer','/practice/start','/practice/answer','/practice/next','/lingva/start','/lingva/answer','/review','/review/self','/review/choice','/verbs/review','/diary','/listening/review','/ai/speech','/ai/dialog','/ai/listening','/import/pdf','/import/cards/preview','/import/cards/confirm'].includes(req.path))
+    const permitted=(req.method==='POST'&&['/quizlet/start','/quizlet/reveal','/quizlet/answer','/quizlet/next','/reading/words','/ai/reading/translate','/ai/reading/practice','/monthly-plans','/anki/start','/anki/answer','/phrases/review','/practice/start','/practice/answer','/practice/next','/lingva/start','/lingva/answer','/review','/review/self','/review/choice','/verbs/review','/diary','/listening/review','/ai/speech','/ai/dialog','/ai/listening','/import/pdf','/import/cards/preview','/import/cards/confirm'].includes(req.path))
       ||(req.method==='POST'&&/^\/ai\/cards\/[^/]+\/word-example$/.test(req.path))
       ||(req.method==='POST'&&/^\/monthly-plans\/[^/]+\/reflection$/.test(req.path))
       ||(req.method==='PATCH'&&/^\/monthly-plans\/[^/]+$/.test(req.path))
@@ -130,6 +131,21 @@ export function createApp(store:Store) {
   app.post('/api/quizlet/reveal',(req,res)=>{const input=z.object({id:z.uuid(),index:z.number().int().min(0).max(1000)}).strict().parse(req.body);res.json(quizlet.reveal(res.locals.studentId,input.id,input.index));});
   app.post('/api/quizlet/answer',(req,res)=>{const input=z.object({id:z.uuid(),index:z.number().int().min(0).max(1000),value:z.string().trim().min(1).max(4000),seconds}).strict().parse(req.body);res.json(quizlet.answer(res.locals.studentId,input,fn=>store.mutate(fn)));});
   app.post('/api/quizlet/next',(req,res)=>{const input=z.object({id:z.uuid(),index:z.number().int().min(0).max(1000)}).strict().parse(req.body);res.json(quizlet.next(res.locals.studentId,input.id,input.index));});
+  app.post('/api/phrases/review',(req,res)=>{
+    const input=z.object({key:z.string().min(1).max(50000),rating:z.enum(phraseRatings),seen:z.number().int().nonnegative(),requestId:z.uuid()}).strict().parse(req.body);
+    const review=store.mutate(state=>{
+      if(!phraseDeck(state.cards,state.plan.level).has(input.key))throw new AppError(404,'Фраза больше не доступна. Обновите подборку.');
+      const reviews=state.phraseReviews??={};
+      const previous=reviews[input.key];
+      if(previous?.requestId===input.requestId)return previous;
+      if((previous?.seen??0)!==input.seen)throw new AppError(409,'Эту фразу уже оценили. Начните подборку заново.');
+      if(previous&&Date.parse(previous.due)>Date.now())throw new AppError(409,'Время повторения этой фразы ещё не наступило.');
+      const next=phraseSchedule(previous,input.rating);
+      return reviews[input.key]={seen:input.seen+1,stage:next.stage,ankiLearning:next.learning,ankiStep:next.step,
+        due:new Date(Date.now()+next.delay).toISOString(),rating:input.rating,requestId:input.requestId};
+    });
+    res.json(review);
+  });
   app.post('/api/anki/start',(req,res)=>{const input=z.object({mode:z.enum(['new','review','focus','all']).default('new'),topic:z.string().max(4000).optional(),lessonId:z.string().max(100).optional()}).parse(req.body);const result=anki.start(res.locals.studentId,store.read(),input);store.mutate(state=>beginPractice(state,{id:result.id,format:'anki',startedAt:new Date().toISOString(),total:result.total,topic:input.topic,lessonId:input.lessonId}));res.json(result);});
   app.post('/api/anki/answer',(req,res)=>{const input=z.object({id:z.uuid(),index:z.number().int().min(0).max(100000),rating:z.enum(['again','hard','good','easy']),seconds}).parse(req.body);const result=anki.answer(res.locals.studentId,input.id,input.index,input.rating,fn=>store.mutate(fn),(state,card,last)=>{recordPractice(state,{id:'anki:'+input.id+':'+input.index,kind:'card',at:new Date().toISOString(),correct:input.rating!=='again',seconds:input.seconds,cardId:card.id,topic:card.topic,answer:input.rating,rating:input.rating},'anki',input.id,true);if(last)finishPractice(state,input.id);});res.json(result);});
   app.post('/api/practice/start',(req,res)=>{const input=z.object({mode:z.enum(['new','review','focus','all']).default('new'),topic:z.string().max(4000).optional(),lessonId:z.string().max(100).optional(),includeVerbs:z.boolean().default(true)}).parse(req.body);const result=mixedPractice.start(res.locals.studentId,store.read(),input);store.mutate(state=>beginPractice(state,{id:result.id,format:'seventeen',startedAt:new Date().toISOString(),total:result.total,topic:input.topic,lessonId:input.lessonId}));res.json(result);});

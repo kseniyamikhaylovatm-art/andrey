@@ -4,7 +4,7 @@ export const ankiRatings:AnkiRating[]=['again','hard','good','easy'];
 export const ankiRatingNames:Record<AnkiRating,string>={again:'Ещё раз',hard:'Трудно',good:'Хорошо',easy:'Легко'};
 const days=[0,1,2,4,8,16,32];
 /** A small explicit scheduler for this platform, not Anki's FSRS implementation. */
-export function ankiSchedule(card:Card,rating:AnkiRating){
+export function ankiSchedule(card:Pick<Card,'seen'|'stage'|'ankiLearning'|'ankiStep'>,rating:AnkiRating){
  const learning=card.seen===0||card.stage===0||card.ankiLearning===true;
  if(rating==='again')return {stage:0,learning:true,step:0,delay:60000};
  if(rating==='hard')return {stage:learning?0:card.stage,learning,step:card.ankiStep||0,delay:learning?360000:Math.max(1,Math.round(days[card.stage]*.6))*86400000};

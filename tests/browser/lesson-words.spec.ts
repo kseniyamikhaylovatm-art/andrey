@@ -143,33 +143,46 @@ test('manual examples become Russian-to-Spanish self-check cards without AI',asy
 
   await page.getByRole('link',{name:/^Автоматизация/}).click();
   await page.getByRole('button',{name:'Практика целых фраз',exact:true}).click();
+  const picker=page.getByRole('dialog',{name:'Какую тему ты хочешь потренировать сегодня?'});
+  await picker.getByLabel('Тема для практики').selectOption('Освещение');
+  await picker.getByRole('button',{name:'Выбрать',exact:true}).click();
+
+  const topic=page.getByRole('combobox',{name:'Выберите тему'});
+  const lesson=page.getByRole('combobox',{name:'Слова какого урока'});
+  await expect(lesson.getByRole('option',{name:/^23 ноября 2026/})).toBeAttached();
+  const november23=state.lessons.find((item:{date:string})=>item.date==='2026-11-23');
+  await lesson.selectOption(november23.id);
+  await expect(page.getByText('В этой подборке нет фраз или примеров с русским переводом.')).toBeVisible();
+  await lesson.selectOption('');
+  await expect(topic).toHaveValue('Освещение');
   await page.getByRole('button',{name:'Начать практику'}).click();
   await expect(page.getByRole('heading',{name:russianExample,exact:true})).toBeVisible();
   await expect(page.getByText(spanishExample,{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Показать ответ'}).click();
   await expect(page.getByText(spanishExample,{exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Следующая фраза'}).click();
+  await expect(page.getByRole('button',{name:'Завершить',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:/^Легко/}).click();
+  await expect(page.getByText('Оценка сохранена.')).toBeVisible();
+
+  await page.goto('/#cards?view=phrases');
+  await page.reload();
+  await picker.getByRole('button',{name:'Выбрать',exact:true}).click();
+  await page.getByRole('button',{name:'Начать практику'}).click();
   await expect(page.getByRole('heading',{name:'Я открываю окно.',exact:true})).toBeVisible();
-  await expect(page.getByText('Abro la ventana.',{exact:true})).toHaveCount(0);
+  await expect(page.locator('.anki-card .section-heading')).toContainText('1 / 1');
   await page.getByRole('button',{name:'Показать ответ'}).click();
   await expect(page.getByText('Abro la ventana.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:/^Очень сложно/}).click();
   await page.getByRole('button',{name:'Завершить',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Практика завершена'})).toBeVisible();
 
-  const topic=page.getByRole('combobox',{name:'Выберите тему'});
-  const lesson=page.getByRole('combobox',{name:'Слова какого урока'});
-  await topic.selectOption('Освещение');
-  await page.getByRole('button',{name:'Начать практику'}).click();
-  await expect(page.getByRole('heading',{name:russianExample,exact:true})).toBeVisible();
-  await expect(page.locator('.anki-card .section-heading')).toContainText('1 / 1');
-  await expect(lesson.getByRole('option',{name:/^23 ноября 2026/})).toBeAttached();
-  const november23=state.lessons.find((item:{date:string})=>item.date==='2026-11-23');
-  await lesson.selectOption(november23.id);
-  await expect(page.getByText('В этой подборке нет фраз или примеров с русским переводом.')).toBeVisible();
-  await topic.selectOption('Всё');
-  await page.getByRole('button',{name:'Начать практику'}).click();
-  await expect(page.getByRole('heading',{name:'Я открываю окно.',exact:true})).toBeVisible();
-  await expect(page.locator('.anki-card .section-heading')).toContainText('1 / 1');
+  await page.getByRole('link',{name:'Кабинет',exact:true}).click();
+  const summary=page.locator('.phrase-progress');
+  await expect(summary).toContainText('Оценено 2 из 2');
+  await summary.getByRole('button',{name:'Хорошо запомнены 1'}).click();
+  await expect(summary.getByText(spanishExample,{exact:true})).toBeVisible();
+  await summary.getByRole('button',{name:'Даются сложно 1'}).click();
+  await expect(summary.getByText('Abro la ventana.',{exact:true})).toBeVisible();
 
 });
 

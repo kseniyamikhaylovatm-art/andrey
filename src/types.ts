@@ -49,6 +49,7 @@ export interface Dialog { id: string; date: string; topic: string; focus: string
 export interface AudioItem { id: string; title: string; url: string; transcript: string; question: string; answer: string; topic: string }
 export interface Plan { miroBoardUrl?:string; level: string; goal: string; goals: { skill: string; now: string; target: string }[]; criteria: string[]; topics: string[] }
 export interface AppState {
+  phraseReviews?:Record<string,import('./phrase-review').PhraseReview>;
   attendanceSchedules?:AttendanceSchedule[];readingWords?:ReadingWord[];readingProgress?:Record<string,{page:number;updatedAt:string}>;readingPractice?:ReadingExerciseSet[];monthlyPlans?:MonthlyPlan[];practiceSessions?:PracticeSession[];cards: Card[]; attempts: Attempt[]; lessons: Lesson[]; assignments: Assignment[]; diary: Diary[];
   speeches: SpeechRecord[]; dialogs: Dialog[]; audios: AudioItem[]; payments: Payment[];
   plan: Plan; verbTables: Record<string, Partial<Record<Tense, string[]>>>;

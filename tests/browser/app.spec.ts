@@ -5,7 +5,7 @@ test('study, conjugate, track lessons and retain progress after reload',async({p
  await page.getByRole('link',{name:/^Автоматизация/}).click();await page.getByRole('button',{name:'Упражнения формат 17 языков',exact:true}).click();await page.getByRole('button',{name:'Начать тренировку',exact:true}).click();
  const word=await page.locator('.flashcard-word h2').innerText();const {state}=await (await page.request.get('/api/state')).json();const card=state.cards.find((c:{es:string})=>c.es===word);
  await page.getByRole('button',{name:'Подсказка',exact:true}).click();await page.getByRole('button',{name:'Вспомнил',exact:true}).click();await expect(page.getByRole('status').filter({hasText:'¡Muy bien!'})).toBeVisible();
- await expect(page.locator('.example')).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'Слова, которые остаются'})).toBeVisible();
+ await expect(page.locator('.example')).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'Автоматизация'})).toBeVisible();
  const after=await (await page.request.get('/api/state')).json();expect(after.state.cards.find((c:{id:string})=>c.id===card.id).seen).toBeGreaterThan(0);
  await page.getByRole('link',{name:'Глаголы',exact:true}).click();await page.getByRole('button',{name:'Практиковать',exact:true}).click();
  const forms=['hablo','hablas','habla','hablamos','habláis','hablan'];const persons=['yo','tú','él / ella / usted','nosotros / nosotras','vosotros / vosotras','ellos / ellas / ustedes'];
@@ -21,7 +21,7 @@ test('study, conjugate, track lessons and retain progress after reload',async({p
 });
 test('all ten tabs work on a phone without horizontal overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/#plan');
- for(const [tab,heading] of [['Слова','Слова'],['Кабинет','Кабинет преподавателя'],['Автоматизация','Слова, которые остаются'],['Глаголы','Глаголы без спешки'],['Речь','Ваш голос на испанском'],['Слух','Услышать и понять'],['Чтение','Чтение'],['Прогресс','Ваш испанский растёт'],['Оплата','Встречаемся и учимся'],['План','Сегодня']]){
+ for(const [tab,heading] of [['Слова','Слова'],['Кабинет','Кабинет преподавателя'],['Автоматизация','Автоматизация'],['Глаголы','Глаголы без спешки'],['Речь','Ваш голос на испанском'],['Слух','Услышать и понять'],['Чтение','Чтение'],['Прогресс','Ваш испанский растёт'],['Оплата','Встречаемся и учимся'],['План','Сегодня']]){
   await page.getByRole('button',{name:'Открыть меню'}).click();await page.getByRole('link',{name:tab,exact:tab!=='Автоматизация'}).click();
   if(tab==='Глаголы')await page.getByRole('button',{name:'Закрыть',exact:true}).click();
   if(tab==='Чтение')await expect(page.getByRole('button',{name:'A1–A2',exact:true})).toBeVisible();else await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
