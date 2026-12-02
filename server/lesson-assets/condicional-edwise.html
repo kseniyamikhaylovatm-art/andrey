@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condicional simple · Mi español</title>
+<style>
+:root{color:#243d36;background:#f5f2e9;font:16px/1.5 system-ui,sans-serif;--ink:#243d36;--accent:#296653;--line:#d6ded1}
+*{box-sizing:border-box}body{margin:0}header{background:#183f36;color:#fff9e6}
+.wrap{width:min(1120px,100% - 32px);margin:auto}
+.hero{padding:33px 0 42px}.hero h1{font:clamp(2.4rem,7vw,5rem)/1 Georgia,serif;margin:0 0 15px}.hero p{margin:0;color:#e3ead7}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;padding:24px 0 45px}
+nav{position:sticky;top:15px;align-self:start;background:#e8eddf;border:1px solid var(--line);border-radius:16px;padding:16px}
+nav a{display:block;color:inherit;text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}nav a[aria-current="true"]{font-weight:750;color:#145847}
+progress{width:100%;accent-color:var(--accent)}.meta{font-size:.87rem;color:#486457}
+article{overflow:hidden;background:#fffcf5;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,36px);min-height:380px}
+h2{font:clamp(1.7rem,5vw,2.65rem)/1.12 Georgia,serif;margin:0 0 10px}.instruction{margin-top:0;color:#486457}
+fieldset{border:0;border-top:1px solid var(--line);padding:11px 0;margin:13px 0;min-width:0}legend{padding-right:7px;font-weight:650}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #aebfb2;border-radius:9px;background:#fffdfa;padding:.5rem .75rem}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #b67537;outline-offset:3px}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}button[aria-pressed=true]{background:#d8ece1;border-color:var(--accent)}
+input[type=text],select,textarea{border:1px solid #9db5a8;background:white;border-radius:7px;padding:.3rem .45rem}
+input[type=text]{width:min(9rem,100%)}textarea{width:100%;min-height:135px;padding:.7rem;resize:vertical}
+.option{display:inline-flex;gap:.3rem;margin:4px 8px 4px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.7rem 0}
+.callout{background:#f0eddd;border-radius:10px;padding:12px 16px}.callout p{margin:.4rem 0}
+.feedback{font-size:.91rem;min-height:1.55rem;margin:.5rem 0}.feedback.ok{color:#16603d}.feedback.bad{color:#9e342b}
+.pair{display:grid;grid-template-columns:1fr minmax(0,1.35fr);gap:9px;align-items:center;margin:10px 0}
+.zone{min-height:53px;padding:9px;border:1px dashed #91a99b;border-radius:9px}.zone:empty:before{content:attr(data-hint);color:#486457}
+.actions{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between}
+input[data-result=ok],select[data-result=ok],fieldset[data-result=ok]{border-color:#3a8561;background:#edf7ed}
+input[data-result=bad],select[data-result=bad],fieldset[data-result=bad]{border-color:#b95649;background:#fff0eb}
+@media(max-width:700px){.layout{grid-template-columns:1fr;gap:12px}nav{position:static}nav a{display:inline-block;margin-right:11px}.hero{padding:23px 0 27px}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hero"><h1 lang="es">Condicional simple</h1><p>Просьбы, советы и воображаемые ситуации</p></div></div></header>
+<main class="wrap layout">
+<nav aria-label="Задания"><div id="steps"></div><progress id="progress" max="6" value="0" aria-label="Завершённые задания"></progress><div class="meta" id="progress-text"></div></nav>
+<div><article id="exercise" aria-labelledby="heading"></article><div class="actions"><button id="prev" type="button">Назад</button><button id="next" type="button" class="primary">Дальше</button></div></div>
+</main>
+<script>
+const choice=[
+  {prompt:'¿Podrías ayudarme con este ejercicio, por favor?',options:['Совет','Вежливая просьба','Воображаемая ситуация'],answer:1},
+  {prompt:'Yo que tú, llamaría a la grúa.',options:['Совет','Вежливая просьба','Воображаемая ситуация'],answer:0},
+  {prompt:'Si tuviera un millón de euros, compraría una casa.',options:['Совет','Вежливая просьба','Воображаемая ситуация'],answer:2},
+];
+const gaps=[
+  ['¿Tú (poder)','ayudarme con este ejercicio?','podrías'],
+  ['Yo en tu lugar (ponerse)','la chaqueta verde.','me pondría'],
+  ['En otra época ese coche (valer)','mucho menos.','valdría'],
+  ['Si yo fuera tú, (tomarse)','algún calmante.','me tomaría'],
+  ['Me (gustar)','ir a cenar a un lugar especial.','gustaría'],
+];
+const pairs=[
+  ['No puedo dormir bien.','Crearía una rutina de sueño.'],
+  ['No tengo amigos.','Me uniría a un club o a un grupo.'],
+  ['Quiero perder peso.','Consultaría a un nutricionista.'],
+  ['Creo que soy adicto al móvil.','Reservaría tiempo para actividades sin pantallas.'],
+];
+const sentence=['Yo','que','tú,','llamaría','a','la','grúa.'];
+const scrambled=[5,2,6,0,4,1,3];
+const names=['Правило','Выберите смысл','Впишите форму','Найдите пару','Соберите фразу','Миллион евро','Ваш ответ'];
+const titles=['Когда нужен Condicional','Зачем это сказано?','Поставьте глагол в Condicional','Подберите совет','Соберите предложение','Si tuviera un millón de euros…','¿Qué harías tú?'];
+const descriptions=['','Выберите, что выражает каждая реплика.','Впишите форму глагола с ударением, где оно нужно.','Выберите совет, затем нажмите на подходящую ситуацию. На компьютере карточку можно перетащить.','Нажимайте на слова в нужном порядке. Чтобы вернуть слово, нажмите на него в собранной фразе.','Подставьте в каждый пропуск подходящий глагол. В списке уже даны формы Condicional.','Напишите три предложения или обсудите вопрос вслух.'];
+const forms={comprar:'compraría',viajar:'viajaría',donar:'donaría',ahorrar:'ahorraría',hacer:'haría'};
+const state={step:0,choices:{},gaps:{},matches:{},selected:null,order:[],million:{},writing:'',completed:new Set(),result:{}};
+const normalize=value=>value.trim().normalize('NFC').toLocaleLowerCase('es').replace(/\s+/g,' ');
+const byId=id=>document.getElementById(id);
+const exercise=byId('exercise');
+const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const result=(step,index)=>state.result[step]?.checks[index]===undefined?'':state.result[step].checks[index]?'ok':'bad';
+const input=(kind,index)=>`<input type="text" data-group="${kind}" data-index="${index}" aria-label="Пропуск ${index+1}" data-result="${result(2,index)}" autocomplete="off" spellcheck="false" value="${escape(state[kind][index])}">`;
+const select=index=>`<select data-index="${index}" aria-label="Пропуск ${index+1}" data-result="${result(5,index)}"><option value="">…</option>${Object.keys(forms).map(key=>`<option value="${key}" ${state.million[index]===key?'selected':''}>${forms[key]}</option>`).join('')}</select>`;
+function content(step){
+ switch(step){
+  case 0:return `<div class="callout" lang="es"><p><b>Petición:</b> ¿Podrías…?</p><p><b>Consejo:</b> Yo que tú, llamaría…</p><p><b>Hipótesis:</b> Si tuviera…, compraría…</p></div><p>К инфинитиву прибавляем <b>-ía, -ías, -ía, -íamos, -íais, -ían</b>. У некоторых глаголов меняется основа.</p><p lang="es"><b>poder → podría</b> · <b>poner → pondría</b> · <b>hacer → haría</b></p>`;
+  case 1:return choice.map(({prompt,options},index)=>`<fieldset data-result="${result(1,index)}"><legend lang="es">${prompt}</legend>${options.map((option,i)=>`<label class="option"><input type="radio" name="q${index}" value="${i}" data-index="${index}" ${state.choices[index]===i?'checked':''}>${option}</label>`).join('')}</fieldset>`).join('');
+  case 2:return `<ol lang="es">${gaps.map(([before,after],index)=>`<li class="row"><span>${before}</span>${input('gaps',index)}<span>${after}</span></li>`).join('')}</ol>`;
+  case 3:return `<div class="row" lang="es">${[2,0,3,1].map(index=>`<button data-advice="${index}" draggable="true" aria-pressed="${state.selected===index}">${pairs[index][1]}</button>`).join('')}</div><div lang="es">${pairs.map(([scenario],index)=>`<div class="pair"><span>${scenario}</span><button data-target="${index}">${state.matches[index]===undefined?'Выбрать совет':pairs[state.matches[index]][1]}${result(3,index)==='ok'?' ✓':result(3,index)==='bad'?' ✗':''}</button></div>`).join('')}</div>`;
+  case 4:return `<p>Используйте все слова. Подсказка: начните с <i lang="es">Yo</i>.</p><div class="row" lang="es">${scrambled.filter(index=>!state.order.includes(index)).map(index=>`<button data-word="${index}">${sentence[index]}</button>`).join('')}</div><div class="row zone" data-hint="Здесь появится предложение" lang="es">${state.order.map(index=>`<button data-remove="${index}">${sentence[index]}</button>`).join('')}</div>`;
+  case 5:return `<div class="callout" lang="es"><p>Si tuviera un millón de euros, ${select(0)} una casa para mi familia. También ${select(1)} a varios países, como España, Italia y Japón.</p><p>${select(2)} parte del dinero a organizaciones que ayudan a personas necesitadas. Por último, ${select(3)} lo que me quedara para emergencias.</p></div>`;
+  case 6:return `<p lang="es">Si tuvieras un millón de euros, ¿qué harías primero? ¿A quién ayudarías? ¿Qué harías con el dinero restante?</p><textarea lang="es" aria-label="Ваш ответ" placeholder="Si tuviera un millón de euros, …">${escape(state.writing)}</textarea><div class="meta" id="word-count"></div><p class="meta">Свободный ответ можно обсудить с преподавателем.</p>`;
+ }
+}
+function updateProgress(){
+ byId('progress').value=state.completed.size;
+ byId('progress-text').textContent=`Пройдено ${state.completed.size} из 6 заданий`;
+}
+function showFeedback(){
+ const feedback=byId('feedback');
+ const current=state.result[state.step];
+ if(!feedback)return;
+ feedback.className='feedback'+(current?(current.success?' ok':' bad'):'');
+ feedback.textContent=current?.message||'';
+}
+function render(focus=false){
+ const step=state.step;
+ byId('steps').innerHTML=names.map((name,index)=>`<a href="#${index+1}" data-step="${index}" aria-current="${step===index}">${name}</a>`).join('');
+ exercise.innerHTML=`<h2 id="heading" tabindex="-1">${titles[step]}</h2>${descriptions[step]?`<p class="instruction">${descriptions[step]}</p>`:''}${content(step)}
+ ${step?`<div class="row"><button id="check" type="button" class="primary">${step===6?'Отметить выполненным':'Проверить'}</button></div><div class="feedback" id="feedback" role="status"></div>`:''}`;
+ byId('prev').disabled=step===0;
+ byId('next').disabled=step===names.length-1;
+ updateProgress();
+ showFeedback();
+ countWords();
+ if(focus)byId('heading').focus();
+}
+function countWords(){
+ const counter=byId('word-count');
+ if(counter)counter.textContent=`Слов: ${state.writing.trim().match(/\S+/g)?.length||0}`;
+}
+function check(){
+ const step=state.step;
+ const checks=[
+  [],
+  choice.map((item,index)=>state.choices[index]===item.answer),
+  gaps.map((item,index)=>normalize(state.gaps[index]||'')===item[2]),
+  pairs.map((_,index)=>state.matches[index]===index),
+  [state.order.length===sentence.length&&state.order.every((index,position)=>index===position)],
+  ['comprar','viajar','donar','ahorrar'].map((key,index)=>state.million[index]===key),
+  [state.writing.trim().length>0],
+ ][step];
+ const good=checks.filter(Boolean).length;
+ const success=good===checks.length;
+ if(success)state.completed.add(step);
+ else state.completed.delete(step);
+ const message=step===6?(success?'Ответ отмечен как выполненный.':'Сначала напишите ответ.'):
+  success?'Всё верно.':`Верно ${good} из ${checks.length}. Попробуйте ещё раз.`;
+ state.result[step]={checks,success,message};
+ render();
+ byId('check').focus();
+}
+function invalidate(){
+ delete state.result[state.step];
+ state.completed.delete(state.step);
+ for(const item of exercise.querySelectorAll('[data-result]'))item.dataset.result='';
+ updateProgress();
+ showFeedback();
+}
+function match(target,source){
+ if(!Number.isInteger(source)||!pairs[source])return;
+ for(const key of Object.keys(state.matches))if(state.matches[key]===source)delete state.matches[key];
+ state.matches[target]=source;
+ state.selected=null;
+ invalidate();
+ render();
+ exercise.querySelector(`[data-target="${target}"]`).focus();
+}
+function go(step){if(step>=0&&step<names.length)location.hash=String(step+1);}
+function fromHash(){
+ const step=Number(location.hash.slice(1))-1;
+ state.step=Number.isInteger(step)&&names[step]?step:0;
+ state.selected=null;
+ render(true);
+}
+window.addEventListener('hashchange',fromHash);
+byId('prev').onclick=()=>go(state.step-1);
+byId('next').onclick=()=>go(state.step+1);
+exercise.addEventListener('input',event=>{
+ const target=event.target;
+ if(target.matches('input[type=text]'))state.gaps[target.dataset.index]=target.value;
+ else if(target.matches('textarea')){state.writing=target.value;countWords();}
+ else return;
+ invalidate();
+});
+exercise.addEventListener('change',event=>{
+ const target=event.target;
+ if(target.matches('input[type=radio]'))state.choices[target.dataset.index]=Number(target.value);
+ else if(target.matches('select'))state.million[target.dataset.index]=target.value;
+ else return;
+ invalidate();
+});
+exercise.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ const {advice,target,word,remove}=button.dataset;
+ if(button.id==='check')check();
+ else if(advice!==undefined){
+  const index=Number(advice);
+  state.selected=state.selected===index?null:index;
+  exercise.querySelectorAll('[data-advice]').forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.advice)===state.selected)));
+ }else if(target!==undefined&&state.selected!==null)match(Number(target),state.selected);
+ else if(word!==undefined||remove!==undefined){
+  state.order=word!==undefined?[...state.order,Number(word)]:state.order.filter(index=>index!==Number(remove));
+  invalidate();
+  render();
+  (exercise.querySelector('[data-word]')||byId('check')).focus();
+ }
+});
+exercise.addEventListener('dragstart',event=>{
+ const advice=event.target.closest('[data-advice]');
+ if(advice)event.dataTransfer.setData('application/x-mi-advice',advice.dataset.advice);
+});
+exercise.addEventListener('dragover',event=>{if(event.target.closest('[data-target]'))event.preventDefault();});
+exercise.addEventListener('drop',event=>{
+ const target=event.target.closest('[data-target]');
+ const source=event.dataTransfer.getData('application/x-mi-advice');
+ if(target&&/^[0-3]$/.test(source)){event.preventDefault();match(Number(target.dataset.target),Number(source));}
+});
+if(location.hash)fromHash();else render();
+</script>
+</body>
+</html>

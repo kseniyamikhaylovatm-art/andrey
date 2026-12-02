@@ -87,6 +87,9 @@ export function createApp(store:Store) {
   app.get('/api/ready-lessons/condicional/board',teacherOnly,(_req,res)=>{
     res.sendFile(fileURLToPath(new URL('./lesson-assets/condicional.webp',import.meta.url)));
   });
+  app.get('/api/ready-lessons/condicional/edwise',teacherOnly,(_req,res)=>{
+    res.sendFile(fileURLToPath(new URL('./lesson-assets/condicional-edwise.html',import.meta.url)));
+  });
   const colleagueId=(res:express.Response)=>{
     const principal=res.locals.principal as Principal;
     return principal.role==='teacher'?principal.colleagueId??null:null;

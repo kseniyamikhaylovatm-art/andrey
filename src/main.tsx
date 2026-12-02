@@ -1,3 +1,4 @@
+import {EdwiseLesson} from './edwise-lesson';
 import {StudentCabinet} from './student-cabinet';
 import {ReadyLessonContent,ReadyLessons} from './ready-lessons';
 import {DiagnosticsPage} from './diagnostics';
@@ -21,7 +22,7 @@ import {WordsPage} from './words';
 import './styles.css';
 import './theme.css';
 
-const components={plan:PlanPage,words:WordsPage,cabinet:CabinetPage,cards:CardsPage,verbs:VerbsPage,speech:SpeechPage,listening:ListeningPage,reading:ReadingPage,progress:ProgressPage,payment:PaymentPage,diagnostics:DiagnosticsPage,ready:ReadyLessons};
+const components={plan:PlanPage,words:WordsPage,cabinet:CabinetPage,cards:CardsPage,verbs:VerbsPage,speech:SpeechPage,listening:ListeningPage,reading:ReadingPage,progress:ProgressPage,payment:PaymentPage,diagnostics:DiagnosticsPage,ready:ReadyLessons,edwise:EdwiseLesson};
 function App(){
   const [session,setSession]=useState<AccessSession|null>(null),[selected,setSelected]=useState<string|null>(null);
   const [error,setError]=useState(''),[toast,setToast]=useState(''),[code,setCode]=useState(''),[saving,setSaving]=useState(false);
@@ -50,16 +51,17 @@ function TeacherHome({session,openStudent,notify,expired,logout}:{
     window.addEventListener('hashchange',update);
     return ()=>window.removeEventListener('hashchange',update);
   },[]);
-  const ready=route.tab==='ready';
+  const ready=route.tab==='ready',edwise=route.tab==='edwise',roster=!ready&&!edwise;
   return <div className="app-shell">
     <WorkspaceHeader teacher logout={session.protected?logout:undefined}/>
     <div className="workspace-main"><main className="content roster-content">
       <nav className="pills student-cabinet-navigation" aria-label="Разделы преподавателя">
-        <a href="#plan" className={!ready?'active':''} aria-current={!ready?'page':undefined}>Мои ученики</a>
+        <a href="#plan" className={roster?'active':''} aria-current={roster?'page':undefined}>Мои ученики</a>
         <a href="#ready" className={ready?'active':''} aria-current={ready?'page':undefined}>Готовые уроки</a>
+        <a href="#edwise" className={edwise?'active':''} aria-current={edwise?'page':undefined}>Edwise</a>
       </nav>
       {session.demo&&<TrialNotice/>}
-      {ready?<ReadyLessonContent key={route.search} open={route.params.get('lesson')==='condicional'}
+      {edwise?<EdwiseLesson/>:ready?<ReadyLessonContent key={route.search} open={route.params.get('lesson')==='condicional'}
         openLesson={()=>{location.hash=routeHash('ready',{lesson:'condicional'});}}
         back={()=>{location.hash=routeHash('ready');}}/>:
         <TeacherRoster owner={!session.colleague} openStudent={openStudent} notify={notify} expired={expired}/>}
@@ -78,7 +80,7 @@ function StudentWorkspace({studentId,session,notify,expired,logout,roster}:{stud
   const [data,setData]=useState<{state:AppState;meta:WorkspaceMeta}|null>(null),[error,setError]=useState(''),[route,setRoute]=useState(readRoute),[mobile,setMobile]=useState(false);
   const [balanceAcknowledged,setBalanceAcknowledged]=useState(false);
   const teacher=session.role==='teacher';
-  const tab=teacher&&!location.hash?'cabinet':route.tab;
+  const tab=teacher&&!location.hash?'cabinet':!teacher&&route.tab==='edwise'?'plan':route.tab;
   const refresh=useCallback(async()=>{try{const result=await client<NonNullable<typeof data>>('/state');setData(result);setError('');}catch(e){if(e instanceof ApiError&&e.status===401)expired();else setError((e as Error).message);throw e;}},[client,expired]);
   useEffect(()=>{void refresh().catch(()=>{});const hash=()=>{setRoute(readRoute());setMobile(false);};window.addEventListener('hashchange',hash);return()=>window.removeEventListener('hashchange',hash);},[refresh]);
   useEffect(()=>{const focus=()=>{void refresh().catch(()=>notify('Не удалось обновить данные.'));};window.addEventListener('focus',focus);return()=>window.removeEventListener('focus',focus);},[refresh,notify]);
@@ -89,7 +91,7 @@ function StudentWorkspace({studentId,session,notify,expired,logout,roster}:{stud
   const cabinetTab=!teacher&&(['cabinet','progress','diagnostics'] as Tab[]).includes(tab);
   const activeTab=cabinetTab?'progress':tab;
   const Page=cabinetTab?StudentCabinet:components[tab],due=data.state.cards.filter(c=>c.enabled&&(c.seen===0||Date.parse(c.due)<=Date.now())).length;
-  const available=tabs.filter(({id})=>id==='ready'?teacher:id==='diagnostics'?teacher&&data.meta.diagnostics:id!=='cabinet'||teacher),exportURL='/api/export?studentId='+encodeURIComponent(studentId);
+  const available=tabs.filter(({id})=>(id==='ready'||id==='edwise')?teacher:id==='diagnostics'?teacher&&data.meta.diagnostics:id!=='cabinet'||teacher),exportURL='/api/export?studentId='+encodeURIComponent(studentId);
   const balance=!teacher&&!balanceAcknowledged?paymentBalance(data.state):null;
   const dismissBalance=()=>setBalanceAcknowledged(true);
   return <AppContext.Provider value={{...data,api:client,uploadPdf:file=>uploadPdf(file,studentId),refresh,notify,go,run}}>{balance&&<Modal title="Остаток оплаченных уроков" close={dismissBalance}>
