@@ -20,6 +20,10 @@ export function readingRoutes(db:ReadingPilot,pilot:boolean){
   function enabled(){
     if(!pilot)throw new AppError(409,'Закрытый пилот пока выключен.');
   }
+  function completedView(a:ReturnType<ReadingPilot['attempt']>,teacherView:boolean){
+    if(a.state==='incomplete'&&!teacherView)return {...readingSummary(a),reason:a.reason,current:null};
+    return {...db.report(a,teacherView),current:null};
+  }
   router.get('/',(_req,res)=>{
     const actor=preview(res),id=student(res);
     res.json({pilot,bankReady:db.ready,allowed:db.allowed(id),forms:formCatalog().map(form=>({...form,approved:db.approved(form.id)})),
@@ -60,7 +64,7 @@ export function readingRoutes(db:ReadingPilot,pilot:boolean){
   });
   router.get('/attempts/:id',(req,res)=>{
     const a=db.attempt(student(res),z.uuid().parse(req.params.id),preview(res));
-    if(a.state==='incomplete'||a.state==='finished')res.json({...db.report(a,!!preview(res)),current:null});
+    if(a.state==='incomplete'||a.state==='finished')res.json(completedView(a,!!preview(res)));
     else if((preview(res)&&!a.preview)||(!preview(res)&&!db.allowed(student(res))))res.json({...readingSummary(a),current:null});
     else res.json(db.view(a));
   });
@@ -82,12 +86,7 @@ export function readingRoutes(db:ReadingPilot,pilot:boolean){
         a.state='incomplete';a.reason='manual_finish';
       }else throw new AppError(409,'Действие недоступно для этой попытки.');
     });
-    const saved=input.action==='answer'&&input.status==='submitted'
-      ?a.blocks.flatMap(block=>block.answers).find(answer=>answer.requestId===input.requestId&&answer.id===input.itemId&&answer.status==='submitted')
-      :undefined;
-    const state=a.state==='finished'||a.state==='incomplete'?{...db.report(a,!!actor),current:null}:db.view(a);
-    res.json({...state,...saved?{feedback:{correct:saved.score===1}}:{}});
-
+    res.json(a.state==='finished'||a.state==='incomplete'?completedView(a,!!actor):db.view(a));
   });
   router.post('/attempts/:id/assessment',(req,res)=>{
     const author=teacher(res);

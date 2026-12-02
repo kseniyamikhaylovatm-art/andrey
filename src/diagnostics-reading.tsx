@@ -10,7 +10,7 @@ type Option={id:string;label:string};
 type Preview={title_es:string;stimulus:{text:string};questions:{prompt:string;options:Option[];accepted:string[];micro:string[]}[]};
 type Summary={id:string;at:string;state:'running'|'paused'|'finished'|'incomplete';preview:boolean;
   plan:{mode:'fixed'|'routing';levels:string[];variant:string};level:string;block:number;answered:number;total:number;repeatOf?:string;bankVersion:string};
-type Session=Summary&{feedback?:{correct:boolean};current?:{id:string;title:string;text:string;prompt:string;options:Option[]}|null;reason?:string;
+type Session=Summary&{current?:{id:string;title:string;text:string;prompt:string;options:Option[]}|null;reason?:string;
   assessment?:{level:string;reason:string;author:string;at:string};
   blocks?:{level:string;form:string;presented:number;planned:number;answered:number;correct:number}[];
   micros?:{level:string;micro:string;answered:number;correct:number;independentGroups:number}[];
@@ -147,11 +147,7 @@ export function DiagnosticsReading({id,back,open}:{id:string|null;back:()=>void;
         </div>)}
       </Panel>
     </>}
-    {session?.feedback&&<Panel className="form">
-      <strong role="status">{session.feedback.correct?'Правильно':'Неправильно'}</strong>
-      <Button onClick={()=>setSession({...session,feedback:undefined})}>{session.current?'Следующий вопрос':'Посмотреть результаты'}</Button>
-    </Panel>}
-    {session?.current&&!session.feedback&&<Panel className="form">
+    {session?.current&&<Panel className="form">
       <strong>Блок {session.block} · {session.level} · вопрос {session.answered+1} из {session.total}</strong>
       <section lang="es"><h2>{session.current.title}</h2>{paragraphs(session.current.text)}</section>
       <fieldset lang="es" key={session.current.id}><legend>{session.current.prompt}</legend>
@@ -172,7 +168,11 @@ export function DiagnosticsReading({id,back,open}:{id:string|null;back:()=>void;
     {session?.state==='paused'&&(!teacher||session.preview)&&<Panel>
       <h2>На паузе</h2><Button disabled={busy} onClick={()=>void action({action:'resume'})}>Возобновить</Button>
     </Panel>}
-    {session?.blocks&&!session.feedback&&<Panel className="form">
+    {session?.state==='incomplete'&&!session.blocks&&<Panel>
+      <h2>Тест не завершён</h2>
+      <p>{reasons[session.reason??'']} Результат доступен после полного прохождения теста.</p>
+    </Panel>}
+    {session?.blocks&&<Panel className="form">
       <h2>Результаты чтения · {attemptLabel[session.state]}</h2>
       <p>{reasons[session.reason??'']} Уровень CEFR автоматически не выставлен.</p>
       <p><strong>{session.blocks.reduce((sum,b)=>sum+b.correct,0)} правильных</strong> · {session.blocks.reduce((sum,b)=>sum+b.answered-b.correct,0)} неправильных</p>

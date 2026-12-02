@@ -59,11 +59,9 @@ test('closed REA pilot reviews, resumes, completes and repeats a 15-question for
         await learner.getByRole('radio',{name:chosen.label,exact:true}).check();
         const response=learner.waitForResponse(r=>r.url().endsWith(attempt+'/actions')&&r.request().method()==='POST');
         await learner.getByRole('button',{name:'Ответить',exact:true}).click();
-        await expect(learner.getByRole('status')).toHaveText(i===2?'Правильно':'Неправильно');
         const result=await (await response).json();
-        expect(result.feedback).toEqual({correct:i===2});
-        expect(JSON.stringify(result)).not.toMatch(/answer_key|accepted|"score"/);
-        await learner.getByRole('button',{name:'Следующий вопрос',exact:true}).click();
+        expect(JSON.stringify(result)).not.toMatch(/answer_key|accepted|"score"|"correct"|"feedback"|"blocks"/);
+        await expect(learner.getByText(/^(Правильно|Неправильно)$/)).toHaveCount(0);
       }else await learner.getByRole('button',{name:'Не знаю',exact:true}).click();
       if(i<15)await expect(learner.getByText(`Блок 1 · B1 · вопрос ${i+1} из 15`)).toBeVisible();
       if(i===1){
@@ -89,8 +87,18 @@ test('closed REA pilot reviews, resumes, completes and repeats a 15-question for
     await expect(learner.getByText('Блок 1 · B1 · вопрос 1 из 15')).toBeVisible();
     await expect(learner.getByRole('heading',{name:running.current.title})).toHaveCount(0);
     expect(await learner.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await learner.getByRole('button',{name:'Не знаю',exact:true}).click();
+    await expect(learner.getByText('Блок 1 · B1 · вопрос 2 из 15')).toBeVisible();
+    const repeatId=new URLSearchParams(new URL(learner.url()).hash.split('?')[1]).get('id');
+    const finish=learner.waitForResponse(r=>r.url().endsWith('/attempts/'+repeatId+'/actions')&&r.request().method()==='POST');
     await learner.getByRole('button',{name:'Завершить досрочно'}).click();
-    await expect(learner.getByRole('heading',{name:'Результаты чтения · Не завершена'})).toBeVisible();
+    await expect(learner.getByRole('heading',{name:'Тест не завершён'})).toBeVisible();
+    for(const response of [await finish,await learner.request.get(root+'/attempts/'+repeatId)]){
+      const incomplete=await response.json();
+      expect(incomplete.state).toBe('incomplete');
+      expect(incomplete.blocks).toBeUndefined();
+      expect(incomplete.micros).toBeUndefined();
+    }
   }finally{await context.close();await otherContext.close();}
 });
 
