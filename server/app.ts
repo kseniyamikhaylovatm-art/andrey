@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import {diagnosticsConfig} from './diagnostics/config.js';
 import {diagnosticsRoutes} from './diagnostics/routes.js';
 import {phraseDeck,phraseRatings,phraseSchedule} from '../src/phrase-review.js';
@@ -83,6 +84,9 @@ export function createApp(store:Store) {
   app.use('/api',(req,res,next)=>{const principal=access.principal(req);if(!principal){res.status(401).json({error:'Войдите по личному коду доступа.'});return;}res.locals.principal=principal;next();});
   app.post('/api/logout',(_req,res)=>{res.setHeader('Set-Cookie','mi_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0');res.json({ok:true});});
   const teacherOnly:express.RequestHandler=(_req,res,next)=>{if((res.locals.principal as Principal).role!=='teacher'){res.status(403).json({error:'Это действие доступно только преподавателю.'});return;}next();};
+  app.get('/api/ready-lessons/condicional/board',teacherOnly,(_req,res)=>{
+    res.sendFile(fileURLToPath(new URL('./lesson-assets/condicional.webp',import.meta.url)));
+  });
   const colleagueId=(res:express.Response)=>{
     const principal=res.locals.principal as Principal;
     return principal.role==='teacher'?principal.colleagueId??null:null;

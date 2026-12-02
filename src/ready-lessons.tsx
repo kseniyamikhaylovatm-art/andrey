@@ -1,7 +1,9 @@
-import {useState} from 'react';
+import {lazy,Suspense,useState} from 'react';
 import {readRoute} from './navigation';
 import {useApp} from './context';
 import {Button,Empty,Field,Panel,SectionTitle} from './ui';
+
+const CondicionalBoard=lazy(()=>import('./condicional-board').then(module=>({default:module.CondicionalBoard})));
 
 const choices=[
   {label:'Совет',correct:false},
@@ -22,16 +24,18 @@ export function ReadyLessons(){
 }
 
 export function ReadyLessonContent({open,openLesson,back}:{open:boolean;openLesson:()=>void;back:()=>void}){
+  const [board,setBoard]=useState(false);
   const [choice,setChoice]=useState<number>();
   const [word,setWord]=useState('');
   const [wordCorrect,setWordCorrect]=useState<boolean>();
   const [matches,setMatches]=useState({sleep:'',speech:''});
   const [checked,setChecked]=useState(false);
   return <>
-    <SectionTitle eyebrow="" title="Готовые уроки" action={open?<Button secondary onClick={back}>К списку уроков</Button>:undefined}/>
-    {!open?<Panel><h2 lang="es">Condicional simple</h2>
-      <p>Пробный урок · выбор ответа, пропуск и сопоставление.</p>
-      <Button onClick={openLesson}>Открыть пробный урок</Button>
+    <SectionTitle eyebrow="" title="Готовые уроки" action={open&&!board?<Button secondary onClick={back}>К списку уроков</Button>:undefined}/>
+    {board?<Suspense fallback={<p role="status">Открываем доску…</p>}><CondicionalBoard back={()=>{setBoard(false);if(open)back();}}/></Suspense>:!open?<Panel><h2 lang="es">Condicional simple</h2>
+      <p>Интерактивная доска по уроку из Miro.</p>
+      <div className="form-actions"><Button onClick={()=>setBoard(true)}>Открыть доску</Button>
+      <Button secondary onClick={openLesson}>Открыть пробный урок</Button></div>
     </Panel>:<>
       <Panel><h2 lang="es">Condicional simple</h2>
         <p>Условное наклонение помогает вежливо попросить о чём-то, дать совет и описать воображаемую ситуацию.</p>
