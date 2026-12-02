@@ -21,7 +21,21 @@ test('teacher creates private student spaces; a student signs in, practices and 
     await login(student,code);await expect(student.locator('.student-name')).toContainText('Мария');
     await expect(student.getByRole('button',{name:'Мои ученики',exact:true})).toHaveCount(0);
     await expect(student.getByRole('button',{name:'Изменить план',exact:true})).toHaveCount(0);
-    await expect(student.getByRole('link',{name:'Уроки',exact:true})).toBeVisible();
+    await expect(student.getByRole('link',{name:'Кабинет ученика',exact:true})).toBeVisible();
+    await expect(student.getByRole('link',{name:'Уроки',exact:true})).toHaveCount(0);
+    await expect(student.getByRole('link',{name:'Готовые уроки',exact:true})).toHaveCount(0);
+    await student.getByRole('link',{name:'Кабинет ученика',exact:true}).click();
+    await expect(student.getByRole('heading',{name:'Кабинет ученика',exact:true})).toBeVisible();
+    await expect(student.getByRole('heading',{name:'Практика целых фраз',exact:true})).toBeVisible();
+    if(process.env.DIAGNOSTICS_ENABLED==='true'){
+      const cabinet=student.getByRole('navigation',{name:'Разделы кабинета ученика'});
+      await cabinet.getByRole('link',{name:'Диагностика'}).click();
+      await expect(student.getByRole('heading',{name:'Diagnóstico ELE'})).toBeVisible();
+      await expect(student.getByRole('navigation',{name:'Основная навигация'}).getByRole('link',{name:'Диагностика'})).toHaveCount(0);
+    }
+    await student.goto('/#ready?lesson=condicional');
+    await expect(student.getByText('Этот раздел доступен преподавателям.')).toBeVisible();
+
     expect((await student.request.get('/api/students')).status()).toBe(403);
     expect((await student.request.get('/api/state',{headers:{'X-Student-Id':pavel.id}})).status()).toBe(403);
     await student.getByRole('link',{name:/^Автоматизация/}).click();await student.getByRole('button',{name:'Упражнения формат 17 языков',exact:true}).click();
@@ -100,4 +114,24 @@ test('mobile teacher can issue a replacement code; the old login expires and the
     await page.screenshot({path:'test-results/teacher-students-mobile.png',fullPage:true,animations:'disabled'});
     await student.getByRole('button',{name:'Выйти',exact:true}).first().click();await expect(student.getByLabel('Личный код доступа', {exact:true})).toBeVisible();
   }finally{await context.close();}
+});
+
+
+test('teacher can open the ready lesson and check three interactive exercise types',async({page})=>{
+  await login(page,'teacher-browser-code-for-tests');
+  const created=await (await page.request.post('/api/students',{data:{name:'Образец готового урока'}})).json();
+  await page.reload();
+  await page.locator('.student-card').filter({hasText:created.student.name}).getByRole('button',{name:'Открыть кабинет'}).click();
+  await page.getByRole('link',{name:'Готовые уроки',exact:true}).click();
+  await page.getByRole('button',{name:'Открыть пробный урок'}).click();
+  await page.getByRole('button',{name:'Совет',exact:true}).click();
+  await expect(page.getByText(/Пока неверно. Обратите внимание/)).toBeVisible();
+  await page.getByRole('button',{name:'Вежливая просьба',exact:true}).click();
+  await expect(page.getByText('Верно. Это вежливая просьба.')).toBeVisible();
+  await page.getByLabel(/Si tuviera más tiempo/).fill('viajaría');
+  await page.getByRole('button',{name:'Проверить форму'}).click();
+  await page.getByLabel('No puedo dormir bien.').selectOption('descanso');
+  await page.getByLabel('Me da miedo hablar en público.').selectOption('habla');
+  await page.getByRole('button',{name:'Проверить пары'}).click();
+  await expect(page.getByText('Верно.',{exact:true})).toHaveCount(3);
 });

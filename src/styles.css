@@ -144,3 +144,7 @@
 .diagnostic-skills small { display: block; margin-top: .25rem; font-weight: normal; color: var(--muted); }
 .diagnostic-evidence { margin-block: .75rem; overflow-wrap: anywhere; }
 .diagnostic-evidence summary { cursor: pointer; }
+
+.student-cabinet-navigation { margin-bottom: 1.25rem; }
+.student-cabinet-navigation a { padding: .5rem .85rem; border-radius: .65rem; }
+.student-cabinet-navigation a.active { background: var(--navy); color: var(--white); }

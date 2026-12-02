@@ -1,3 +1,5 @@
+import {StudentCabinet} from './student-cabinet';
+import {ReadyLessons} from './ready-lessons';
 import {DiagnosticsPage} from './diagnostics';
 import {MonthlyCheckIn} from './monthly-plans';
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
@@ -9,7 +11,7 @@ import type {AppState,AccessSession,WorkspaceMeta} from './types';
 import {api,workspaceApi,uploadPdf,ApiError} from './api';
 import {Button,Loading,Modal} from './ui';
 import {paymentBalance} from './payment-balance';
-import {PlanPage,CabinetPage,StudentLessonsPage,ProgressPage,PaymentPage} from './overview';
+import {PlanPage,CabinetPage,ProgressPage,PaymentPage} from './overview';
 import {CardsPage} from './cards';
 import {VerbsPage} from './verbs';
 import {SpeechPage,ListeningPage} from './speech';
@@ -19,7 +21,7 @@ import {WordsPage} from './words';
 import './styles.css';
 import './theme.css';
 
-const components={plan:PlanPage,words:WordsPage,cabinet:CabinetPage,cards:CardsPage,verbs:VerbsPage,speech:SpeechPage,listening:ListeningPage,reading:ReadingPage,progress:ProgressPage,payment:PaymentPage,diagnostics:DiagnosticsPage};
+const components={plan:PlanPage,words:WordsPage,cabinet:CabinetPage,cards:CardsPage,verbs:VerbsPage,speech:SpeechPage,listening:ListeningPage,reading:ReadingPage,progress:ProgressPage,payment:PaymentPage,diagnostics:DiagnosticsPage,ready:ReadyLessons};
 function App(){
   const [session,setSession]=useState<AccessSession|null>(null),[selected,setSelected]=useState<string|null>(null);
   const [error,setError]=useState(''),[toast,setToast]=useState(''),[code,setCode]=useState(''),[saving,setSaving]=useState(false);
@@ -58,8 +60,10 @@ function StudentWorkspace({studentId,session,notify,expired,logout,roster}:{stud
   async function run<T,>(task:()=>Promise<T>,success?:string):Promise<T|undefined>{try{const result=await task();await refresh();if(success)notify(success);return result;}catch(e){if(e instanceof ApiError&&e.status===401)expired();else notify((e as Error).message);return undefined;}}
   if(error&&!data)return <div className="login-screen"><h1>Не удалось открыть кабинет</h1><p role="alert">{error}</p><Button onClick={()=>void refresh().catch(()=>{})}>Попробовать ещё раз</Button>{teacher&&<Button secondary onClick={roster}>Мои ученики</Button>}</div>;
   if(!data)return <Loading/>;
-  const Page=tab==='cabinet'&&!teacher?StudentLessonsPage:components[tab],due=data.state.cards.filter(c=>c.enabled&&(c.seen===0||Date.parse(c.due)<=Date.now())).length;
-  const available=tabs.filter(item=>item.id!=='diagnostics'||data.meta.diagnostics),exportURL='/api/export?studentId='+encodeURIComponent(studentId);
+  const cabinetTab=!teacher&&(['cabinet','progress','diagnostics'] as Tab[]).includes(tab);
+  const activeTab=cabinetTab?'progress':tab;
+  const Page=cabinetTab?StudentCabinet:components[tab],due=data.state.cards.filter(c=>c.enabled&&(c.seen===0||Date.parse(c.due)<=Date.now())).length;
+  const available=tabs.filter(({id})=>id==='ready'?teacher:id==='diagnostics'?teacher&&data.meta.diagnostics:id!=='cabinet'||teacher),exportURL='/api/export?studentId='+encodeURIComponent(studentId);
   const balance=!teacher&&!balanceAcknowledged?paymentBalance(data.state):null;
   const dismissBalance=()=>setBalanceAcknowledged(true);
   return <AppContext.Provider value={{...data,api:client,uploadPdf:file=>uploadPdf(file,studentId),refresh,notify,go,run}}>{balance&&<Modal title="Остаток оплаченных уроков" close={dismissBalance}>
@@ -76,7 +80,7 @@ function StudentWorkspace({studentId,session,notify,expired,logout,roster}:{stud
       <a href={exportURL} className="icon-btn" title="Скачать резервную копию" aria-label="Скачать резервную копию"><Download size={19}/></a>
       <button className="icon-btn navigation-toggle" aria-label={mobile?'Закрыть меню':'Открыть меню'} aria-expanded={mobile} aria-controls="main-navigation" onClick={()=>setMobile(!mobile)}>{mobile?<X size={24}/>:<Menu size={24}/>}</button>
     </WorkspaceHeader>
-    <div className="workspace-main"><nav id="main-navigation" className={'primary-nav '+(mobile?'is-open':'')} aria-label="Основная навигация">{available.map(item=><a key={item.id} href={'#'+item.id} className={tab===item.id?'active':''} aria-current={tab===item.id?'page':undefined}><span>{item.id==='cabinet'?(teacher?'Кабинет':'Уроки'):item.label}</span>{item.id==='cards'&&due>0&&<span className="nav-count">{due}</span>}</a>)}<div className="mobile-utilities">{teacher&&<button className="text-link" onClick={roster}><Users size={17}/> Мои ученики</button>}<button className="text-link" onClick={()=>void refresh().catch(()=>{})}><RefreshCw size={17}/> Обновить данные</button><a href={exportURL} className="text-link"><Download size={17}/> Скачать резервную копию</a>{data.meta.protected&&<button className="text-link" onClick={logout}><LogOut size={17}/> Выйти</button>}</div></nav>
+    <div className="workspace-main"><nav id="main-navigation" className={'primary-nav '+(mobile?'is-open':'')} aria-label="Основная навигация">{available.map(item=><a key={item.id} href={'#'+item.id} className={activeTab===item.id?'active':''} aria-current={activeTab===item.id?'page':undefined}><span>{item.id==='progress'&&!teacher?'Кабинет ученика':item.label}</span>{item.id==='cards'&&due>0&&<span className="nav-count">{due}</span>}</a>)}<div className="mobile-utilities">{teacher&&<button className="text-link" onClick={roster}><Users size={17}/> Мои ученики</button>}<button className="text-link" onClick={()=>void refresh().catch(()=>{})}><RefreshCw size={17}/> Обновить данные</button><a href={exportURL} className="text-link"><Download size={17}/> Скачать резервную копию</a>{data.meta.protected&&<button className="text-link" onClick={logout}><LogOut size={17}/> Выйти</button>}</div></nav>
       <div className="student-context"><span>{teacher?'Кабинет ученика:':'Ваш кабинет:'}</span><span className="student-name">{data.meta.student.name} <span>· {data.state.plan.level.split('·')[0].trim()}</span></span><span className="context-caption">{teacher?'Доступ преподавателя':'Личные материалы и прогресс'}</span></div>
       <main className="content" key={tab+route.search}>{data.meta.demo&&<TrialNotice/>}{error&&<p role="alert">{error}</p>}{!balance&&<Page/>}</main><footer className="footer"><span>Mi español · {data.meta.student.name}</span><span>Учебные материалы и практика</span></footer>
     </div></div></AppContext.Provider>;
