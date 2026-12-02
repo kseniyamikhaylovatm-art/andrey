@@ -57,7 +57,7 @@ export interface AppState {
 }
 export interface StudentProfile {archivedAt?:string;id:string;name:string;createdAt:string;level:string;cards:number;attempts:number;lastPractice:string|null;miroBoardUrl?:string;payment?:PaymentSummary}
 export interface AccessSession {colleague?:boolean;authenticated:boolean;protected:boolean;teacherConfigured:boolean;demo?:boolean;role?:'teacher'|'student';studentId?:string}
-export interface WorkspaceMeta {colleague?:boolean;ai:boolean;protected:boolean;verbs:string[];demo?:boolean;miro?:boolean;role:'teacher'|'student';student:StudentProfile}
+export interface WorkspaceMeta {diagnostics?:boolean;colleague?:boolean;ai:boolean;protected:boolean;verbs:string[];demo?:boolean;miro?:boolean;role:'teacher'|'student';student:StudentProfile}
 
 export interface Payment {id:string;date:string;lessons?:number;note?:string}
 export interface PaymentSummary {paid:number;used:number;remaining:number;last:string|null}

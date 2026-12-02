@@ -1,3 +1,4 @@
+import {DiagnosticsPage} from './diagnostics';
 import {MonthlyCheckIn} from './monthly-plans';
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -18,7 +19,7 @@ import {WordsPage} from './words';
 import './styles.css';
 import './theme.css';
 
-const components={plan:PlanPage,words:WordsPage,cabinet:CabinetPage,cards:CardsPage,verbs:VerbsPage,speech:SpeechPage,listening:ListeningPage,reading:ReadingPage,progress:ProgressPage,payment:PaymentPage};
+const components={plan:PlanPage,words:WordsPage,cabinet:CabinetPage,cards:CardsPage,verbs:VerbsPage,speech:SpeechPage,listening:ListeningPage,reading:ReadingPage,progress:ProgressPage,payment:PaymentPage,diagnostics:DiagnosticsPage};
 function App(){
   const [session,setSession]=useState<AccessSession|null>(null),[selected,setSelected]=useState<string|null>(null);
   const [error,setError]=useState(''),[toast,setToast]=useState(''),[code,setCode]=useState(''),[saving,setSaving]=useState(false);
@@ -58,7 +59,7 @@ function StudentWorkspace({studentId,session,notify,expired,logout,roster}:{stud
   if(error&&!data)return <div className="login-screen"><h1>Не удалось открыть кабинет</h1><p role="alert">{error}</p><Button onClick={()=>void refresh().catch(()=>{})}>Попробовать ещё раз</Button>{teacher&&<Button secondary onClick={roster}>Мои ученики</Button>}</div>;
   if(!data)return <Loading/>;
   const Page=tab==='cabinet'&&!teacher?StudentLessonsPage:components[tab],due=data.state.cards.filter(c=>c.enabled&&(c.seen===0||Date.parse(c.due)<=Date.now())).length;
-  const available=tabs,exportURL='/api/export?studentId='+encodeURIComponent(studentId);
+  const available=tabs.filter(item=>item.id!=='diagnostics'||data.meta.diagnostics),exportURL='/api/export?studentId='+encodeURIComponent(studentId);
   const balance=!teacher&&!balanceAcknowledged?paymentBalance(data.state):null;
   const dismissBalance=()=>setBalanceAcknowledged(true);
   return <AppContext.Provider value={{...data,api:client,uploadPdf:file=>uploadPdf(file,studentId),refresh,notify,go,run}}>{balance&&<Modal title="Остаток оплаченных уроков" close={dismissBalance}>

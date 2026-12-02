@@ -1,0 +1,583 @@
+{
+  "version": "0.1",
+  "status": "draft",
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "edge_statuses": [
+    "below_range",
+    "above_range",
+    "insufficient_evidence"
+  ],
+  "channels": [
+    "recognition",
+    "elicited",
+    "spontaneous"
+  ],
+  "competencies": [
+    {
+      "id": "MON",
+      "ru": "Монолог",
+      "es": "Expresión oral",
+      "microcompetencies": [
+        {
+          "id": "MON.task",
+          "ru": "Выполнение задачи"
+        },
+        {
+          "id": "MON.develop",
+          "ru": "Развитие мысли"
+        },
+        {
+          "id": "MON.coherence",
+          "ru": "Связность"
+        },
+        {
+          "id": "MON.fluency",
+          "ru": "Беглость"
+        },
+        {
+          "id": "MON.strategy",
+          "ru": "Компенсация"
+        },
+        {
+          "id": "MON.register",
+          "ru": "Регистр"
+        }
+      ]
+    },
+    {
+      "id": "DIA",
+      "ru": "Диалог",
+      "es": "Interacción oral",
+      "microcompetencies": [
+        {
+          "id": "DIA.respond",
+          "ru": "Реакция на смысл"
+        },
+        {
+          "id": "DIA.initiate",
+          "ru": "Инициатива"
+        },
+        {
+          "id": "DIA.turn",
+          "ru": "Управление репликами"
+        },
+        {
+          "id": "DIA.repair",
+          "ru": "Уточнение"
+        },
+        {
+          "id": "DIA.negotiate",
+          "ru": "Согласование"
+        },
+        {
+          "id": "DIA.register",
+          "ru": "Регистр"
+        },
+        {
+          "id": "DIA.goal",
+          "ru": "Достижение цели"
+        }
+      ]
+    },
+    {
+      "id": "REA",
+      "ru": "Чтение",
+      "es": "Comprensión lectora",
+      "microcompetencies": [
+        {
+          "id": "REA.gist",
+          "ru": "Основная мысль"
+        },
+        {
+          "id": "REA.scan",
+          "ru": "Поиск факта"
+        },
+        {
+          "id": "REA.detail",
+          "ru": "Условия и детали"
+        },
+        {
+          "id": "REA.infer",
+          "ru": "Вывод"
+        },
+        {
+          "id": "REA.cohesion",
+          "ru": "Связи"
+        },
+        {
+          "id": "REA.intent",
+          "ru": "Позиция"
+        },
+        {
+          "id": "REA.synth",
+          "ru": "Сопоставление"
+        }
+      ]
+    },
+    {
+      "id": "WRI",
+      "ru": "Письмо",
+      "es": "Expresión escrita",
+      "microcompetencies": [
+        {
+          "id": "WRI.task",
+          "ru": "Выполнение задачи"
+        },
+        {
+          "id": "WRI.genre",
+          "ru": "Жанр и регистр"
+        },
+        {
+          "id": "WRI.coherence",
+          "ru": "Связность"
+        },
+        {
+          "id": "WRI.develop",
+          "ru": "Развитие идей"
+        },
+        {
+          "id": "WRI.orthography",
+          "ru": "Орфография"
+        }
+      ]
+    },
+    {
+      "id": "LIS",
+      "ru": "Аудирование",
+      "es": "Comprensión auditiva",
+      "microcompetencies": [
+        {
+          "id": "LIS.gist",
+          "ru": "Основная мысль"
+        },
+        {
+          "id": "LIS.detail",
+          "ru": "Детали"
+        },
+        {
+          "id": "LIS.sequence",
+          "ru": "Последовательность"
+        },
+        {
+          "id": "LIS.segmentation",
+          "ru": "Сегментация"
+        },
+        {
+          "id": "LIS.infer",
+          "ru": "Вывод"
+        },
+        {
+          "id": "LIS.intent",
+          "ru": "Намерение"
+        },
+        {
+          "id": "LIS.variation",
+          "ru": "Разновидности речи"
+        }
+      ]
+    },
+    {
+      "id": "GRM",
+      "ru": "Грамматика",
+      "es": "Competencia gramatical",
+      "microcompetencies": [
+        {
+          "id": "GRM.morph",
+          "ru": "Морфология"
+        },
+        {
+          "id": "GRM.tense",
+          "ru": "Время и аспект"
+        },
+        {
+          "id": "GRM.mood",
+          "ru": "Наклонение"
+        },
+        {
+          "id": "GRM.reference",
+          "ru": "Референция"
+        },
+        {
+          "id": "GRM.syntax",
+          "ru": "Синтаксис"
+        },
+        {
+          "id": "GRM.discourse",
+          "ru": "Выбор формы в контексте"
+        }
+      ]
+    },
+    {
+      "id": "PHO",
+      "ru": "Произношение",
+      "es": "Competencia fonológica",
+      "microcompetencies": [
+        {
+          "id": "PHO.intelligibility",
+          "ru": "Понятность"
+        },
+        {
+          "id": "PHO.segment",
+          "ru": "Звуки"
+        },
+        {
+          "id": "PHO.stress",
+          "ru": "Ударение"
+        },
+        {
+          "id": "PHO.prosody",
+          "ru": "Просодия"
+        },
+        {
+          "id": "PHO.chunking",
+          "ru": "Членение"
+        }
+      ]
+    },
+    {
+      "id": "LEX",
+      "ru": "Словарный запас",
+      "es": "Competencia léxica",
+      "microcompetencies": [
+        {
+          "id": "LEX.recognition",
+          "ru": "Узнавание"
+        },
+        {
+          "id": "LEX.context",
+          "ru": "Значение в контексте"
+        },
+        {
+          "id": "LEX.collocation",
+          "ru": "Коллокации"
+        },
+        {
+          "id": "LEX.retrieval",
+          "ru": "Извлечение"
+        },
+        {
+          "id": "LEX.precision",
+          "ru": "Точность"
+        },
+        {
+          "id": "LEX.register",
+          "ru": "Регистр"
+        },
+        {
+          "id": "LEX.flexibility",
+          "ru": "Перефразирование"
+        },
+        {
+          "id": "LEX.range",
+          "ru": "Диапазон"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic.GRM.agreement",
+      "ru": "Согласование",
+      "level_hint": "A1",
+      "micro_id": "GRM.morph",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.present",
+      "ru": "Presente de indicativo",
+      "level_hint": "A1",
+      "micro_id": "GRM.tense",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.ser_estar_hay",
+      "ru": "Ser / estar / hay",
+      "level_hint": "A1",
+      "micro_id": "GRM.discourse",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.articles",
+      "ru": "Артикли",
+      "level_hint": "A1",
+      "micro_id": "GRM.reference",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.questions",
+      "ru": "Вопросительные конструкции",
+      "level_hint": "A1",
+      "micro_id": "GRM.syntax",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.prepositions",
+      "ru": "Базовые предлоги",
+      "level_hint": "A1",
+      "micro_id": "GRM.syntax",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.perfecto",
+      "ru": "Pretérito perfecto",
+      "level_hint": "A2",
+      "micro_id": "GRM.tense",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.indefinido",
+      "ru": "Pretérito indefinido",
+      "level_hint": "A2",
+      "micro_id": "GRM.tense",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.imperfecto",
+      "ru": "Pretérito imperfecto",
+      "level_hint": "A2",
+      "micro_id": "GRM.tense",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.future_periphrasis",
+      "ru": "Ir a + infinitivo",
+      "level_hint": "A2",
+      "micro_id": "GRM.tense",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.object_pronouns",
+      "ru": "Местоимения OD/OI",
+      "level_hint": "A2",
+      "micro_id": "GRM.reference",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.comparison",
+      "ru": "Сравнение",
+      "level_hint": "A2",
+      "micro_id": "GRM.syntax",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.past_contrast",
+      "ru": "Контраст прошедших времен",
+      "level_hint": "B1",
+      "micro_id": "GRM.discourse",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.subj_present",
+      "ru": "Presente de subjuntivo",
+      "level_hint": "B1",
+      "micro_id": "GRM.mood",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.relative",
+      "ru": "Относительные конструкции",
+      "level_hint": "B1",
+      "micro_id": "GRM.syntax",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.conditional",
+      "ru": "Condicional",
+      "level_hint": "B1",
+      "micro_id": "GRM.mood",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.hypothesis",
+      "ru": "Условные гипотезы",
+      "level_hint": "B2",
+      "micro_id": "GRM.mood",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.subj_past",
+      "ru": "Imperfecto de subjuntivo",
+      "level_hint": "B2",
+      "micro_id": "GRM.mood",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.reported",
+      "ru": "Косвенная речь",
+      "level_hint": "B2",
+      "micro_id": "GRM.discourse",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.passive_impersonal",
+      "ru": "Пассивные/безличные конструкции",
+      "level_hint": "B2",
+      "micro_id": "GRM.syntax",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.concession",
+      "ru": "Уступка и модальность",
+      "level_hint": "C1",
+      "micro_id": "GRM.mood",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.focus",
+      "ru": "Информационная структура и фокус",
+      "level_hint": "C1",
+      "micro_id": "GRM.discourse",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.complex_subordination",
+      "ru": "Сложное подчинение",
+      "level_hint": "C1",
+      "micro_id": "GRM.syntax",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.GRM.register_syntax",
+      "ru": "Стилистическое варьирование синтаксиса",
+      "level_hint": "C2",
+      "micro_id": "GRM.discourse",
+      "source": "PCIC Gramática",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.daily",
+      "ru": "Быт",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.housing",
+      "ru": "Жильё",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.health",
+      "ru": "Здоровье",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.work",
+      "ru": "Работа",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.education",
+      "ru": "Образование",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.services",
+      "ru": "Услуги и администрация",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.travel",
+      "ru": "Поездки",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.relations",
+      "ru": "Отношения",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.society",
+      "ru": "Общество",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.media",
+      "ru": "Медиа",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.abstract",
+      "ru": "Абстрактные понятия",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.collocations",
+      "ru": "Устойчивые сочетания",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.polysemy",
+      "ru": "Многозначность",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.register",
+      "ru": "Регистр",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    },
+    {
+      "id": "topic.LEX.idioms",
+      "ru": "Фразеология",
+      "level_hint": null,
+      "source": "PCIC Nociones generales/específicas; Funciones",
+      "status": "draft_mapping"
+    }
+  ]
+}

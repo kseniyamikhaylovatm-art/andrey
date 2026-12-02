@@ -1,0 +1,2932 @@
+{
+  "version": "0.1",
+  "status": "draft_only",
+  "warning_ru": "Демонстрационные задания для реализации форматов; не откалиброваны, аудио не записано, локальные рубрики не утверждены. Не публиковать как тест уровня.",
+  "items": [
+    {
+      "id": "REA-A1-001",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿A qué hora abre el sábado?",
+      "primary_micro_ids": [
+        "REA.scan"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "La biblioteca abre de lunes a viernes de 9 a 14. Los sábados abre de 10 a 13. El domingo está cerrada."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "A las nueve"
+        },
+        {
+          "id": "1",
+          "label": "A las diez"
+        },
+        {
+          "id": "2",
+          "label": "A las catorce"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "reading-A1"
+    },
+    {
+      "id": "REA-A1-002",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué día no abre?",
+      "primary_micro_ids": [
+        "REA.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "La biblioteca abre de lunes a viernes de 9 a 14. Los sábados abre de 10 a 13. El domingo está cerrada."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Domingo"
+        },
+        {
+          "id": "1",
+          "label": "Viernes"
+        },
+        {
+          "id": "2",
+          "label": "Sábado"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "reading-A1"
+    },
+    {
+      "id": "REA-A2-003",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Cuándo será la reunión?",
+      "primary_micro_ids": [
+        "REA.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "Hola, Marta. La reunión del jueves pasa al viernes a las seis. Si no puedes venir, avísame antes del jueves al mediodía. El lugar sigue siendo el mismo."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "El jueves a las seis"
+        },
+        {
+          "id": "1",
+          "label": "El viernes al mediodía"
+        },
+        {
+          "id": "2",
+          "label": "El viernes a las seis"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "dependence_group_id": "reading-A2"
+    },
+    {
+      "id": "REA-A2-004",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué debe hacer Marta si no puede asistir?",
+      "primary_micro_ids": [
+        "REA.infer"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "Hola, Marta. La reunión del jueves pasa al viernes a las seis. Si no puedes venir, avísame antes del jueves al mediodía. El lugar sigue siendo el mismo."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Avisar antes del jueves al mediodía"
+        },
+        {
+          "id": "1",
+          "label": "Cambiar el lugar"
+        },
+        {
+          "id": "2",
+          "label": "Esperar hasta el viernes"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "reading-A2"
+    },
+    {
+      "id": "REA-B1-005",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué explica principalmente el texto?",
+      "primary_micro_ids": [
+        "REA.gist"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "Cuando se inauguró el centro vecinal, muchos esperaban que las actividades fueran gratuitas. Al principio hubo pocas inscripciones: el precio resultaba alto para algunas familias. El centro decidió ofrecer una tarifa reducida a quienes la solicitaran. Desde entonces ha aumentado la participación, aunque todavía faltan voluntarios para ampliar los horarios."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "El cierre del centro"
+        },
+        {
+          "id": "1",
+          "label": "Un cambio que mejoró la participación"
+        },
+        {
+          "id": "2",
+          "label": "La historia de todos los voluntarios"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "reading-B1"
+    },
+    {
+      "id": "REA-B1-006",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué problema continúa?",
+      "primary_micro_ids": [
+        "REA.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "Cuando se inauguró el centro vecinal, muchos esperaban que las actividades fueran gratuitas. Al principio hubo pocas inscripciones: el precio resultaba alto para algunas familias. El centro decidió ofrecer una tarifa reducida a quienes la solicitaran. Desde entonces ha aumentado la participación, aunque todavía faltan voluntarios para ampliar los horarios."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Faltan voluntarios"
+        },
+        {
+          "id": "1",
+          "label": "Nadie pide descuentos"
+        },
+        {
+          "id": "2",
+          "label": "No se conoce el precio"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "reading-B1"
+    },
+    {
+      "id": "REA-B2-007",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué defiende el autor?",
+      "primary_micro_ids": [
+        "REA.intent"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "El teletrabajo puede reducir desplazamientos, pero no garantiza una jornada más corta. Si la empresa no define cuándo termina el día laboral, la flexibilidad puede convertirse en disponibilidad permanente. Por eso, más que imponer un único horario, conviene acordar franjas de contacto y medir resultados en lugar de presencia."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Prohibir el teletrabajo"
+        },
+        {
+          "id": "1",
+          "label": "Controlar la presencia todo el día"
+        },
+        {
+          "id": "2",
+          "label": "Combinar flexibilidad con límites acordados"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "dependence_group_id": "reading-B2"
+    },
+    {
+      "id": "REA-B2-008",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿A qué se refiere «por eso»?",
+      "primary_micro_ids": [
+        "REA.cohesion"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "El teletrabajo puede reducir desplazamientos, pero no garantiza una jornada más corta. Si la empresa no define cuándo termina el día laboral, la flexibilidad puede convertirse en disponibilidad permanente. Por eso, más que imponer un único horario, conviene acordar franjas de contacto y medir resultados en lugar de presencia."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Al riesgo de disponibilidad permanente"
+        },
+        {
+          "id": "1",
+          "label": "Al ahorro de desplazamientos únicamente"
+        },
+        {
+          "id": "2",
+          "label": "A la prohibición de horarios"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "reading-B2"
+    },
+    {
+      "id": "REA-C1-009",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué cuestiona el autor?",
+      "primary_micro_ids": [
+        "REA.intent"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "La propuesta municipal de revitalizar el mercado se presenta como una intervención neutral. Sin embargo, al privilegiar comercios capaces de asumir alquileres elevados, desplaza silenciosamente las actividades que dice proteger. No se trata de rechazar la inversión, sino de preguntarse qué significa conservar un mercado si se conserva el edificio pero se altera el tejido social que le daba sentido."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Toda inversión privada"
+        },
+        {
+          "id": "1",
+          "label": "La identificación de conservar con mantener el edificio"
+        },
+        {
+          "id": "2",
+          "label": "La necesidad de renovar instalaciones"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "reading-C1"
+    },
+    {
+      "id": "REA-C1-010",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué presupone el último argumento?",
+      "primary_micro_ids": [
+        "REA.infer"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "La propuesta municipal de revitalizar el mercado se presenta como una intervención neutral. Sin embargo, al privilegiar comercios capaces de asumir alquileres elevados, desplaza silenciosamente las actividades que dice proteger. No se trata de rechazar la inversión, sino de preguntarse qué significa conservar un mercado si se conserva el edificio pero se altera el tejido social que le daba sentido."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "La dimensión social forma parte del valor del mercado"
+        },
+        {
+          "id": "1",
+          "label": "El edificio carece de valor arquitectónico"
+        },
+        {
+          "id": "2",
+          "label": "Los alquileres no afectan a los negocios"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "reading-C1"
+    },
+    {
+      "id": "REA-C2-011",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿En qué discrepan principalmente A y B?",
+      "primary_micro_ids": [
+        "REA.synth"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "A: Se ha celebrado que el archivo digital democratice el acceso al pasado. Pero la aparente abundancia puede ocultar la selección previa: lo que no se digitaliza parece no haber existido. B: La selección no nació con lo digital; también un archivo físico organiza silencios. El reto no es imaginar un soporte inocente, sino hacer visibles los criterios de inclusión y exclusión, y permitir que otros los cuestionen."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "En si existe selección"
+        },
+        {
+          "id": "1",
+          "label": "En si digitalizar es técnicamente posible"
+        },
+        {
+          "id": "2",
+          "label": "En si el sesgo puede atribuirse específicamente al soporte digital"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "dependence_group_id": "reading-C2"
+    },
+    {
+      "id": "REA-C2-012",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "REA",
+      "type": "single_choice",
+      "prompt_es": "¿Qué alternativa plantea B al ideal de neutralidad?",
+      "primary_micro_ids": [
+        "REA.intent"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "A: Se ha celebrado que el archivo digital democratice el acceso al pasado. Pero la aparente abundancia puede ocultar la selección previa: lo que no se digitaliza parece no haber existido. B: La selección no nació con lo digital; también un archivo físico organiza silencios. El reto no es imaginar un soporte inocente, sino hacer visibles los criterios de inclusión y exclusión, y permitir que otros los cuestionen."
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Transparencia y posibilidad de cuestionar criterios"
+        },
+        {
+          "id": "1",
+          "label": "Digitalizar sin ningún criterio"
+        },
+        {
+          "id": "2",
+          "label": "Volver únicamente al papel"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "reading-C2"
+    },
+    {
+      "id": "LIS-A1-013",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿A qué hora sale?",
+      "primary_micro_ids": [
+        "LIS.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "Atención: el autobús número cinco sale a las diez y cuarto de la parada dos.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "10:15"
+        },
+        {
+          "id": "1",
+          "label": "10:45"
+        },
+        {
+          "id": "2",
+          "label": "11:15"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "listening-A1"
+    },
+    {
+      "id": "LIS-A1-014",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿De qué parada?",
+      "primary_micro_ids": [
+        "LIS.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "Atención: el autobús número cinco sale a las diez y cuarto de la parada dos.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "1"
+        },
+        {
+          "id": "1",
+          "label": "2"
+        },
+        {
+          "id": "2",
+          "label": "5"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "listening-A1"
+    },
+    {
+      "id": "LIS-A2-015",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿A qué hora quedan?",
+      "primary_micro_ids": [
+        "LIS.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "—¿Quedamos mañana a las cinco? —A esa hora trabajo. ¿Te viene bien a las siete? —Sí, pero cerca de la estación, que luego tengo que coger el tren.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "A las cinco"
+        },
+        {
+          "id": "1",
+          "label": "A las seis"
+        },
+        {
+          "id": "2",
+          "label": "A las siete"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "dependence_group_id": "listening-A2"
+    },
+    {
+      "id": "LIS-A2-016",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Por qué cerca de la estación?",
+      "primary_micro_ids": [
+        "LIS.infer"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "—¿Quedamos mañana a las cinco? —A esa hora trabajo. ¿Te viene bien a las siete? —Sí, pero cerca de la estación, que luego tengo que coger el tren.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Una persona tiene que coger el tren"
+        },
+        {
+          "id": "1",
+          "label": "La estación está cerrada"
+        },
+        {
+          "id": "2",
+          "label": "Trabajan en la estación"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "listening-A2"
+    },
+    {
+      "id": "LIS-B1-017",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué hizo después de encontrar cerrado?",
+      "primary_micro_ids": [
+        "LIS.sequence"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "Ayer fui a recoger el pedido, pero habían cambiado el horario sin avisarme. Llamé al número del mensaje y me dijeron que podía pedir otra entrega. Al final elegí recogerlo hoy porque estaré por el barrio. Espero que esta vez esté abierto.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Canceló el pedido"
+        },
+        {
+          "id": "1",
+          "label": "Llamó al número del mensaje"
+        },
+        {
+          "id": "2",
+          "label": "Volvió a casa sin preguntar"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "listening-B1"
+    },
+    {
+      "id": "LIS-B1-018",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué decidió finalmente?",
+      "primary_micro_ids": [
+        "LIS.detail"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "Ayer fui a recoger el pedido, pero habían cambiado el horario sin avisarme. Llamé al número del mensaje y me dijeron que podía pedir otra entrega. Al final elegí recogerlo hoy porque estaré por el barrio. Espero que esta vez esté abierto.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Solicitar un reembolso"
+        },
+        {
+          "id": "1",
+          "label": "Recibirlo por correo"
+        },
+        {
+          "id": "2",
+          "label": "Recogerlo hoy"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "dependence_group_id": "listening-B1"
+    },
+    {
+      "id": "LIS-B2-019",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué postura tiene la segunda persona?",
+      "primary_micro_ids": [
+        "LIS.intent"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "—¿De verdad crees que la aplicación ha mejorado la comunicación? —Depende. Ahora encontramos los documentos antes, pero también recibimos mensajes a cualquier hora. No diría que haya sido un fracaso; lo que falta es acordar cuándo merece la pena interrumpir a alguien.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Reconoce ventajas y señala un problema"
+        },
+        {
+          "id": "1",
+          "label": "Considera inútil la aplicación"
+        },
+        {
+          "id": "2",
+          "label": "Quiere recibir más mensajes"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "listening-B2"
+    },
+    {
+      "id": "LIS-B2-020",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué solución sugiere?",
+      "primary_micro_ids": [
+        "LIS.infer"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "—¿De verdad crees que la aplicación ha mejorado la comunicación? —Depende. Ahora encontramos los documentos antes, pero también recibimos mensajes a cualquier hora. No diría que haya sido un fracaso; lo que falta es acordar cuándo merece la pena interrumpir a alguien.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Eliminar todos los documentos"
+        },
+        {
+          "id": "1",
+          "label": "Establecer criterios para contactar"
+        },
+        {
+          "id": "2",
+          "label": "Prohibir la comunicación digital"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "listening-B2"
+    },
+    {
+      "id": "LIS-C1-021",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué cuestiona el hablante?",
+      "primary_micro_ids": [
+        "LIS.intent"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "Se suele afirmar que el aumento de visitantes ha salvado al barrio. No pongo en duda que haya generado ingresos; lo discutible es quién los recibe. Si los pequeños negocios cierran y los beneficios se concentran fuera, podemos celebrar una mejora estadística que no se traduce en una mejora para quienes viven allí.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Que haya aumentado el turismo"
+        },
+        {
+          "id": "1",
+          "label": "Que existan ingresos"
+        },
+        {
+          "id": "2",
+          "label": "Que los indicadores agregados representen el bienestar vecinal"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "dependence_group_id": "listening-C1"
+    },
+    {
+      "id": "LIS-C1-022",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué dato sería más pertinente para su argumento?",
+      "primary_micro_ids": [
+        "LIS.infer"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "Se suele afirmar que el aumento de visitantes ha salvado al barrio. No pongo en duda que haya generado ingresos; lo discutible es quién los recibe. Si los pequeños negocios cierran y los beneficios se concentran fuera, podemos celebrar una mejora estadística que no se traduce en una mejora para quienes viven allí.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Distribución de los beneficios"
+        },
+        {
+          "id": "1",
+          "label": "Temperatura media del barrio"
+        },
+        {
+          "id": "2",
+          "label": "Número de fotografías de visitantes"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "listening-C1"
+    },
+    {
+      "id": "LIS-C2-023",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué implica la respuesta irónica?",
+      "primary_micro_ids": [
+        "LIS.intent"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "—El comité presume de haber escuchado a todos. —Bueno, si por escuchar entienden dejar que cada persona hable tres minutos y archivar el acta, desde luego. Otra cosa sería que alguna objeción hubiera modificado la propuesta. No niego que el trámite se cumpliera; dudo que la participación tuviera consecuencias.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "La consulta formal no equivale a influencia real"
+        },
+        {
+          "id": "1",
+          "label": "El comité incumplió necesariamente todos los trámites"
+        },
+        {
+          "id": "2",
+          "label": "La propuesta cambió por completo"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "dependence_group_id": "listening-C2"
+    },
+    {
+      "id": "LIS-C2-024",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "LIS",
+      "type": "single_choice",
+      "prompt_es": "¿Qué distinción establece?",
+      "primary_micro_ids": [
+        "LIS.infer"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "audio",
+        "private_script_es": "—El comité presume de haber escuchado a todos. —Bueno, si por escuchar entienden dejar que cada persona hable tres minutos y archivar el acta, desde luego. Otra cosa sería que alguna objeción hubiera modificado la propuesta. No niego que el trámite se cumpliera; dudo que la participación tuviera consecuencias.",
+        "asset_id": null,
+        "requires_recording_review": true,
+        "replay_limit": 2
+      },
+      "options": [
+        {
+          "id": "0",
+          "label": "Entre tres y cuatro minutos"
+        },
+        {
+          "id": "1",
+          "label": "Entre cumplimiento formal y participación efectiva"
+        },
+        {
+          "id": "2",
+          "label": "Entre dos comités"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "dependence_group_id": "listening-C2"
+    },
+    {
+      "id": "MON-A1-025",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "MON",
+      "type": "recorded_monologue",
+      "prompt_es": "Preséntate: di cómo te llamas, dónde vives y qué haces durante el día.",
+      "primary_micro_ids": [
+        "MON.task",
+        "MON.develop",
+        "MON.coherence",
+        "MON.fluency"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Transmitir datos básicos comprensibles.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "MON.task",
+          "MON.develop",
+          "MON.coherence",
+          "MON.fluency"
+        ],
+        "task_anchor_3_es": "Transmitir datos básicos comprensibles.",
+        "requires_local_anchors": true
+      },
+      "response_seconds": 45,
+      "dependence_group_id": "MON-A1-025"
+    },
+    {
+      "id": "MON-A2-026",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "MON",
+      "type": "recorded_monologue",
+      "prompt_es": "Cuenta cómo es un día habitual y qué haces cuando tienes tiempo libre.",
+      "primary_micro_ids": [
+        "MON.task",
+        "MON.develop",
+        "MON.coherence",
+        "MON.fluency"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Organizar hábitos y actividades con enlaces sencillos.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "MON.task",
+          "MON.develop",
+          "MON.coherence",
+          "MON.fluency"
+        ],
+        "task_anchor_3_es": "Organizar hábitos y actividades con enlaces sencillos.",
+        "requires_local_anchors": true
+      },
+      "response_seconds": 75,
+      "dependence_group_id": "MON-A2-026"
+    },
+    {
+      "id": "MON-B1-027",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "MON",
+      "type": "recorded_monologue",
+      "prompt_es": "Cuenta una ocasión en que cambiaste tus planes. Explica qué pasó y cómo resolviste la situación.",
+      "primary_micro_ids": [
+        "MON.task",
+        "MON.develop",
+        "MON.coherence",
+        "MON.fluency"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Narrar una secuencia y explicar una solución.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "MON.task",
+          "MON.develop",
+          "MON.coherence",
+          "MON.fluency"
+        ],
+        "task_anchor_3_es": "Narrar una secuencia y explicar una solución.",
+        "requires_local_anchors": true
+      },
+      "response_seconds": 120,
+      "dependence_group_id": "MON-B1-027"
+    },
+    {
+      "id": "MON-B2-028",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "MON",
+      "type": "recorded_monologue",
+      "prompt_es": "Explica qué ventajas y desventajas tiene trabajar desde casa. Defiende tu opción con razones y un ejemplo.",
+      "primary_micro_ids": [
+        "MON.task",
+        "MON.develop",
+        "MON.coherence",
+        "MON.fluency"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Desarrollar una postura y contrastar opciones.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "MON.task",
+          "MON.develop",
+          "MON.coherence",
+          "MON.fluency"
+        ],
+        "task_anchor_3_es": "Desarrollar una postura y contrastar opciones.",
+        "requires_local_anchors": true
+      },
+      "response_seconds": 120,
+      "dependence_group_id": "MON-B2-028"
+    },
+    {
+      "id": "MON-C1-029",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "MON",
+      "type": "recorded_monologue",
+      "prompt_es": "Explica cómo debería una ciudad equilibrar turismo y vida cotidiana. Considera una objeción y matiza tu propuesta.",
+      "primary_micro_ids": [
+        "MON.task",
+        "MON.develop",
+        "MON.coherence",
+        "MON.fluency"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Estructurar una posición compleja con matices.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "MON.task",
+          "MON.develop",
+          "MON.coherence",
+          "MON.fluency"
+        ],
+        "task_anchor_3_es": "Estructurar una posición compleja con matices.",
+        "requires_local_anchors": true
+      },
+      "response_seconds": 180,
+      "dependence_group_id": "MON-C1-029"
+    },
+    {
+      "id": "MON-C2-030",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "MON",
+      "type": "recorded_monologue",
+      "prompt_es": "Analiza la tensión entre comodidad digital y autonomía personal. Distingue situaciones, responde a una posible objeción y termina con una conclusión matizada.",
+      "primary_micro_ids": [
+        "MON.task",
+        "MON.develop",
+        "MON.coherence",
+        "MON.fluency"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Sintetizar y reorganizar perspectivas con precisión.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "MON.task",
+          "MON.develop",
+          "MON.coherence",
+          "MON.fluency"
+        ],
+        "task_anchor_3_es": "Sintetizar y reorganizar perspectivas con precisión.",
+        "requires_local_anchors": true
+      },
+      "response_seconds": 180,
+      "dependence_group_id": "MON-C2-030"
+    },
+    {
+      "id": "WRI-A1-031",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "WRI",
+      "type": "written_response",
+      "prompt_es": "Escribe un mensaje a una persona nueva. Di tu nombre, dónde vives y una actividad que te gusta.",
+      "primary_micro_ids": [
+        "WRI.task",
+        "WRI.genre",
+        "WRI.coherence",
+        "WRI.develop",
+        "WRI.orthography"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Mensaje con tres datos comprensibles.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "WRI.task",
+          "WRI.genre",
+          "WRI.coherence",
+          "WRI.develop",
+          "WRI.orthography"
+        ],
+        "task_anchor_3_es": "Mensaje con tres datos comprensibles.",
+        "requires_local_anchors": true
+      },
+      "suggested_word_range": [
+        20,
+        40
+      ],
+      "dependence_group_id": "WRI-A1-031"
+    },
+    {
+      "id": "WRI-A2-032",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "WRI",
+      "type": "written_response",
+      "prompt_es": "Escribe a un amigo para cambiar una cita. Explica por qué, propone otro día y pregunta si le viene bien.",
+      "primary_micro_ids": [
+        "WRI.task",
+        "WRI.genre",
+        "WRI.coherence",
+        "WRI.develop",
+        "WRI.orthography"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Comunicar el cambio, motivo y alternativa.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "WRI.task",
+          "WRI.genre",
+          "WRI.coherence",
+          "WRI.develop",
+          "WRI.orthography"
+        ],
+        "task_anchor_3_es": "Comunicar el cambio, motivo y alternativa.",
+        "requires_local_anchors": true
+      },
+      "suggested_word_range": [
+        40,
+        70
+      ],
+      "dependence_group_id": "WRI-A2-032"
+    },
+    {
+      "id": "WRI-B1-033",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "WRI",
+      "type": "written_response",
+      "prompt_es": "Escribe al responsable de un curso. Explica un problema con el horario, cuenta qué ocurrió y propone una solución.",
+      "primary_micro_ids": [
+        "WRI.task",
+        "WRI.genre",
+        "WRI.coherence",
+        "WRI.develop",
+        "WRI.orthography"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Exponer el problema y pedir una solución viable.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "WRI.task",
+          "WRI.genre",
+          "WRI.coherence",
+          "WRI.develop",
+          "WRI.orthography"
+        ],
+        "task_anchor_3_es": "Exponer el problema y pedir una solución viable.",
+        "requires_local_anchors": true
+      },
+      "suggested_word_range": [
+        80,
+        120
+      ],
+      "dependence_group_id": "WRI-B1-033"
+    },
+    {
+      "id": "WRI-B2-034",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "WRI",
+      "type": "written_response",
+      "prompt_es": "Escribe una opinión para una revista sobre si conviene limitar el uso del coche en el centro. Incluye argumentos, una objeción y tu propuesta.",
+      "primary_micro_ids": [
+        "WRI.task",
+        "WRI.genre",
+        "WRI.coherence",
+        "WRI.develop",
+        "WRI.orthography"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Argumentación equilibrada y propuesta.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "WRI.task",
+          "WRI.genre",
+          "WRI.coherence",
+          "WRI.develop",
+          "WRI.orthography"
+        ],
+        "task_anchor_3_es": "Argumentación equilibrada y propuesta.",
+        "requires_local_anchors": true
+      },
+      "suggested_word_range": [
+        120,
+        180
+      ],
+      "dependence_group_id": "WRI-B2-034"
+    },
+    {
+      "id": "WRI-C1-035",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "WRI",
+      "type": "written_response",
+      "prompt_es": "Redacta un correo formal a una asociación vecinal sobre dos medidas para mejorar la convivencia. Justifica prioridades y anticipa objeciones.",
+      "primary_micro_ids": [
+        "WRI.task",
+        "WRI.genre",
+        "WRI.coherence",
+        "WRI.develop",
+        "WRI.orthography"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Registro formal, estructura y argumentos matizados.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "WRI.task",
+          "WRI.genre",
+          "WRI.coherence",
+          "WRI.develop",
+          "WRI.orthography"
+        ],
+        "task_anchor_3_es": "Registro formal, estructura y argumentos matizados.",
+        "requires_local_anchors": true
+      },
+      "suggested_word_range": [
+        180,
+        250
+      ],
+      "dependence_group_id": "WRI-C1-035"
+    },
+    {
+      "id": "WRI-C2-036",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "WRI",
+      "type": "written_response",
+      "prompt_es": "Redacta una columna para lectores no especialistas sobre la diferencia entre acceso a información y conocimiento. Explora la tensión, cuestiona una premisa y concluye sin simplificarla.",
+      "primary_micro_ids": [
+        "WRI.task",
+        "WRI.genre",
+        "WRI.coherence",
+        "WRI.develop",
+        "WRI.orthography"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "task_goal_es": "Artículo preciso, flexible y persuasivo.",
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "WRI.task",
+          "WRI.genre",
+          "WRI.coherence",
+          "WRI.develop",
+          "WRI.orthography"
+        ],
+        "task_anchor_3_es": "Artículo preciso, flexible y persuasivo.",
+        "requires_local_anchors": true
+      },
+      "suggested_word_range": [
+        200,
+        300
+      ],
+      "dependence_group_id": "WRI-C2-036"
+    },
+    {
+      "id": "DIA-A1-037",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "DIA",
+      "type": "voice_dialogue",
+      "prompt_es": "Estás en una cafetería. Pide una bebida y decide qué hacer si no está disponible.",
+      "primary_micro_ids": [
+        "DIA.respond",
+        "DIA.initiate",
+        "DIA.turn",
+        "DIA.goal"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "scenario": {
+        "role_es": "camarero",
+        "obstacle_es": "No hay zumo de naranja.",
+        "options_es": "Agua o zumo de manzana.",
+        "goal_es": "Pedir, reaccionar y confirmar.",
+        "states": [
+          "OPEN",
+          "GOAL",
+          "CONSTRAINT",
+          "OPTIONS",
+          "CONFIRM"
+        ],
+        "max_turns": 8,
+        "allowed_neutral_repeats": 2,
+        "requires_review": true,
+        "additional_opportunities": [
+          "DIA.repair",
+          "DIA.negotiate",
+          "DIA.register"
+        ]
+      },
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "DIA.respond",
+          "DIA.initiate",
+          "DIA.turn",
+          "DIA.goal"
+        ],
+        "task_anchor_3_es": "Pedir, reaccionar y confirmar.",
+        "requires_local_anchors": true
+      },
+      "dependence_group_id": "DIA-A1-037"
+    },
+    {
+      "id": "DIA-A2-038",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "DIA",
+      "type": "voice_dialogue",
+      "prompt_es": "Quieres cambiar una cita en un centro. Pregunta por las opciones y acuerda una hora.",
+      "primary_micro_ids": [
+        "DIA.respond",
+        "DIA.initiate",
+        "DIA.turn",
+        "DIA.goal"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "scenario": {
+        "role_es": "recepcionista",
+        "obstacle_es": "La cita original no se puede mantener.",
+        "options_es": "Martes a las 10 o jueves a las 16.",
+        "goal_es": "Preguntar y acordar una alternativa.",
+        "states": [
+          "OPEN",
+          "GOAL",
+          "CONSTRAINT",
+          "OPTIONS",
+          "CONFIRM"
+        ],
+        "max_turns": 8,
+        "allowed_neutral_repeats": 2,
+        "requires_review": true,
+        "additional_opportunities": [
+          "DIA.repair",
+          "DIA.negotiate",
+          "DIA.register"
+        ]
+      },
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "DIA.respond",
+          "DIA.initiate",
+          "DIA.turn",
+          "DIA.goal"
+        ],
+        "task_anchor_3_es": "Preguntar y acordar una alternativa.",
+        "requires_local_anchors": true
+      },
+      "dependence_group_id": "DIA-A2-038"
+    },
+    {
+      "id": "DIA-B1-039",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "DIA",
+      "type": "voice_dialogue",
+      "prompt_es": "Tu pedido llegó incompleto. Habla con atención al cliente y llega a una solución.",
+      "primary_micro_ids": [
+        "DIA.respond",
+        "DIA.initiate",
+        "DIA.turn",
+        "DIA.goal"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "scenario": {
+        "role_es": "agente de atención",
+        "obstacle_es": "No podemos reenviar el pedido hoy.",
+        "options_es": "Reenvío mañana o devolución parcial.",
+        "goal_es": "Explicar, aclarar y negociar.",
+        "states": [
+          "OPEN",
+          "GOAL",
+          "CONSTRAINT",
+          "OPTIONS",
+          "CONFIRM"
+        ],
+        "max_turns": 8,
+        "allowed_neutral_repeats": 1,
+        "requires_review": true,
+        "additional_opportunities": [
+          "DIA.repair",
+          "DIA.negotiate",
+          "DIA.register"
+        ]
+      },
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "DIA.respond",
+          "DIA.initiate",
+          "DIA.turn",
+          "DIA.goal"
+        ],
+        "task_anchor_3_es": "Explicar, aclarar y negociar.",
+        "requires_local_anchors": true
+      },
+      "dependence_group_id": "DIA-B1-039"
+    },
+    {
+      "id": "DIA-B2-040",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "DIA",
+      "type": "voice_dialogue",
+      "prompt_es": "Organizáis una actividad para el barrio. Defiende tu preferencia y acordad un plan.",
+      "primary_micro_ids": [
+        "DIA.respond",
+        "DIA.initiate",
+        "DIA.turn",
+        "DIA.goal"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "scenario": {
+        "role_es": "vecino organizador",
+        "obstacle_es": "El presupuesto no permite las dos actividades.",
+        "options_es": "Taller interior o encuentro al aire libre; posible lluvia.",
+        "goal_es": "Argumentar y negociar condiciones.",
+        "states": [
+          "OPEN",
+          "GOAL",
+          "CONSTRAINT",
+          "OPTIONS",
+          "CONFIRM"
+        ],
+        "max_turns": 8,
+        "allowed_neutral_repeats": 1,
+        "requires_review": true,
+        "additional_opportunities": [
+          "DIA.repair",
+          "DIA.negotiate",
+          "DIA.register"
+        ]
+      },
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "DIA.respond",
+          "DIA.initiate",
+          "DIA.turn",
+          "DIA.goal"
+        ],
+        "task_anchor_3_es": "Argumentar y negociar condiciones.",
+        "requires_local_anchors": true
+      },
+      "dependence_group_id": "DIA-B2-040"
+    },
+    {
+      "id": "DIA-C1-041",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "DIA",
+      "type": "voice_dialogue",
+      "prompt_es": "Negocia con una entidad un cambio de condiciones de colaboración. Explica tus prioridades y responde a sus objeciones.",
+      "primary_micro_ids": [
+        "DIA.respond",
+        "DIA.initiate",
+        "DIA.turn",
+        "DIA.goal"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "scenario": {
+        "role_es": "representante de entidad",
+        "obstacle_es": "No hay presupuesto para ampliar todas las horas.",
+        "options_es": "Reducir alcance o modificar calendario; hay un plazo límite.",
+        "goal_es": "Matizar, negociar y concretar compromisos.",
+        "states": [
+          "OPEN",
+          "GOAL",
+          "CONSTRAINT",
+          "OPTIONS",
+          "CONFIRM"
+        ],
+        "max_turns": 8,
+        "allowed_neutral_repeats": 1,
+        "requires_review": true,
+        "additional_opportunities": [
+          "DIA.repair",
+          "DIA.negotiate",
+          "DIA.register"
+        ]
+      },
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "DIA.respond",
+          "DIA.initiate",
+          "DIA.turn",
+          "DIA.goal"
+        ],
+        "task_anchor_3_es": "Matizar, negociar y concretar compromisos.",
+        "requires_local_anchors": true
+      },
+      "dependence_group_id": "DIA-C1-041"
+    },
+    {
+      "id": "DIA-C2-042",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "DIA",
+      "type": "voice_dialogue",
+      "prompt_es": "Participas en una negociación sobre el uso de un espacio comunitario. Busca un acuerdo que respete intereses contrapuestos.",
+      "primary_micro_ids": [
+        "DIA.respond",
+        "DIA.initiate",
+        "DIA.turn",
+        "DIA.goal"
+      ],
+      "secondary_micro_ids": [
+        "GRM.discourse",
+        "LEX.range",
+        "PHO.intelligibility"
+      ],
+      "topic_ids": [],
+      "channel": "spontaneous",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "scenario": {
+        "role_es": "representante de otro grupo",
+        "obstacle_es": "Los grupos tienen horarios incompatibles y temen perder acceso.",
+        "options_es": "Rotación o reparto flexible, con revisión trimestral; una parte duda de la equidad.",
+        "goal_es": "Reformular objeciones, negociar y cerrar con precisión.",
+        "states": [
+          "OPEN",
+          "GOAL",
+          "CONSTRAINT",
+          "OPTIONS",
+          "CONFIRM"
+        ],
+        "max_turns": 8,
+        "allowed_neutral_repeats": 1,
+        "requires_review": true,
+        "additional_opportunities": [
+          "DIA.repair",
+          "DIA.negotiate",
+          "DIA.register"
+        ]
+      },
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "DIA.respond",
+          "DIA.initiate",
+          "DIA.turn",
+          "DIA.goal"
+        ],
+        "task_anchor_3_es": "Reformular objeciones, negociar y cerrar con precisión.",
+        "requires_local_anchors": true
+      },
+      "dependence_group_id": "DIA-C2-042"
+    },
+    {
+      "id": "GRM-A1-043",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "GRM",
+      "type": "controlled_text",
+      "prompt_es": "Completa con la forma de «pequeño»: Las mesas son ___.",
+      "primary_micro_ids": [
+        "GRM.morph"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.agreement"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "pequeñas"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "grm-A1",
+      "dependence_group_id": "GRM-A1-043"
+    },
+    {
+      "id": "GRM-A1-044",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "GRM",
+      "type": "single_choice",
+      "prompt_es": "Las ventanas son ___.",
+      "primary_micro_ids": [
+        "GRM.morph"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.agreement"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "blanco"
+        },
+        {
+          "id": "1",
+          "label": "blancas"
+        },
+        {
+          "id": "2",
+          "label": "blancos"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "pair_id": "grm-A1",
+      "dependence_group_id": "GRM-A1-044"
+    },
+    {
+      "id": "GRM-A2-045",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "GRM",
+      "type": "controlled_text",
+      "prompt_es": "Completa con «comprar» en pasado: El lunes pasado yo ___ pan.",
+      "primary_micro_ids": [
+        "GRM.tense"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.indefinido"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "compré"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "grm-A2",
+      "dependence_group_id": "GRM-A2-045"
+    },
+    {
+      "id": "GRM-A2-046",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "GRM",
+      "type": "single_choice",
+      "prompt_es": "Ayer Ana ___ al médico.",
+      "primary_micro_ids": [
+        "GRM.tense"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.indefinido"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "va"
+        },
+        {
+          "id": "1",
+          "label": "fue"
+        },
+        {
+          "id": "2",
+          "label": "irá"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "pair_id": "grm-A2",
+      "dependence_group_id": "GRM-A2-046"
+    },
+    {
+      "id": "GRM-B1-047",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "GRM",
+      "type": "controlled_text",
+      "prompt_es": "Completa con «leer» en imperfecto: Cuando entró Luis, yo ___ una novela.",
+      "primary_micro_ids": [
+        "GRM.discourse"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.past_contrast"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "leía"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "grm-B1",
+      "dependence_group_id": "GRM-B1-047"
+    },
+    {
+      "id": "GRM-B1-048",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "GRM",
+      "type": "single_choice",
+      "prompt_es": "Mientras ___, sonó el teléfono.",
+      "primary_micro_ids": [
+        "GRM.discourse"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.past_contrast"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "cocinaba"
+        },
+        {
+          "id": "1",
+          "label": "cocinaré"
+        },
+        {
+          "id": "2",
+          "label": "cocino"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "pair_id": "grm-B1",
+      "dependence_group_id": "GRM-B1-048"
+    },
+    {
+      "id": "GRM-B2-049",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "GRM",
+      "type": "controlled_text",
+      "prompt_es": "Completa con «viajar» en condicional: Si pudiera elegir, yo ___ más.",
+      "primary_micro_ids": [
+        "GRM.mood"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.hypothesis"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "viajaría"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "grm-B2",
+      "dependence_group_id": "GRM-B2-049"
+    },
+    {
+      "id": "GRM-B2-050",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "GRM",
+      "type": "single_choice",
+      "prompt_es": "Si tuviera más tiempo, ___ un curso.",
+      "primary_micro_ids": [
+        "GRM.mood"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.hypothesis"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "haré"
+        },
+        {
+          "id": "1",
+          "label": "hago"
+        },
+        {
+          "id": "2",
+          "label": "haría"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "pair_id": "grm-B2",
+      "dependence_group_id": "GRM-B2-050"
+    },
+    {
+      "id": "GRM-C1-051",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "GRM",
+      "type": "controlled_text",
+      "prompt_es": "Completa con «llover» en subjuntivo: Aunque ___ mañana, seguiremos con el plan.",
+      "primary_micro_ids": [
+        "GRM.mood"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.concession"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "llueva"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "grm-C1",
+      "dependence_group_id": "GRM-C1-051"
+    },
+    {
+      "id": "GRM-C1-052",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "GRM",
+      "type": "single_choice",
+      "prompt_es": "No sabemos si habrá huelga. Aunque ___ huelga mañana, abriremos.",
+      "primary_micro_ids": [
+        "GRM.mood"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.concession"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "hubo"
+        },
+        {
+          "id": "1",
+          "label": "haya"
+        },
+        {
+          "id": "2",
+          "label": "hay"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "pair_id": "grm-C1",
+      "dependence_group_id": "GRM-C1-052"
+    },
+    {
+      "id": "GRM-C2-053",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "GRM",
+      "type": "controlled_text",
+      "prompt_es": "Reformula para destacar el lugar mediante «fue… donde»: Nos conocimos en Granada.",
+      "primary_micro_ids": [
+        "GRM.discourse"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.focus"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "Fue en Granada donde nos conocimos.",
+          "Fue en Granada donde nos conocimos"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "grm-C2",
+      "dependence_group_id": "GRM-C2-053"
+    },
+    {
+      "id": "GRM-C2-054",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "GRM",
+      "type": "single_choice",
+      "prompt_es": "¿Cuál enfatiza específicamente a la persona que hizo la propuesta?",
+      "primary_micro_ids": [
+        "GRM.discourse"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.GRM.focus"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "La propuesta se hizo ayer."
+        },
+        {
+          "id": "1",
+          "label": "Fue Clara quien hizo la propuesta."
+        },
+        {
+          "id": "2",
+          "label": "Clara hizo una propuesta ayer."
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "pair_id": "grm-C2",
+      "dependence_group_id": "GRM-C2-054"
+    },
+    {
+      "id": "LEX-A1-055",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "LEX",
+      "type": "controlled_text",
+      "prompt_es": "Completa la expresión con el sustantivo habitual: Después de correr quiero beber agua; tengo ___.",
+      "primary_micro_ids": [
+        "LEX.retrieval"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.daily"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "sed"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "lex-A1",
+      "dependence_group_id": "LEX-A1-055"
+    },
+    {
+      "id": "LEX-A1-056",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "LEX",
+      "type": "single_choice",
+      "prompt_es": "¿Qué significa «tener sed»?",
+      "primary_micro_ids": [
+        "LEX.recognition"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.daily"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "Querer beber"
+        },
+        {
+          "id": "1",
+          "label": "Querer dormir"
+        },
+        {
+          "id": "2",
+          "label": "Tener frío"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "pair_id": "lex-A1",
+      "dependence_group_id": "LEX-A1-056"
+    },
+    {
+      "id": "LEX-A2-057",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "LEX",
+      "type": "controlled_text",
+      "prompt_es": "Completa con el verbo habitual: Quiero ___ cita para mañana.",
+      "primary_micro_ids": [
+        "LEX.retrieval"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.services"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "pedir",
+          "solicitar"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "lex-A2",
+      "dependence_group_id": "LEX-A2-057"
+    },
+    {
+      "id": "LEX-A2-058",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "LEX",
+      "type": "single_choice",
+      "prompt_es": "¿Qué expresión se usa habitualmente para reservar una consulta médica?",
+      "primary_micro_ids": [
+        "LEX.collocation"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.services"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "Poner una cita"
+        },
+        {
+          "id": "1",
+          "label": "Pedir cita"
+        },
+        {
+          "id": "2",
+          "label": "Hacer una fecha"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "pair_id": "lex-A2",
+      "dependence_group_id": "LEX-A2-058"
+    },
+    {
+      "id": "LEX-B1-059",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "LEX",
+      "type": "controlled_text",
+      "prompt_es": "Completa la expresión: Te avisaré de los cambios para que estés al ___ de todo.",
+      "primary_micro_ids": [
+        "LEX.retrieval"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.collocations"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "tanto"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "lex-B1",
+      "dependence_group_id": "LEX-B1-059"
+    },
+    {
+      "id": "LEX-B1-060",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "LEX",
+      "type": "single_choice",
+      "prompt_es": "«Estar al tanto» significa…",
+      "primary_micro_ids": [
+        "LEX.collocation"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.collocations"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "Estar informado"
+        },
+        {
+          "id": "1",
+          "label": "Estar sentado"
+        },
+        {
+          "id": "2",
+          "label": "Estar de acuerdo"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "pair_id": "lex-B1",
+      "dependence_group_id": "LEX-B1-060"
+    },
+    {
+      "id": "LEX-B2-061",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "LEX",
+      "type": "controlled_text",
+      "prompt_es": "Expresa con una sola palabra (verbo en infinitivo) «dejar una reunión para otro día».",
+      "primary_micro_ids": [
+        "LEX.retrieval"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.polysemy"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "accepted": [
+          "aplazar",
+          "posponer",
+          "postergar",
+          "diferir"
+        ],
+        "normalization": "NFC_trim_casefold_preserve_accents"
+      },
+      "pair_id": "lex-B2",
+      "dependence_group_id": "LEX-B2-061"
+    },
+    {
+      "id": "LEX-B2-062",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "LEX",
+      "type": "single_choice",
+      "prompt_es": "«La reunión se aplazó» quiere decir que…",
+      "primary_micro_ids": [
+        "LEX.context"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.polysemy"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "Se celebró antes"
+        },
+        {
+          "id": "1",
+          "label": "Se suspendió definitivamente"
+        },
+        {
+          "id": "2",
+          "label": "Se pospuso para otro momento"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "2"
+        ]
+      },
+      "pair_id": "lex-B2",
+      "dependence_group_id": "LEX-B2-062"
+    },
+    {
+      "id": "LEX-C1-063",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "LEX",
+      "type": "semantic_short",
+      "prompt_es": "Reformula «Mándame eso» como petición formal de un documento.",
+      "primary_micro_ids": [
+        "LEX.flexibility"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.register"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "semantic_propositions": [
+          "Pedir el documento de manera cortés y adecuada a la relación formal; varias respuestas posibles."
+        ],
+        "requires_review": true
+      },
+      "pair_id": "lex-C1",
+      "dependence_group_id": "LEX-C1-063"
+    },
+    {
+      "id": "LEX-C1-064",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "LEX",
+      "type": "single_choice",
+      "prompt_es": "En un correo formal, ¿qué opción es más adecuada?",
+      "primary_micro_ids": [
+        "LEX.register"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.register"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "Le agradecería que me remitiera el informe."
+        },
+        {
+          "id": "1",
+          "label": "Mándame el informe ya, anda."
+        },
+        {
+          "id": "2",
+          "label": "Oye, pásame eso."
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "0"
+        ]
+      },
+      "pair_id": "lex-C1",
+      "dependence_group_id": "LEX-C1-064"
+    },
+    {
+      "id": "LEX-C2-065",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "LEX",
+      "type": "semantic_short",
+      "prompt_es": "Explica con otras palabras: Sus promesas quedaron en papel mojado.",
+      "primary_micro_ids": [
+        "LEX.flexibility"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.idioms"
+      ],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "answer_key": {
+        "semantic_propositions": [
+          "Las promesas no tuvieron efecto, no se cumplieron o carecieron de valor práctico."
+        ],
+        "requires_review": true
+      },
+      "pair_id": "lex-C2",
+      "dependence_group_id": "LEX-C2-065"
+    },
+    {
+      "id": "LEX-C2-066",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "LEX",
+      "type": "single_choice",
+      "prompt_es": "En este contexto, «el acuerdo quedó en papel mojado» quiere decir que…",
+      "primary_micro_ids": [
+        "LEX.context"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [
+        "topic.LEX.idioms"
+      ],
+      "channel": "recognition",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "options": [
+        {
+          "id": "0",
+          "label": "El documento se deterioró físicamente"
+        },
+        {
+          "id": "1",
+          "label": "El acuerdo no tuvo efecto real"
+        },
+        {
+          "id": "2",
+          "label": "El acuerdo fue escrito a mano"
+        }
+      ],
+      "answer_key": {
+        "accepted": [
+          "1"
+        ]
+      },
+      "pair_id": "lex-C2",
+      "dependence_group_id": "LEX-C2-066"
+    },
+    {
+      "id": "PHO-A1-067",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A1",
+      "skill": "PHO",
+      "type": "read_aloud",
+      "prompt_es": "Lee el texto en voz alta con naturalidad.",
+      "primary_micro_ids": [
+        "PHO.segment",
+        "PHO.stress"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "Mi casa está cerca del parque. Me llamo Ana."
+      },
+      "requires_pronunciation_provider": true,
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "PHO.segment",
+          "PHO.stress"
+        ],
+        "requires_local_anchors": true
+      },
+      "measurement_note": "Target level is a stimulus design hint, not a phonological CEFR classification.",
+      "dependence_group_id": "PHO-A1-067"
+    },
+    {
+      "id": "PHO-A2-068",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "A2",
+      "skill": "PHO",
+      "type": "read_aloud",
+      "prompt_es": "Lee el texto en voz alta con naturalidad.",
+      "primary_micro_ids": [
+        "PHO.stress",
+        "PHO.chunking"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "El sábado compré fruta y preparé la comida."
+      },
+      "requires_pronunciation_provider": true,
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "PHO.stress",
+          "PHO.chunking"
+        ],
+        "requires_local_anchors": true
+      },
+      "measurement_note": "Target level is a stimulus design hint, not a phonological CEFR classification.",
+      "dependence_group_id": "PHO-A2-068"
+    },
+    {
+      "id": "PHO-B1-069",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B1",
+      "skill": "PHO",
+      "type": "read_aloud",
+      "prompt_es": "Lee el texto en voz alta con naturalidad.",
+      "primary_micro_ids": [
+        "PHO.prosody",
+        "PHO.chunking"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "¿Quieres que reserve una mesa para tres o prefieres comer en casa?"
+      },
+      "requires_pronunciation_provider": true,
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "PHO.prosody",
+          "PHO.chunking"
+        ],
+        "requires_local_anchors": true
+      },
+      "measurement_note": "Target level is a stimulus design hint, not a phonological CEFR classification.",
+      "dependence_group_id": "PHO-B1-069"
+    },
+    {
+      "id": "PHO-B2-070",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "B2",
+      "skill": "PHO",
+      "type": "read_aloud",
+      "prompt_es": "Lee el texto en voz alta con naturalidad.",
+      "primary_micro_ids": [
+        "PHO.chunking",
+        "PHO.prosody"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "No he dicho que sea imposible; he dicho que necesitamos más tiempo."
+      },
+      "requires_pronunciation_provider": true,
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "PHO.chunking",
+          "PHO.prosody"
+        ],
+        "requires_local_anchors": true
+      },
+      "measurement_note": "Target level is a stimulus design hint, not a phonological CEFR classification.",
+      "dependence_group_id": "PHO-B2-070"
+    },
+    {
+      "id": "PHO-C1-071",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C1",
+      "skill": "PHO",
+      "type": "read_aloud",
+      "prompt_es": "Lee el texto en voz alta con naturalidad.",
+      "primary_micro_ids": [
+        "PHO.chunking",
+        "PHO.stress",
+        "PHO.prosody"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "Aunque el proyecto parecía viable, las últimas cifras nos obligaron a reconsiderarlo."
+      },
+      "requires_pronunciation_provider": true,
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "PHO.chunking",
+          "PHO.stress",
+          "PHO.prosody"
+        ],
+        "requires_local_anchors": true
+      },
+      "measurement_note": "Target level is a stimulus design hint, not a phonological CEFR classification.",
+      "dependence_group_id": "PHO-C1-071"
+    },
+    {
+      "id": "PHO-C2-072",
+      "version": 1,
+      "status": "draft",
+      "difficulty_status": "uncalibrated",
+      "target_level_hint": "C2",
+      "skill": "PHO",
+      "type": "read_aloud",
+      "prompt_es": "Lee el texto en voz alta con naturalidad.",
+      "primary_micro_ids": [
+        "PHO.chunking",
+        "PHO.prosody",
+        "PHO.intelligibility"
+      ],
+      "secondary_micro_ids": [],
+      "topic_ids": [],
+      "channel": "elicited",
+      "locale": "es-general",
+      "source": "Original draft for this project; expert review required",
+      "stimulus": {
+        "kind": "text",
+        "text": "No es que la medida carezca de sentido: lo que cuestiono es cuándo y en qué condiciones conviene aplicarla."
+      },
+      "requires_pronunciation_provider": true,
+      "rubric": {
+        "status": "draft",
+        "criterion_ids": [
+          "PHO.chunking",
+          "PHO.prosody",
+          "PHO.intelligibility"
+        ],
+        "requires_local_anchors": true
+      },
+      "measurement_note": "Target level is a stimulus design hint, not a phonological CEFR classification.",
+      "dependence_group_id": "PHO-C2-072"
+    }
+  ]
+}

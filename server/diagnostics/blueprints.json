@@ -1,0 +1,39 @@
+{
+  "version": "0.1",
+  "status": "pilot_design_only",
+  "calibrated_level_reporting_enabled": false,
+  "rules": {
+    "default_start_level_hint": "B1",
+    "routing_is_multistage_not_cat": true,
+    "minimum_independent_groups_for_routing": 3,
+    "route_up_at_or_above": 0.8,
+    "route_down_at_or_below": 0.4,
+    "minimum_independent_groups_for_descriptive_topic_status": 2,
+    "route_thresholds_are_not_cefr_cuts": true,
+    "allow_live_generated_scored_items": false,
+    "allow_draft_for_student": false,
+    "allow_practice_for_diagnostic_evidence": false,
+    "require_reviewed_audio_asset": true,
+    "require_reviewed_task_specific_rubric": true,
+    "never_mean_ordinal_cefr_levels": true
+  },
+  "modules": [
+    {"id":"REA","initial_design":{"stimulus_groups_min":3,"stimulus_groups_max":5,"items_min":12,"items_max":20},"formats":["single_choice","matching","semantic_short"],"required_modalities":["text"],"coverage":["REA.gist","REA.scan","REA.detail","REA.infer","REA.cohesion","REA.intent","REA.synth"],"note":"Select level-appropriate scales; synthesis not required at every level."},
+    {"id":"LIS","initial_design":{"stimulus_groups_min":3,"stimulus_groups_max":5,"items_min":12,"items_max":20},"formats":["single_choice","matching","semantic_short","heard_sequence"],"required_modalities":["audio"],"coverage":["LIS.gist","LIS.detail","LIS.sequence","LIS.segmentation","LIS.infer","LIS.intent","LIS.variation"],"note":"Variation requires multiple speakers; transcript is private."},
+    {"id":"MON","initial_design":{"independent_samples_min":2},"formats":["recorded_monologue"],"required_modalities":["microphone"],"coverage":["MON.task","MON.develop","MON.coherence","MON.fluency","MON.strategy","MON.register"],"note":"Observe strategy only when elicited; use audio for temporal metrics."},
+    {"id":"DIA","initial_design":{"independent_scenarios_min":2,"turn_budget_per_scenario":[4,8]},"formats":["voice_dialogue"],"required_modalities":["microphone","audio"],"coverage":["DIA.respond","DIA.initiate","DIA.turn","DIA.repair","DIA.negotiate","DIA.register","DIA.goal"],"note":"Controller opportunities, help and deviations must be logged."},
+    {"id":"WRI","initial_design":{"independent_genres_min":2},"formats":["written_response"],"required_modalities":["text"],"coverage":["WRI.task","WRI.genre","WRI.coherence","WRI.develop","WRI.orthography"]},
+    {"id":"GRM","initial_design":{"items_min":12,"items_max":24,"topic_items_min":6,"topic_items_max":12},"formats":["single_choice","controlled_text","semantic_short","integrated_observation"],"coverage":["GRM.morph","GRM.tense","GRM.mood","GRM.reference","GRM.syntax","GRM.discourse"],"channels":["recognition","elicited","spontaneous"]},
+    {"id":"LEX","initial_design":{"items_min":12,"items_max":24},"formats":["single_choice","controlled_text","semantic_short","integrated_observation"],"coverage":["LEX.recognition","LEX.context","LEX.collocation","LEX.retrieval","LEX.precision","LEX.register","LEX.flexibility","LEX.range"],"channels":["recognition","elicited","spontaneous"]},
+    {"id":"PHO","initial_design":{"scripted_samples_min":2,"scripted_samples_max":4,"spontaneous_samples_min":2},"formats":["read_aloud","repeat","integrated_observation"],"required_modalities":["microphone"],"coverage":["PHO.intelligibility","PHO.segment","PHO.stress","PHO.prosody","PHO.chunking"],"note":"Require audio, locale support and expert review; scripted and spontaneous not interchangeable."}
+  ],
+  "modes": [
+    {"id":"screening","result":"routing_only","time_target_minutes":[15,25]},
+    {"id":"comprehensive","result":"individual_profile","allow_pause_between_tasks":true,"time_target_minutes":[60,120],"time_is_estimate_not_cap":true},
+    {"id":"single_module","result":"module_profile"},
+    {"id":"topic","result":"topic_channel_evidence"},
+    {"id":"retest","result":"comparable_profile_if_linked"},
+    {"id":"practice","result":"learning_feedback","exclude_from_measurement":true}
+  ],
+  "reporting": {"uncalibrated_cefr_label":null,"allow_teacher_provisional_estimate":true,"null_is_not_zero":true,"require_verified_comparability_group":true}
+}

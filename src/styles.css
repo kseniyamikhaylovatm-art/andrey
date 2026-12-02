@@ -136,3 +136,9 @@
 .phrase-progress-groups { display: grid; gap: .5rem; }
 .phrase-progress-groups button { text-align: start; }
 .phrase-progress-groups ul { max-height: 18rem; overflow: auto; overflow-wrap: anywhere; }
+
+.diagnostic-skills { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .75rem; }
+.diagnostic-skills label { align-items: flex-start; padding: .8rem; border: 1px solid var(--border); border-radius: .7rem; }
+.diagnostic-skills small { display: block; margin-top: .25rem; font-weight: normal; color: var(--muted); }
+.diagnostic-evidence { margin-block: .75rem; overflow-wrap: anywhere; }
+.diagnostic-evidence summary { cursor: pointer; }
