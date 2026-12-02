@@ -2,7 +2,7 @@ import {test,expect,dismissBalanceReminder,dismissMonthlyPrompts} from './fixtur
 
 test.use({baseURL:'http://127.0.0.1:3101'});
 
-test('teacher previews a draft; learner starts an approved test directly and resumes it',async({page,browser})=>{
+test('teacher previews a draft; learner starts a starter test without approval and resumes it',async({page,browser})=>{
   test.skip(process.env.DIAGNOSTICS_PILOT_ENABLED!=='true','Run with the diagnostic pilot flags.');
   expect((await page.request.post('/api/login',{data:{code:'teacher-browser-code-for-tests'}})).ok()).toBe(true);
   const created=await (await page.request.post('/api/students',{data:{name:'Пилот диагностики',level:'A1'}})).json();
@@ -15,13 +15,6 @@ test('teacher previews a draft; learner starts an approved test directly and res
   await expect(page.getByRole('heading',{name:'Проба преподавателя'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'¿A qué hora abre el sábado?'})).toBeVisible();
   const previewId=new URLSearchParams(new URL(page.url()).hash.split('?')[1]).get('id');
-  await page.getByRole('button',{name:'К списку',exact:true}).click();
-  await page.getByRole('button',{name:'Банк заданий'}).click();
-
-  await page.getByLabel('Версия задания').selectOption('REA-A1-001:1');
-  await page.getByText('Проверены формулировка', {exact:false}).click();
-  await page.getByRole('button',{name:'Утвердить для пилота'}).click();
-  await expect(page.getByRole('button',{name:'Убрать из новых попыток'})).toBeVisible();
   const context=await browser.newContext({baseURL:'http://127.0.0.1:3101',viewport:{width:390,height:844}});
   try{
     const learner=await context.newPage();

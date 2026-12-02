@@ -69,7 +69,7 @@ export function DiagnosticsPage(){
     <Panel>
       <p>Результаты показывают наблюдения по конкретным заданиям. Общий уровень A1–C2 в пилоте не выставляется.</p>
       {!pilot&&<Empty>Прохождение пилота пока выключено.</Empty>}
-      {teacher&&<p>Пробные попытки преподавателя видны только вам.</p>}
+      {teacher?<p>Пробные попытки преподавателя видны только вам.</p>:<p>Выберите уровень и начните доступный тест самостоятельно.</p>}
       <Field label="Уровень для подбора заданий"><select value={level} onChange={event=>setLevel(event.target.value as typeof level)}>
         {catalog?.levels.map(item=><option key={item}>{item}</option>)}
       </select></Field>

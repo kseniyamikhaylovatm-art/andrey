@@ -1,6 +1,6 @@
 # Diagnóstico ELE
 
-The pilot is integrated into the existing Mi español application. The approved pilot is enabled on the regular production site. The navigation and server routes are off by default in development and demo deployments. Only approved pilot versions can be used in attempts. Explicit environment flags override those defaults.
+The pilot is integrated into the existing Mi español application. The approved pilot is enabled on the regular production site. The navigation and server routes are off by default in development and demo deployments. Independent tests also use playable original starter items (version 1) as preliminary practice. Assignments and new author drafts still follow the approval workflow. Explicit environment flags override those defaults.
 
 ## Local and staging setup
 
@@ -11,7 +11,7 @@ npm ci
 DIAGNOSTICS_ENABLED=true DIAGNOSTICS_PILOT_ENABLED=true DATA_DIR=./data-ele-pilot npm run dev
 ```
 
-For role checks use a separate staging teacher code and session secret in the environment, then create and sign in as a test learner. Open Diagnóstico from the menu or Progress. Learners select a level and start a skill test directly. Teachers can preview tests from the selected learner’s workspace. Preview attempts are private to the teacher, excluded from learner history and item statistics. The owner can try playable drafts; learner tests always use approved versions. The owner also has access to the private bank. Use `DIAGNOSTICS_ENABLED=true` alone for authoring without learner attempts.
+For role checks use a separate staging teacher code and session secret in the environment, then create and sign in as a test learner. Open Diagnóstico from the menu or Progress. Learners select a level and start a skill test directly. Teachers can preview tests from the selected learner’s workspace. Preview attempts are private to the teacher, excluded from learner history and item statistics. The owner can try playable drafts; independent learner tests also use playable original starter items. The owner also has access to the private bank. Use `DIAGNOSTICS_ENABLED=true` alone for authoring without learner attempts.
 
 The database automatically creates `ele_bank` and `ele_attempts` and imports the 72 supplied tasks as draft only. No existing student-state JSON changes on migration. To roll back the runtime, turn off both flags and deploy the prior code. Preserve a consistent SQLite backup before off-site migrations. The previous application ignores the extra tables. Do not copy pilot data into production by replacing the production database.
 

@@ -5,7 +5,7 @@ import type {Store} from '../store.js';
 import type {Principal} from '../access.js';
 import {AppError} from '../ai.js';
 import {itemSchema,levels,skills} from './model.js';
-import {canPreview,DiagnosticsStore,type Audio} from './store.js';
+import {availableForSelfTest,DiagnosticsStore,type Audio} from './store.js';
 import {assessPronunciation,pronunciationWav,providersAvailable,rateText,transcribe} from './providers.js';
 import taxonomy from './taxonomy.json' with {type:'json'};
 import blueprints from './blueprints.json' with {type:'json'};
@@ -56,7 +56,7 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
     next();
   });
   router.get('/catalog',(_req,res)=>{
-    const rows=db.bank().filter(row=>row.status==='pilot'||(previewOwner(res)==='owner'&&row.status==='draft'&&canPreview(row)));
+    const rows=db.bank().filter(row=>availableForSelfTest(row,previewOwner(res)==='owner'));
     res.json({skills:taxonomy.competencies.map(skill=>({...skill,available:pilot&&rows.some(row=>row.item.skill===skill.id)})),
       levels,topics:taxonomy.topics,options:rows.map(({item})=>({skill:item.skill,level:item.target_level_hint,topics:item.topic_ids})),
       modes:blueprints.modes.map(mode=>mode.id)});

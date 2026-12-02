@@ -36,9 +36,15 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     const bank=await send('/diagnostics/bank',teacher);
     assert.equal(bank.body.length,72);
     assert.ok(bank.body.every((row:{status:string})=>row.status==='draft'));
-    assert.equal((await send('/diagnostics/catalog',pupil)).body.options.length,0);
+    const options=(await send('/diagnostics/catalog',pupil)).body.options;
+    assert.ok(options.some((row:{skill:string})=>row.skill==='REA'));
+    assert.ok(!options.some((row:{skill:string})=>row.skill==='DIA'||row.skill==='LIS'));
     const form={modules:['REA'],level:'A1'};
-    assert.equal((await send('/diagnostics/attempts',pupil,form)).status,409);
+    const selfTest=await send('/diagnostics/attempts',pupil,form);
+    assert.equal(selfTest.status,201);
+    assert.equal(selfTest.body.preview,false);
+    assert.equal((await send('/diagnostics/assignments',teacher,form,a.student.id)).status,409);
+    await send('/diagnostics/attempts/'+selfTest.body.id,pupil,undefined,undefined,'DELETE');
     const preview=await send('/diagnostics/attempts',teacher,form,a.student.id);
     assert.equal(preview.status,201);
     assert.equal(preview.body.preview,true);

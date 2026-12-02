@@ -26,6 +26,13 @@ export function canPreview(row:BankItem){
   return row.item.stimulus?.kind!=='audio'||!!row.audio;
 }
 
+const starterItems=new Set(seed.items.map(item=>item.id));
+
+export function availableForSelfTest(row:BankItem,ownerPreview=false){
+  return row.status==='pilot'||(row.status==='draft'&&(ownerPreview||
+    (row.item.version===1&&starterItems.has(row.item.id)))&&canPreview(row));
+}
+
 export class DiagnosticsStore{
   constructor(private db:DatabaseSync){
     db.exec(`CREATE TABLE IF NOT EXISTS ele_bank (
@@ -135,13 +142,13 @@ export class DiagnosticsStore{
       if(history.filter(a=>a.state!=='finished').length>=10)throw new AppError(409,'Завершите или удалите одну из открытых попыток.');
       const seen=new Set(history.flatMap(a=>a.answers.map(answer=>a.items[answer.slot]?.id)));
       const latest=new Set<string>();
-      const candidates=this.bank().filter(row=>(row.status==='pilot'||(preview==='owner'&&row.status==='draft'&&canPreview(row)))&&row.item.target_level_hint===form.level&&
+      const candidates=this.bank().filter(row=>(assigned?row.status==='pilot':availableForSelfTest(row,preview==='owner'))&&row.item.target_level_hint===form.level&&
         (!form.topic||row.item.topic_ids.includes(form.topic))).filter(row=>{
         if(latest.has(row.item.id))return false;
         latest.add(row.item.id);return true;
       });
       if(form.modules.some(skill=>!candidates.some(row=>row.item.skill===skill))){
-        throw new AppError(409,'Для одного из выбранных навыков пока нет утверждённых заданий.');
+        throw new AppError(409,'Для одного из выбранных навыков пока нет доступных заданий.');
       }
       const items=form.modules.flatMap(skill=>{
         const pool=candidates.filter(row=>row.item.skill===skill).sort((a,b)=>Number(seen.has(a.item.id))-Number(seen.has(b.item.id)));
