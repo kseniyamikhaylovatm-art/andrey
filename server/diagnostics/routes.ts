@@ -1,4 +1,5 @@
 import {Router,type Response} from 'express';
+import type {diagnosticsConfig} from './config.js';
 import {z} from 'zod';
 import type {Store} from '../store.js';
 import type {Principal} from '../access.js';
@@ -37,10 +38,8 @@ function requireOwner(res:Response){
   if(principal.role!=='teacher'||principal.colleagueId)throw new AppError(403,'Банк заданий доступен только владельцу.');
 }
 
-export function diagnosticsRoutes(store:Store){
+export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof diagnosticsConfig>){
   const router=Router();
-  const enabled=process.env.DIAGNOSTICS_ENABLED==='true';
-  const pilot=process.env.DIAGNOSTICS_PILOT_ENABLED==='true';
   const db=enabled?new DiagnosticsStore(store.db):undefined;
   router.get('/settings',(_req,res)=>res.json({enabled,pilot:enabled&&pilot,calibrated:false,providers:enabled?providersAvailable():undefined}));
   if(!db)return router;

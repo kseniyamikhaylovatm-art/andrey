@@ -1,6 +1,6 @@
 # Diagnóstico ELE
 
-The pilot is integrated into the existing Mi español application. Navigation and server routes are off by default. Keep production off pending a separate release decision.
+The pilot is integrated into the existing Mi español application. The approved pilot is enabled on the regular production site. The navigation and server routes are off by default in development and demo deployments. Only approved pilot versions can be used in attempts. Explicit environment flags override those defaults.
 
 ## Local and staging setup
 

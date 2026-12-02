@@ -1,3 +1,4 @@
+import {diagnosticsConfig} from './diagnostics/config.js';
 import {diagnosticsRoutes} from './diagnostics/routes.js';
 import {phraseDeck,phraseRatings,phraseSchedule} from '../src/phrase-review.js';
 import {ReadingLibrary,readingLevel,addReadingWord,updateReadingTranslation,translateReadingWords,generateReadingPractice} from './reading.js';
@@ -44,6 +45,7 @@ const documentSchema=z.object({title:str,cards:z.array(cardInput).max(120),topic
 function newCard(input:z.infer<typeof cardInput>):Card {return {...input,id:id(),enabled:input.enabled??input.register!=='vulgar',focused:input.focused??false,stage:0,due:new Date(0).toISOString(),seen:0,correct:0};}
 
 export function createApp(store:Store) {
+  const diagnostics=diagnosticsConfig();
   const mixedPractice=new MixedPracticeSessions();
   const anki=new AnkiSessions();
   const quizlet=new QuizletSessions();
@@ -64,9 +66,9 @@ export function createApp(store:Store) {
     next();
   });
   app.use('/api/lesson-words/batch',express.json({limit:'16mb'}));
-  if(process.env.DIAGNOSTICS_ENABLED==='true')app.use('/api/diagnostics',express.json({limit:'10mb'}));
+  if(diagnostics.enabled)app.use('/api/diagnostics',express.json({limit:'10mb'}));
   app.use(express.json({limit:'2mb'}));
-  app.get('/api/health',(_req,res)=>res.json({ok:true}));
+  app.get('/api/health',(_req,res)=>res.json({ok:true,...diagnostics.enabled?{diagnostics}: {}}));
   app.get('/api/session',(req,res)=>res.json(access.session(access.principal(req))));
   const loginAttempts=new Map<string,{n:number;until:number}>();
   app.post('/api/login',(req,res)=>{
@@ -137,7 +139,7 @@ export function createApp(store:Store) {
     res.locals.studentId=studentId;
     store.withStudent(studentId,next);
   });
-  app.use('/api/diagnostics',diagnosticsRoutes(store));
+  app.use('/api/diagnostics',diagnosticsRoutes(store,diagnostics));
   // Enforce permissions on the server, including requests made outside the interface.
   app.use('/api',(req,res,next)=>{
     if((res.locals.principal as Principal).role==='teacher'||['GET','HEAD','OPTIONS'].includes(req.method)){next();return;}
@@ -156,7 +158,7 @@ export function createApp(store:Store) {
   });
   app.put('/api/attendance/schedule',teacherOnly,(req,res)=>res.json(store.mutate(state=>saveAttendanceSchedule(state,store.student(res.locals.studentId)!.name,req.body,new Date(),madridDay(store.student(res.locals.studentId)!.created_at)))));
   app.post('/api/attendance/slots/:date',teacherOnly,(req,res)=>res.json(store.mutate(state=>saveAttendanceSlot(state,store.student(res.locals.studentId)!.name,z.string().parse(req.params.date),req.body,new Date(),madridDay(store.student(res.locals.studentId)!.created_at)))));
-  app.get('/api/state',(_req,res)=>res.json({state:store.read(),meta:{diagnostics:process.env.DIAGNOSTICS_ENABLED==='true',colleague:Boolean(colleagueId(res)),ai:aiReady(),miro:!colleagueId(res)&&Boolean(process.env.MIRO_ACCESS_TOKEN),protected:access.session(res.locals.principal).protected,verbs:knownVerbs,demo:process.env.DEMO_MODE==='true',role:(res.locals.principal as Principal).role,student:store.profile(res.locals.studentId)}}));
+  app.get('/api/state',(_req,res)=>res.json({state:store.read(),meta:{diagnostics:diagnostics.enabled,colleague:Boolean(colleagueId(res)),ai:aiReady(),miro:!colleagueId(res)&&Boolean(process.env.MIRO_ACCESS_TOKEN),protected:access.session(res.locals.principal).protected,verbs:knownVerbs,demo:process.env.DEMO_MODE==='true',role:(res.locals.principal as Principal).role,student:store.profile(res.locals.studentId)}}));
   app.get('/api/export',(_req,res)=>{res.setHeader('Content-Disposition','attachment; filename="mi-espanol-backup.json"');res.json({version:2,exportedAt:new Date().toISOString(),student:store.profile(res.locals.studentId),state:store.read()});});
   app.get('/api/library/books',(req,res)=>{const level=req.query.level===undefined?undefined:readingLevel.parse(req.query.level);res.json({books:library.list(level)});});
   app.post('/api/library/books',ownerOnly,express.raw({type:'application/pdf',limit:'30mb'}),async(req,res)=>{if(!Buffer.isBuffer(req.body))throw new AppError(400,'Выберите PDF до 30 МБ.');res.status(201).json(await library.add(req.body,req.query));});
