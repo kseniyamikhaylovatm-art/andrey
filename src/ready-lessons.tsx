@@ -16,18 +16,22 @@ const advice=[
 
 export function ReadyLessons(){
   const {meta,go}=useApp();
-  const open=readRoute().params.get('lesson')==='condicional';
+  if(meta.role!=='teacher')return <Panel><Empty>Этот раздел доступен преподавателям.</Empty></Panel>;
+  return <ReadyLessonContent open={readRoute().params.get('lesson')==='condicional'}
+    openLesson={()=>go('ready',{lesson:'condicional'})} back={()=>go('ready')}/>;
+}
+
+export function ReadyLessonContent({open,openLesson,back}:{open:boolean;openLesson:()=>void;back:()=>void}){
   const [choice,setChoice]=useState<number>();
   const [word,setWord]=useState('');
   const [wordCorrect,setWordCorrect]=useState<boolean>();
   const [matches,setMatches]=useState({sleep:'',speech:''});
   const [checked,setChecked]=useState(false);
-  if(meta.role!=='teacher')return <Panel><Empty>Этот раздел доступен преподавателям.</Empty></Panel>;
   return <>
-    <SectionTitle eyebrow="" title="Готовые уроки" action={open?<Button secondary onClick={()=>go('ready')}>К списку уроков</Button>:undefined}/>
+    <SectionTitle eyebrow="" title="Готовые уроки" action={open?<Button secondary onClick={back}>К списку уроков</Button>:undefined}/>
     {!open?<Panel><h2 lang="es">Condicional simple</h2>
       <p>Пробный урок · выбор ответа, пропуск и сопоставление.</p>
-      <Button onClick={()=>go('ready',{lesson:'condicional'})}>Открыть пробный урок</Button>
+      <Button onClick={openLesson}>Открыть пробный урок</Button>
     </Panel>:<>
       <Panel><h2 lang="es">Condicional simple</h2>
         <p>Условное наклонение помогает вежливо попросить о чём-то, дать совет и описать воображаемую ситуацию.</p>

@@ -119,9 +119,6 @@ test('mobile teacher can issue a replacement code; the old login expires and the
 
 test('teacher can open the ready lesson and check three interactive exercise types',async({page})=>{
   await login(page,'teacher-browser-code-for-tests');
-  const created=await (await page.request.post('/api/students',{data:{name:'Образец готового урока'}})).json();
-  await page.reload();
-  await page.locator('.student-card').filter({hasText:created.student.name}).getByRole('button',{name:'Открыть кабинет'}).click();
   await page.getByRole('link',{name:'Готовые уроки',exact:true}).click();
   await page.getByRole('button',{name:'Открыть пробный урок'}).click();
   await page.getByRole('button',{name:'Совет',exact:true}).click();
@@ -134,4 +131,8 @@ test('teacher can open the ready lesson and check three interactive exercise typ
   await page.getByLabel('Me da miedo hablar en público.').selectOption('habla');
   await page.getByRole('button',{name:'Проверить пары'}).click();
   await expect(page.getByText('Верно.',{exact:true})).toHaveCount(3);
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'Condicional simple'})).toBeVisible();
+  await page.getByRole('navigation',{name:'Разделы преподавателя'}).getByRole('link',{name:'Мои ученики'}).click();
+  await expect(page.getByRole('heading',{name:'Кабинет преподавателя'})).toBeVisible();
 });

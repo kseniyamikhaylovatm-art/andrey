@@ -1,5 +1,5 @@
 import {StudentCabinet} from './student-cabinet';
-import {ReadyLessons} from './ready-lessons';
+import {ReadyLessonContent,ReadyLessons} from './ready-lessons';
 import {DiagnosticsPage} from './diagnostics';
 import {MonthlyCheckIn} from './monthly-plans';
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
@@ -29,16 +29,42 @@ function App(){
   const init=useCallback(async()=>{try{const value=await api<AccessSession>('/session');setSession(value);if(value.role==='teacher'){setSelected(sessionStorage.getItem('mi:selected-student')||(!value.protected?'legacy':null));}setError('');}catch(e){setError((e as Error).message);}},[]);
   useEffect(()=>{void init();},[init]);
   useEffect(()=>{if(!toast)return;const timer=setTimeout(()=>setToast(''),6000);return()=>clearTimeout(timer);},[toast]);
-  const choose=(id:string|null)=>{setSelected(id);if(id)sessionStorage.setItem('mi:selected-student',id);else sessionStorage.removeItem('mi:selected-student');if(id)location.hash='cabinet';};
+  const choose=(id:string|null)=>{setSelected(id);if(id)sessionStorage.setItem('mi:selected-student',id);else sessionStorage.removeItem('mi:selected-student');location.hash=id?'cabinet':'plan';};
   const expired=useCallback(()=>{setSession(null);setSelected(null);void init();},[init]);
   async function logout(){try{await api('/logout',{});sessionStorage.removeItem('mi:selected-student');for(const key of Object.keys(sessionStorage))if(key.startsWith('mi:draft:'))sessionStorage.removeItem(key);setSession(null);setSelected(null);setCode('');await init();}catch(e){notify((e as Error).message);}}
   let page;
   if(error&&!session)page=<main className="login-screen"><h1>Не удалось загрузить приложение</h1><p role="alert">{error}</p><Button onClick={()=>void init()}>Попробовать ещё раз</Button></main>;
   else if(!session)page=<Loading/>;
   else if(!session.authenticated)page=<main className="login-screen"><div className="brand-monogram" aria-hidden="true">ñ</div><h1>Mi español</h1><p>Вход в личный кабинет</p><form onSubmit={async e=>{e.preventDefault();setSaving(true);try{await api('/login',{code});setCode('');sessionStorage.removeItem('mi:selected-student');await init();}catch(e){notify((e as Error).message);}finally{setSaving(false);}}}><label>Личный код доступа<input type="password" value={code} onChange={e=>setCode(e.target.value)} required maxLength={512} autoComplete="current-password"/></label><Button type="submit" disabled={saving}>{saving?'Входим…':'Войти'}<ArrowUpRight size={18}/></Button></form><p className="login-help">Код ученика открывает его кабинет. Преподаватель входит по отдельному личному коду.</p>{!session.teacherConfigured&&<p className="small muted">Вход преподавателя ещё не настроен.</p>}</main>;
-  else if(session.role==='teacher'&&!selected)page=<div className="app-shell"><WorkspaceHeader teacher logout={session.protected?logout:undefined}/><div className="workspace-main"><main className="content roster-content">{session.demo&&<TrialNotice/>}<TeacherRoster owner={!session.colleague} openStudent={choose} notify={notify} expired={expired}/></main></div></div>;
+  else if(session.role==='teacher'&&!selected)page=<TeacherHome session={session} openStudent={choose} notify={notify} expired={expired} logout={logout}/>;
   else {const studentId=session.role==='student'?session.studentId!:selected!;page=<StudentWorkspace key={session.role+':'+studentId} studentId={studentId} session={session} notify={notify} expired={expired} logout={logout} roster={()=>choose(null)}/>;}
   return <>{page}{toast&&<div className="toast" role="status"><Check size={18}/><span>{toast}</span><button className="icon-btn" aria-label="Скрыть уведомление" onClick={()=>setToast('')}><X size={16}/></button></div>}</>;
+}
+
+function TeacherHome({session,openStudent,notify,expired,logout}:{
+  session:AccessSession;openStudent:(id:string)=>void;notify:(message:string)=>void;expired:()=>void;logout:()=>void;
+}){
+  const [route,setRoute]=useState(readRoute);
+  useEffect(()=>{
+    const update=()=>setRoute(readRoute());
+    window.addEventListener('hashchange',update);
+    return ()=>window.removeEventListener('hashchange',update);
+  },[]);
+  const ready=route.tab==='ready';
+  return <div className="app-shell">
+    <WorkspaceHeader teacher logout={session.protected?logout:undefined}/>
+    <div className="workspace-main"><main className="content roster-content">
+      <nav className="pills student-cabinet-navigation" aria-label="Разделы преподавателя">
+        <a href="#plan" className={!ready?'active':''} aria-current={!ready?'page':undefined}>Мои ученики</a>
+        <a href="#ready" className={ready?'active':''} aria-current={ready?'page':undefined}>Готовые уроки</a>
+      </nav>
+      {session.demo&&<TrialNotice/>}
+      {ready?<ReadyLessonContent key={route.search} open={route.params.get('lesson')==='condicional'}
+        openLesson={()=>{location.hash=routeHash('ready',{lesson:'condicional'});}}
+        back={()=>{location.hash=routeHash('ready');}}/>:
+        <TeacherRoster owner={!session.colleague} openStudent={openStudent} notify={notify} expired={expired}/>}
+    </main></div>
+  </div>;
 }
 
 function TrialNotice(){return <div className="notice" role="note"><Info size={19}/><span><strong>Пробная версия.</strong> После сна или перезапуска сайта данные могут сброситься. Для постоянной работы с учениками нужно постоянное хранилище.</span></div>;}
