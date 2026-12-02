@@ -255,12 +255,12 @@ function DiagnosticReport({id,back,catalog}:{id:string;back:()=>void;catalog?:Ca
   const [error,setError]=useState('');
   const [deleting,setDeleting]=useState(false);
   const [busy,setBusy]=useState(false);
-  const [providers,setProviders]=useState<{rater:boolean;transcription:boolean}>();
+  const [providers,setProviders]=useState<{rater:boolean;transcription:boolean;pronunciation:boolean}>();
   useEffect(()=>{
     let active=true;
     void api<Report>('/diagnostics/reports/'+id).then(value=>{if(active)setReport(value);})
       .catch(error=>{if(active)setError((error as Error).message);});
-    void api<{providers?:{rater:boolean;transcription:boolean}}>('/diagnostics/settings').then(value=>{if(active)setProviders(value.providers);}).catch(()=>{});
+    void api<{providers?:{rater:boolean;transcription:boolean;pronunciation:boolean}}>('/diagnostics/settings').then(value=>{if(active)setProviders(value.providers);}).catch(()=>{});
     return ()=>{active=false;};
   },[api,id]);
   const pending=report?.evidence.some(row=>row.providerJob?.state==='running'&&Date.now()-row.providerJob.at<60000);
@@ -325,19 +325,22 @@ function DiagnosticReport({id,back,catalog}:{id:string;back:()=>void;catalog?:Ca
           {row.hasRecording&&<Button secondary disabled={busy} onClick={()=>void action(async()=>setRecording({slot:row.slot,
             audio:await api<Audio>('/diagnostics/reports/'+id+'/recordings/'+row.slot)}))}>Открыть запись</Button>}
           {recording?.slot===row.slot&&<audio controls src={'data:'+recording.audio.mime+';base64,'+recording.audio.data}/>}
+          {row.pronunciation&&<div><p>Показатели Azure Speech для чтения вслух (0–100).</p>
+            <p>Точность {row.pronunciation.accuracy} · Беглость {row.pronunciation.fluency??'—'} · Полнота {row.pronunciation.completeness??'—'}</p>
+          </div>}
           {row.transcript&&<p>Черновая расшифровка · {row.transcript.text}</p>}
           {row.ai&&<div><p>Предварительная проверка ИИ · {row.ai.model}</p>
             <ul>{row.ai.criteria.map(criterion=><li key={criterion.id}>{criterion.id} · {criterion.score??'нужна проверка'} · {criterion.reason}</li>)}</ul>
           </div>}
           {row.providerJob?.state==='running'&&Date.now()-row.providerJob.at<60000&&<p role="status">Обработка…</p>}
           {row.providerJob?.state==='failed'&&<p>Провайдер не обработал ответ. Доступна ручная проверка.</p>}
-          {meta.role==='teacher'&&row.providerAvailable&&(row.hasRecording?providers?.transcription:providers?.rater)&&
+          {meta.role==='teacher'&&row.providerAvailable&&(row.hasRecording?(providers?.transcription||(row.readAloud&&row.recordedFormat==='audio/wav'&&providers?.pronunciation)):providers?.rater)&&
             row.providerJob?.state!=='complete'&&(row.providerJob?.attempts??0)<3&&
             !(row.providerJob?.state==='running'&&Date.now()-row.providerJob.at<60000)&&
             <Button secondary disabled={busy} onClick={()=>void action(async()=>{
               await api('/diagnostics/reports/'+id+'/provider',{slot:row.slot});
               setReport(await api<Report>('/diagnostics/reports/'+id));
-            })}>{row.hasRecording?'Расшифровать запись':'Запросить предварительную проверку ИИ'}</Button>}
+            })}>{row.readAloud&&row.recordedFormat==='audio/wav'&&providers?.pronunciation?'Запросить показатели произношения':row.hasRecording?'Расшифровать запись':'Запросить предварительную проверку ИИ'}</Button>}
           {row.reviews?.map((review,index)=><div key={index}><p>Проверка преподавателя · {review.reason}</p>
             <ul>{Object.entries(review.criteria).map(([key,score])=><li key={key}>{key}: {score??'не наблюдалось'}</li>)}</ul></div>)}
           {!!row.reviewCriteria?.length&&row.status==='answered'&&<ManualReview criteria={row.reviewCriteria} anchors={row.anchors} busy={busy} save={(criteria,reason)=>action(async()=>{

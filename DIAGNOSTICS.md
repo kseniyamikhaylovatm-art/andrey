@@ -27,7 +27,7 @@ Media uploads accept recognized audio containers up to 5 MB and are stored with 
 
 ## Optional providers
 
-Set `ANTHROPIC_API_KEY` and `DIAGNOSTICS_RATER_MODEL` for text review, or `OPENAI_API_KEY` and `DIAGNOSTICS_TRANSCRIPTION_MODEL` for Spanish audio transcription. The teacher explicitly requests provider processing; the learner authorizes each answer. Provider timeouts or invalid outputs leave an answer available for manual review. Text ratings validate exact Unicode evidence spans. Provider request IDs, model and text token usage are stored in the result. Transcripts have no timing or prosody score. No pronunciation score is inferred from transcripts.
+Set `ANTHROPIC_API_KEY` and `DIAGNOSTICS_RATER_MODEL` for text review, or `OPENAI_API_KEY` and `DIAGNOSTICS_TRANSCRIPTION_MODEL` for Spanish audio transcription. The teacher explicitly requests provider processing; the learner authorizes each answer. Provider timeouts or invalid outputs leave an answer available for manual review. Text ratings validate exact Unicode evidence spans. Provider request IDs, model and text token usage are stored in the result. Transcripts have no timing or prosody score. No pronunciation score is inferred from transcripts. For Spanish (Spain) scripted read-aloud, configure `DIAGNOSTICS_AZURE_SPEECH_RESOURCE` and `DIAGNOSTICS_AZURE_SPEECH_KEY` and upload a mono PCM WAV recorded at 16 kHz, at most 30 seconds. Azure values retain their own units; there is no automated prosody or level interpretation. See [Microsoft Speech REST](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text-short).
 
 ## Checks and boundaries
 
@@ -37,4 +37,4 @@ npm test
 DIAGNOSTICS_ENABLED=true DIAGNOSTICS_PILOT_ENABLED=true npm run test:e2e -- tests/browser/diagnostics.spec.ts
 ```
 
-The supplied materials are drafts. Provider calls with live credentials, recordings on actual Safari/mobile hardware, a dedicated phonology provider, adaptive voice dialogue, calibrated classification, equivalent forms/linking, psychometric item analysis, accessibility and load audits, approved retention and the production rollout remain separate milestones. Use this application for an approved low-stakes pilot with synthetic/test profiles until those conditions are reviewed.
+The supplied materials are drafts. Provider calls with live credentials, recordings on actual Safari/mobile hardware, live verification of Azure metrics, spontaneous phonology, adaptive voice dialogue, calibrated classification, equivalent forms/linking, psychometric item analysis, accessibility and load audits, approved retention and the production rollout remain separate milestones. Use this application for an approved low-stakes pilot with synthetic/test profiles until those conditions are reviewed.

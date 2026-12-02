@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import type {DatabaseSync} from 'node:sqlite';
 import {AppError} from '../ai.js';
 import {itemSchema,type Item,publicItem,scoreClosed,skills} from './model.js';
-import type {rateText,transcribe} from './providers.js';
+import type {assessPronunciation,rateText,transcribe} from './providers.js';
 import seed from './seed.json' with {type:'json'};
 
 export type Audio={mime:string;data:string};
@@ -10,6 +10,7 @@ export type BankItem={item:Item;status:'draft'|'pilot'|'retired';audio?:Audio;tu
 export type Answer={slot:number;requestId:string;status:'answered'|'skipped'|'unknown'|'technical';text?:string;
   audio?:Audio;providerConsent?:boolean;score:number|null;
   ai?:Awaited<ReturnType<typeof rateText>>;transcript?:Awaited<ReturnType<typeof transcribe>>;
+  pronunciation?:Awaited<ReturnType<typeof assessPronunciation>>;
   providerJob?:{at:number;attempts:number;state:'running'|'failed'|'complete'};
   reviews?:{at:string;criteria:Record<string,number|null>;reason:string}[]};
 export type Form={modules:Item['skill'][];level:Item['target_level_hint'];topic?:string};
@@ -215,7 +216,7 @@ export class DiagnosticsStore{
       return {slot:answer.slot,skill:item.skill,channel:item.channel,topicIds:item.topic_ids,criteria:item.primary_micro_ids,
         group:item.dependence_group_id??item.id,repeated:this.historyItemWasSeen(attempt,item.id),
         prompt:ref.turn===undefined?item.prompt_es:item.scenario?.turns?.[ref.turn]?.prompt_es,status:answer.status,text:answer.text,score:answer.score,hasRecording:!!answer.audio,
-        reviews:answer.reviews,ai:answer.ai,transcript:answer.transcript,providerJob:answer.providerJob,
+        reviews:answer.reviews,ai:answer.ai,transcript:answer.transcript,pronunciation:answer.pronunciation,recordedFormat:answer.audio?.mime,readAloud:item.type==='read_aloud',providerJob:answer.providerJob,
         providerAvailable:!!answer.providerConsent&&(item.type==='semantic_short'||item.type==='written_response'||!!answer.audio),reviewCriteria:teacher?(item.rubric?.criterion_ids??(item.type==='semantic_short'?item.primary_micro_ids:[])):undefined,
         anchors:teacher?item.rubric?.anchors:undefined};
     });

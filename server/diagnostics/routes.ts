@@ -5,7 +5,7 @@ import type {Principal} from '../access.js';
 import {AppError} from '../ai.js';
 import {itemSchema,levels,skills} from './model.js';
 import {DiagnosticsStore,type Audio} from './store.js';
-import {providersAvailable,rateText,transcribe} from './providers.js';
+import {assessPronunciation,pronunciationWav,providersAvailable,rateText,transcribe} from './providers.js';
 import taxonomy from './taxonomy.json' with {type:'json'};
 import blueprints from './blueprints.json' with {type:'json'};
 
@@ -156,7 +156,9 @@ export function diagnosticsRoutes(store:Store){
     const audio=answer.audio;
     if(!audio&&(!answer.text||!['semantic_short','written_response'].includes(item.type)))throw new AppError(400,'Для этого задания обработка провайдером недоступна.');
     const available=providersAvailable();
-    if(audio?!available.transcription:!available.rater)throw new AppError(503,'Провайдер не настроен. Доступна ручная проверка.');
+    const pronunciation=audio&&item.type==='read_aloud'&&available.pronunciation&&item.stimulus?.text&&audio.mime==='audio/wav';
+    if(pronunciation)pronunciationWav(audio);
+    if(audio?!pronunciation&&!available.transcription:!available.rater)throw new AppError(503,'Провайдер не настроен для этого формата. Доступна ручная проверка.');
     const at=Date.now();
     db.update(owner,id,value=>{
       const row=value.answers[slot],previous=row.providerJob;
@@ -165,7 +167,7 @@ export function diagnosticsRoutes(store:Store){
       }
       row.providerJob={at,attempts:(previous?.attempts??0)+1,state:'running'};
     });
-    const job=audio?transcribe(audio).then(transcript=>({transcript})):rateText(item,answer.text!).then(ai=>({ai}));
+    const job=pronunciation?assessPronunciation(audio,item.stimulus!.text!).then(pronunciation=>({pronunciation})):audio?transcribe(audio).then(transcript=>({transcript})):rateText(item,answer.text!).then(ai=>({ai}));
     void job.then(result=>{
       db.update(owner,id,value=>{
         const row=value.answers[slot];

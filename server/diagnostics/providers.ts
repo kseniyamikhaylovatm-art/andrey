@@ -31,7 +31,7 @@ export function validateTextRating(raw:unknown,ids:string[],answer:string){
 }
 
 export function providersAvailable(){
-  return {rater:Boolean(process.env.ANTHROPIC_API_KEY&&process.env.DIAGNOSTICS_RATER_MODEL),
+  return {pronunciation:azurePronunciationAvailable(),rater:Boolean(process.env.ANTHROPIC_API_KEY&&process.env.DIAGNOSTICS_RATER_MODEL),
     transcription:Boolean(process.env.OPENAI_API_KEY&&process.env.DIAGNOSTICS_TRANSCRIPTION_MODEL)};
 }
 
@@ -66,4 +66,52 @@ export async function transcribe(audio:Audio){
   if(!response.ok)throw new AppError(502,'Распознавание недоступно. Запись сохранена для преподавателя.');
   const {text}=z.object({text:z.string().trim().min(1).max(24000)}).parse(await response.json());
   return {text,provider:'OpenAI',model,providerRequestId:response.headers.get('x-request-id'),qualityFlags:['timing_not_available'],at:new Date().toISOString()};
+}
+
+export function azurePronunciationAvailable(){
+  return Boolean(process.env.DIAGNOSTICS_AZURE_SPEECH_KEY&&
+    /^[a-z0-9-]{1,63}$/.test(process.env.DIAGNOSTICS_AZURE_SPEECH_RESOURCE??''));
+}
+
+export function pronunciationWav(audio:Audio){
+  const bytes=Buffer.from(audio.data,'base64');
+  if(audio.mime!=='audio/wav'||bytes.length<44||bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WAVE'){
+    throw new AppError(422,'Для оценки Azure нужна запись WAV PCM, 16 кГц, моно, до 30 секунд.');
+  }
+  let format=false,duration=0;
+  for(let offset=12;offset+8<=bytes.length;){
+    const tag=bytes.toString('ascii',offset,offset+4),size=bytes.readUInt32LE(offset+4),data=offset+8;
+    if(data+size>bytes.length)break;
+    if(tag==='fmt '&&size>=16)format=bytes.readUInt16LE(data)===1&&bytes.readUInt16LE(data+2)===1&&
+      bytes.readUInt32LE(data+4)===16000&&bytes.readUInt16LE(data+14)===16;
+    if(tag==='data')duration=size/32000;
+    offset=data+size+size%2;
+  }
+  if(!format||duration<=0||duration>30)throw new AppError(422,'Для оценки Azure нужна запись WAV PCM, 16 кГц, моно, до 30 секунд.');
+  return bytes;
+}
+
+export async function assessPronunciation(audio:Audio,reference:string){
+  if(!azurePronunciationAvailable())throw new AppError(503,'Оценка произношения Azure не настроена.');
+  const bytes=pronunciationWav(audio);
+  const resource=process.env.DIAGNOSTICS_AZURE_SPEECH_RESOURCE;
+  const endpoint='https://'+resource+'.cognitiveservices.azure.com/stt/speech/recognition/conversation/cognitiveservices/v1?language=es-ES&format=detailed';
+  const pronunciation=Buffer.from(JSON.stringify({ReferenceText:reference,GradingSystem:'HundredMark',
+    Granularity:'Word',Dimension:'Comprehensive',EnableProsodyAssessment:false})).toString('base64');
+  const response=await fetch(endpoint,{dispatcher,method:'POST',signal:AbortSignal.timeout(35000),body:bytes,
+    headers:{'Ocp-Apim-Subscription-Key':process.env.DIAGNOSTICS_AZURE_SPEECH_KEY!,
+      'Content-Type':'audio/wav; codecs=audio/pcm; samplerate=16000','Pronunciation-Assessment':pronunciation}});
+  if(!response.ok)throw new AppError(502,'Azure не обработал запись. Доступна ручная проверка.');
+  const number=z.number().min(0).max(100).optional();
+  const metrics=z.object({AccuracyScore:number,FluencyScore:number,CompletenessScore:number,PronScore:number});
+  const result=z.object({RecognitionStatus:z.string(),NBest:z.array(metrics.extend({PronunciationAssessment:metrics.optional()})).optional()})
+    .parse(await response.json());
+  const first=result.NBest?.[0];
+  const values=first?.PronunciationAssessment??first;
+  if(result.RecognitionStatus!=='Success'||!values||values.AccuracyScore===undefined){
+    throw new AppError(422,'Качество записи требует ручной проверки.');
+  }
+  return {provider:'Azure Speech',version:'short-audio-rest-v1',locale:'es-ES',mode:'read-aloud',unit:'0–100',
+    accuracy:values.AccuracyScore,fluency:values.FluencyScore,completeness:values.CompletenessScore,
+    prosody:null,providerRequestId:response.headers.get('x-requestid'),at:new Date().toISOString()};
 }

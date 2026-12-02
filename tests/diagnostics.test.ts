@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {Store} from '../server/store.js';
 import {createApp} from '../server/app.js';
 import {DiagnosticsStore} from '../server/diagnostics/store.js';
-import {validateTextRating} from '../server/diagnostics/providers.js';
+import {pronunciationWav,validateTextRating} from '../server/diagnostics/providers.js';
 
 test('pilot authorization, assignments, draft protection, idempotency, reports and restart',async()=>{
   const flags=['DIAGNOSTICS_ENABLED','DIAGNOSTICS_PILOT_ENABLED','TEACHER_ACCESS_CODE'] as const;
@@ -73,6 +73,9 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);
     wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(2,40);
     const audio={mime:'audio/wav',data:wav.toString('base64')};
+    assert.throws(()=>pronunciationWav(audio));
+    const testWav=Buffer.from(wav);testWav.writeUInt32LE(16000,24);testWav.writeUInt32LE(32000,28);
+    assert.deepEqual(pronunciationWav({...audio,data:testWav.toString('base64')}),testWav);
     assert.equal((await send(lisPath,teacher,{audio},undefined,'PATCH')).status,200);
     assert.equal((await send(lisPath,teacher,{status:'pilot',reviewed:true},undefined,'PATCH')).status,200);
     const listening=await send('/diagnostics/attempts',pupil,{modules:['LIS'],level:'A1'});
