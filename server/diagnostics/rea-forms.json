@@ -1,0 +1,360 @@
+{
+  "version": "0.2-REA",
+  "forms": {
+    "A1-A": [
+      "REA-v02-A1-A-1",
+      "REA-v02-A1-A-2",
+      "REA-v02-A1-A-3"
+    ],
+    "A1-B": [
+      "REA-v02-A1-B-1",
+      "REA-v02-A1-B-2",
+      "REA-v02-A1-B-3"
+    ],
+    "A2-A": [
+      "REA-v02-A2-A-1",
+      "REA-v02-A2-A-2",
+      "REA-v02-A2-A-3"
+    ],
+    "A2-B": [
+      "REA-v02-A2-B-1",
+      "REA-v02-A2-B-2",
+      "REA-v02-A2-B-3"
+    ],
+    "B1-A": [
+      "REA-v02-B1-A-1",
+      "REA-v02-B1-A-2",
+      "REA-v02-B1-A-3"
+    ],
+    "B1-B": [
+      "REA-v02-B1-B-1",
+      "REA-v02-B1-B-2",
+      "REA-v02-B1-B-3"
+    ],
+    "B2-A": [
+      "REA-v02-B2-A-1",
+      "REA-v02-B2-A-2",
+      "REA-v02-B2-A-3"
+    ],
+    "B2-B": [
+      "REA-v02-B2-B-1",
+      "REA-v02-B2-B-2",
+      "REA-v02-B2-B-3"
+    ],
+    "C1-A": [
+      "REA-v02-C1-A-1",
+      "REA-v02-C1-A-2",
+      "REA-v02-C1-A-3"
+    ],
+    "C1-B": [
+      "REA-v02-C1-B-1",
+      "REA-v02-C1-B-2",
+      "REA-v02-C1-B-3"
+    ],
+    "C2-A": [
+      "REA-v02-C2-A-1",
+      "REA-v02-C2-A-2",
+      "REA-v02-C2-A-3"
+    ],
+    "C2-B": [
+      "REA-v02-C2-B-1",
+      "REA-v02-C2-B-2",
+      "REA-v02-C2-B-3"
+    ]
+  },
+  "groups": [
+    {
+      "id": "REA-v02-A1-A-1",
+      "level_hint": "A1",
+      "form": "A",
+      "genre": "aviso",
+      "title_es": "Centro de salud",
+      "word_count": 46
+    },
+    {
+      "id": "REA-v02-A1-A-2",
+      "level_hint": "A1",
+      "form": "A",
+      "genre": "mensaje",
+      "title_es": "Una visita",
+      "word_count": 40
+    },
+    {
+      "id": "REA-v02-A1-A-3",
+      "level_hint": "A1",
+      "form": "A",
+      "genre": "anuncio",
+      "title_es": "Clases de natación",
+      "word_count": 42
+    },
+    {
+      "id": "REA-v02-A1-B-1",
+      "level_hint": "A1",
+      "form": "B",
+      "genre": "aviso",
+      "title_es": "Biblioteca del barrio",
+      "word_count": 48
+    },
+    {
+      "id": "REA-v02-A1-B-2",
+      "level_hint": "A1",
+      "form": "B",
+      "genre": "mensaje",
+      "title_es": "Una comida",
+      "word_count": 41
+    },
+    {
+      "id": "REA-v02-A1-B-3",
+      "level_hint": "A1",
+      "form": "B",
+      "genre": "anuncio",
+      "title_es": "Curso de dibujo",
+      "word_count": 41
+    },
+    {
+      "id": "REA-v02-A2-A-1",
+      "level_hint": "A2",
+      "form": "A",
+      "genre": "correo",
+      "title_es": "El paquete",
+      "word_count": 79
+    },
+    {
+      "id": "REA-v02-A2-A-2",
+      "level_hint": "A2",
+      "form": "A",
+      "genre": "relato",
+      "title_es": "Una excursión",
+      "word_count": 80
+    },
+    {
+      "id": "REA-v02-A2-A-3",
+      "level_hint": "A2",
+      "form": "A",
+      "genre": "instrucciones",
+      "title_es": "Bicicletas de alquiler",
+      "word_count": 85
+    },
+    {
+      "id": "REA-v02-A2-B-1",
+      "level_hint": "A2",
+      "form": "B",
+      "genre": "correo",
+      "title_es": "Cambio de cita",
+      "word_count": 82
+    },
+    {
+      "id": "REA-v02-A2-B-2",
+      "level_hint": "A2",
+      "form": "B",
+      "genre": "relato",
+      "title_es": "Un concierto",
+      "word_count": 81
+    },
+    {
+      "id": "REA-v02-A2-B-3",
+      "level_hint": "A2",
+      "form": "B",
+      "genre": "instrucciones",
+      "title_es": "Préstamo de herramientas",
+      "word_count": 82
+    },
+    {
+      "id": "REA-v02-B1-A-1",
+      "level_hint": "B1",
+      "form": "A",
+      "genre": "artículo",
+      "title_es": "Un comercio que se adapta",
+      "word_count": 126
+    },
+    {
+      "id": "REA-v02-B1-A-2",
+      "level_hint": "B1",
+      "form": "A",
+      "genre": "correo formal",
+      "title_es": "Una reparación pendiente",
+      "word_count": 117
+    },
+    {
+      "id": "REA-v02-B1-A-3",
+      "level_hint": "B1",
+      "form": "A",
+      "genre": "reportaje",
+      "title_es": "Aprender a reparar",
+      "word_count": 128
+    },
+    {
+      "id": "REA-v02-B1-B-1",
+      "level_hint": "B1",
+      "form": "B",
+      "genre": "artículo",
+      "title_es": "Un comedor distinto",
+      "word_count": 126
+    },
+    {
+      "id": "REA-v02-B1-B-2",
+      "level_hint": "B1",
+      "form": "B",
+      "genre": "correo formal",
+      "title_es": "Ruido en la sala",
+      "word_count": 119
+    },
+    {
+      "id": "REA-v02-B1-B-3",
+      "level_hint": "B1",
+      "form": "B",
+      "genre": "reportaje",
+      "title_es": "Intercambiar semillas",
+      "word_count": 134
+    },
+    {
+      "id": "REA-v02-B2-A-1",
+      "level_hint": "B2",
+      "form": "A",
+      "genre": "opinión",
+      "title_es": "El derecho a desconectar",
+      "word_count": 173
+    },
+    {
+      "id": "REA-v02-B2-A-2",
+      "level_hint": "B2",
+      "form": "A",
+      "genre": "reportaje",
+      "title_es": "El precio de los datos",
+      "word_count": 178
+    },
+    {
+      "id": "REA-v02-B2-A-3",
+      "level_hint": "B2",
+      "form": "A",
+      "genre": "dos textos",
+      "title_es": "La biblioteca nocturna",
+      "word_count": 158
+    },
+    {
+      "id": "REA-v02-B2-B-1",
+      "level_hint": "B2",
+      "form": "B",
+      "genre": "opinión",
+      "title_es": "Aprender con tutoriales",
+      "word_count": 168
+    },
+    {
+      "id": "REA-v02-B2-B-2",
+      "level_hint": "B2",
+      "form": "B",
+      "genre": "reportaje",
+      "title_es": "Medir el uso de un parque",
+      "word_count": 167
+    },
+    {
+      "id": "REA-v02-B2-B-3",
+      "level_hint": "B2",
+      "form": "B",
+      "genre": "dos textos",
+      "title_es": "El servicio de autobuses",
+      "word_count": 163
+    },
+    {
+      "id": "REA-v02-C1-A-1",
+      "level_hint": "C1",
+      "form": "A",
+      "genre": "ensayo",
+      "title_es": "El valor de lo que no se registra",
+      "word_count": 212
+    },
+    {
+      "id": "REA-v02-C1-A-2",
+      "level_hint": "C1",
+      "form": "A",
+      "genre": "carta pública",
+      "title_es": "Una sala para todos",
+      "word_count": 204
+    },
+    {
+      "id": "REA-v02-C1-A-3",
+      "level_hint": "C1",
+      "form": "A",
+      "genre": "literario",
+      "title_es": "El reloj del taller",
+      "word_count": 213
+    },
+    {
+      "id": "REA-v02-C1-B-1",
+      "level_hint": "C1",
+      "form": "B",
+      "genre": "ensayo",
+      "title_es": "Cuando la consulta se convierte en trámite",
+      "word_count": 210
+    },
+    {
+      "id": "REA-v02-C1-B-2",
+      "level_hint": "C1",
+      "form": "B",
+      "genre": "carta pública",
+      "title_es": "Un formulario accesible",
+      "word_count": 195
+    },
+    {
+      "id": "REA-v02-C1-B-3",
+      "level_hint": "C1",
+      "form": "B",
+      "genre": "literario",
+      "title_es": "La llave de la casa",
+      "word_count": 212
+    },
+    {
+      "id": "REA-v02-C2-A-1",
+      "level_hint": "C2",
+      "form": "A",
+      "genre": "ensayo",
+      "title_es": "El elogio de la demora",
+      "word_count": 259
+    },
+    {
+      "id": "REA-v02-C2-A-2",
+      "level_hint": "C2",
+      "form": "A",
+      "genre": "literario",
+      "title_es": "El discurso del homenaje",
+      "word_count": 268
+    },
+    {
+      "id": "REA-v02-C2-A-3",
+      "level_hint": "C2",
+      "form": "A",
+      "genre": "dos textos",
+      "title_es": "La restauración de un edificio",
+      "word_count": 273
+    },
+    {
+      "id": "REA-v02-C2-B-1",
+      "level_hint": "C2",
+      "form": "B",
+      "genre": "ensayo",
+      "title_es": "El inconveniente de acertar",
+      "word_count": 264
+    },
+    {
+      "id": "REA-v02-C2-B-2",
+      "level_hint": "C2",
+      "form": "B",
+      "genre": "literario",
+      "title_es": "Una opinión independiente",
+      "word_count": 269
+    },
+    {
+      "id": "REA-v02-C2-B-3",
+      "level_hint": "C2",
+      "form": "B",
+      "genre": "dos textos",
+      "title_es": "La traducción de una voz",
+      "word_count": 294
+    }
+  ],
+  "min_questions_per_block": 15,
+  "min_independent_groups_per_block": 3,
+  "max_blocks_per_attempt": 4,
+  "level_thresholds_are_routing_only": true,
+  "report_cefr_level": false
+}

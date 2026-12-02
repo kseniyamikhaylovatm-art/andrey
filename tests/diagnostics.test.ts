@@ -37,9 +37,10 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     assert.equal(bank.body.length,72);
     assert.ok(bank.body.every((row:{status:string})=>row.status==='draft'));
     const options=(await send('/diagnostics/catalog',pupil)).body.options;
-    assert.ok(options.some((row:{skill:string})=>row.skill==='REA'));
+    assert.ok(!options.some((row:{skill:string})=>row.skill==='REA'));
+    assert.equal((await send('/diagnostics/attempts',pupil,{modules:['REA'],level:'A1'})).status,409);
     assert.ok(!options.some((row:{skill:string})=>row.skill==='DIA'||row.skill==='LIS'));
-    const form={modules:['REA'],level:'A1'};
+    const form={modules:['GRM'],level:'A1'};
     const selfTest=await send('/diagnostics/attempts',pupil,form);
     assert.equal(selfTest.status,201);
     assert.equal(selfTest.body.preview,false);
@@ -52,10 +53,10 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     assert.equal((await send(previewPath,pupil)).status,404);
     assert.equal((await send('/diagnostics/history',pupil)).body.length,0);
     assert.equal((await send(previewPath+'/responses',teacher,
-      {slot:0,requestId:randomUUID(),status:'answered',text:'1'},a.student.id)).status,200);
+      {slot:0,requestId:randomUUID(),status:'answered',text:'pequeñas'},a.student.id)).status,200);
     assert.equal((await send('/diagnostics/reports/'+preview.body.id,pupil)).status,404);
 
-    const item=bank.body.find((row:{item:{id:string}})=>row.item.id==='REA-A1-001').item;
+    const item=bank.body.find((row:{item:{id:string}})=>row.item.id==='GRM-A1-043').item;
     assert.equal((await send('/diagnostics/bank/'+item.id+'/1',teacher,{status:'pilot',reviewed:true},undefined,'PATCH')).status,200);
     const assigned=await send('/diagnostics/assignments',teacher,form,a.student.id);
     assert.equal(assigned.status,201);
@@ -69,7 +70,7 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     await send(base+'/transition',pupil,{action:'pause'});
     assert.equal((await send(base,pupil)).body.current,null);
     assert.deepEqual((await send(base+'/transition',pupil,{action:'resume'})).body.current,started.body.current);
-    const payload={slot:0,requestId:randomUUID(),status:'answered',text:'1'};
+    const payload={slot:0,requestId:randomUUID(),status:'answered',text:'pequeñas'};
     assert.equal((await send(base+'/responses',pupil,payload)).status,200);
     assert.equal((await send(base+'/responses',pupil,payload)).status,200);
     const reportPath='/diagnostics/reports/'+assigned.body.id;
@@ -78,7 +79,7 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     assert.equal(report.body.measurementStatus,'uncalibrated');
     assert.equal(report.body.evidence.length,1);
     assert.equal(report.body.evidence[0].score,1);
-    assert.equal(report.body.results.find((x:{skill:string})=>x.skill==='REA').status,'insufficient');
+    assert.equal(report.body.results.find((x:{skill:string})=>x.skill==='GRM').status,'insufficient');
     assert.ok(!JSON.stringify(report.body).includes('answer_key'));
     const lis=bank.body.find((row:{item:{id:string}})=>row.item.id==='LIS-A1-013').item;
     const lisPath='/diagnostics/bank/'+lis.id+'/1';

@@ -138,6 +138,7 @@ export class DiagnosticsStore{
   }
   create(student:string,form:Form,assigned:boolean,preview?:string){
     return this.transaction(()=>{
+      if(form.modules.includes('REA'))throw new AppError(409,'Откройте отдельный тест «Чтение A1–C2».');
       const history=this.history(student).filter(attempt=>attempt.preview===preview);
       if(history.filter(a=>a.state!=='finished').length>=10)throw new AppError(409,'Завершите или удалите одну из открытых попыток.');
       const seen=new Set(history.flatMap(a=>a.answers.map(answer=>a.items[answer.slot]?.id)));

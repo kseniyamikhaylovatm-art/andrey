@@ -1,3 +1,5 @@
+import {ReadingPilot} from './rea.js';
+import {readingRoutes} from './rea-routes.js';
 import {Router,type Response} from 'express';
 import type {diagnosticsConfig} from './config.js';
 import {z} from 'zod';
@@ -43,6 +45,7 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
   const db=enabled?new DiagnosticsStore(store.db):undefined;
   router.get('/settings',(_req,res)=>res.json({enabled,pilot:enabled&&pilot,calibrated:false,providers:enabled?providersAvailable():undefined}));
   if(!db)return router;
+  router.use('/reading',readingRoutes(new ReadingPilot(store.db),pilot));
   const student=(res:Response):string=>res.locals.studentId;
   const checkPilot=()=>{if(!pilot)throw new AppError(409,'Прохождение пилота пока выключено.');};
   const previewOwner=(res:Response)=>{
@@ -56,7 +59,7 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
     next();
   });
   router.get('/catalog',(_req,res)=>{
-    const rows=db.bank().filter(row=>availableForSelfTest(row,previewOwner(res)==='owner'));
+    const rows=db.bank().filter(row=>row.item.skill!=='REA'&&availableForSelfTest(row,previewOwner(res)==='owner'));
     res.json({skills:taxonomy.competencies.map(skill=>({...skill,available:pilot&&rows.some(row=>row.item.skill===skill.id)})),
       levels,topics:taxonomy.topics,options:rows.map(({item})=>({skill:item.skill,level:item.target_level_hint,topics:item.topic_ids})),
       modes:blueprints.modes.map(mode=>mode.id)});

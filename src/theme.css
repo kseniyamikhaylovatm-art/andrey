@@ -512,3 +512,10 @@ th { color: #89724b; }
   border-radius: 16px;
   background: #f5f2e9;
 }
+
+.diagnostic-reading-option {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .3rem 0;
+}

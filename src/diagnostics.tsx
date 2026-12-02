@@ -1,3 +1,4 @@
+import {DiagnosticsReading} from './diagnostics-reading';
 import {useEffect,useRef,useState} from 'react';
 import {useApp} from './context';
 import {formatDate} from './api';
@@ -41,7 +42,7 @@ export function DiagnosticsPage(){
   const [busy,setBusy]=useState<Summary['form']['modules'][number]>();
   const teacher=meta.role==='teacher';
   useEffect(()=>{
-    if(!meta.diagnostics||view==='bank'||view==='attempt')return;
+    if(!meta.diagnostics||view==='bank'||view==='attempt'||view==='reading')return;
     let active=true;
     Promise.all([api<Catalog>('/diagnostics/catalog'),api<Summary[]>('/diagnostics/history'),api<{pilot:boolean}>('/diagnostics/settings')])
       .then(([catalog,history,settings])=>{if(active){setCatalog(catalog);setHistory(history);setPilot(settings.pilot);}})
@@ -50,6 +51,8 @@ export function DiagnosticsPage(){
   },[api,meta.diagnostics,view]);
   if(!meta.diagnostics)return <Panel><Empty>Диагностика пока недоступна.</Empty></Panel>;
   const home=()=>go('diagnostics');
+  if(view==='reading')return <DiagnosticsReading key={id??'reading'} id={id} back={home}
+    open={next=>go('diagnostics',{view:'reading',...(next?{id:next}:{})})}/>;
   if(view==='bank'&&teacher&&!meta.colleague)return <DiagnosticBank back={home}/>;
   if(view==='report'&&id)return <DiagnosticReport id={id} back={home} catalog={catalog}/>;
   if(view==='attempt'&&id)return <DiagnosticSession id={id} back={home}/>;
@@ -75,6 +78,9 @@ export function DiagnosticsPage(){
       </select></Field>
       <div className="diagnostic-skills">
         {catalog?.skills.map(skill=>{
+          if(skill.id==='REA')return <section className="diagnostic-test" key={skill.id}>
+            <h2>Чтение A1–C2</h2><Button onClick={()=>go('diagnostics',{view:'reading'})}>Открыть чтение</Button>
+          </section>;
           const ready=pilot&&available.some(item=>item.skill===skill.id);
           const unavailable=skill.id==='DIA'?'Нужны записи реплик для диалога.':skill.id==='LIS'?'Нужна запись для аудирования.':
             'Для этого уровня пока нет доступных заданий.';
@@ -365,7 +371,7 @@ function ManualReview({criteria,anchors,busy,save}:{criteria:string[];anchors?:R
 
 type BankRow=Pick<BankItem,'item'|'status'>&{hasAudio:boolean;recordedTurns?:number[]};
 function DiagnosticBank({back}:{back:()=>void}){
-  const {api}=useApp();
+  const {api,go}=useApp();
   const [rows,setRows]=useState<BankRow[]>([]);
   const [selected,setSelected]=useState('');
   const [draft,setDraft]=useState('');
@@ -393,7 +399,7 @@ function DiagnosticBank({back}:{back:()=>void}){
     setReviewed(false);
   }
   return <>
-    <SectionTitle eyebrow="" title="Банк Diagnóstico ELE" action={<Button secondary onClick={back}>К диагностике</Button>}/>
+    <SectionTitle eyebrow="" title="Банк Diagnóstico ELE" action={<div className="form-actions"><Button secondary onClick={()=>go('diagnostics',{view:'reading'})}>Формы чтения A1–C2</Button><Button secondary onClick={back}>К диагностике</Button></div>}/>
     {error&&<p role="alert">{error}</p>}
     <Panel className="form">
       <Field label="Версия задания"><select value={selected} onChange={event=>{
