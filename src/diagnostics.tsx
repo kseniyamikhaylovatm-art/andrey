@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,type FormEvent} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {useApp} from './context';
 import {formatDate} from './api';
 import {readRoute} from './navigation';
@@ -29,7 +29,7 @@ async function audioFile(file:Blob):Promise<Audio>{
 }
 
 export function DiagnosticsPage(){
-  const {meta,api,go,notify}=useApp();
+  const {meta,api,go}=useApp();
   const route=readRoute().params;
   const id=route.get('id');
   const view=route.get('view');
@@ -38,9 +38,7 @@ export function DiagnosticsPage(){
   const [pilot,setPilot]=useState(false);
   const [error,setError]=useState('');
   const [level,setLevel]=useState<Summary['form']['level']>('B1');
-  const [topic,setTopic]=useState('');
-  const [selected,setSelected]=useState<Summary['form']['modules']>([]);
-  const [busy,setBusy]=useState(false);
+  const [busy,setBusy]=useState<Summary['form']['modules'][number]>();
   const teacher=meta.role==='teacher';
   useEffect(()=>{
     if(!meta.diagnostics||view==='bank'||view==='attempt')return;
@@ -54,19 +52,15 @@ export function DiagnosticsPage(){
   const home=()=>go('diagnostics');
   if(view==='bank'&&teacher&&!meta.colleague)return <DiagnosticBank back={home}/>;
   if(view==='report'&&id)return <DiagnosticReport id={id} back={home} catalog={catalog}/>;
-  if(view==='attempt'&&id&&!teacher)return <DiagnosticSession id={id} back={home}/>;
-  const available=catalog?.options.filter(item=>item.level===level&&(!topic||item.topics.includes(topic)))??[];
-  async function start(event:FormEvent){
-    event.preventDefault();
+  if(view==='attempt'&&id)return <DiagnosticSession id={id} back={home}/>;
+  const available=catalog?.options.filter(item=>item.level===level)??[];
+  async function start(skill:Summary['form']['modules'][number]){
     if(busy)return;
-    setBusy(true);
+    setBusy(skill);setError('');
     try{
-      const result=await api<Summary>(teacher?'/diagnostics/assignments':'/diagnostics/attempts',{
-        modules:selected,level,...topic?{topic}:{},
-      });
-      if(teacher){setHistory(items=>[result,...items]);notify('Диагностика назначена.');}
-      else go('diagnostics',{view:'attempt',id:result.id});
-    }catch(error){setError((error as Error).message);}finally{setBusy(false);}
+      const result=await api<Summary>('/diagnostics/attempts',{modules:[skill],level});
+      go('diagnostics',{view:'attempt',id:result.id});
+    }catch(error){setError((error as Error).message);}finally{setBusy(undefined);}
   }
   return <>
     <SectionTitle eyebrow="" title="Diagnóstico ELE" description="Пилотная проверка навыков испанского"
@@ -75,36 +69,33 @@ export function DiagnosticsPage(){
     <Panel>
       <p>Результаты показывают наблюдения по конкретным заданиям. Общий уровень A1–C2 в пилоте не выставляется.</p>
       {!pilot&&<Empty>Прохождение пилота пока выключено.</Empty>}
-      <form className="form" onSubmit={start}>
-        <div className="form-row">
-          <Field label="Уровень для подбора заданий"><select value={level} onChange={event=>{setLevel(event.target.value as typeof level);setSelected([]);}}>
-            {catalog?.levels.map(item=><option key={item}>{item}</option>)}
-          </select></Field>
-          <Field label="Тема"><select value={topic} onChange={event=>{setTopic(event.target.value);setSelected([]);}}>
-            <option value="">Все темы</option>
-            {catalog?.topics.filter(item=>catalog.options.some(x=>x.topics.includes(item.id))).map(item=><option key={item.id} value={item.id}>{item.ru}</option>)}
-          </select></Field>
-        </div>
-        <div className="diagnostic-skills">
-          {catalog?.skills.map(skill=>{
-            const ready=pilot&&available.some(item=>item.skill===skill.id);
-            return <label className="check-label" key={skill.id}>
-              <input type="checkbox" disabled={!ready} checked={selected.includes(skill.id)} onChange={event=>setSelected(current=>
-                event.target.checked?[...current,skill.id]:current.filter(id=>id!==skill.id))}/>
-              <span>{skill.ru}{!ready&&<small>Пока нет утверждённых заданий для этой подборки</small>}</span>
-            </label>;
-          })}
-        </div>
-        <Button type="submit" disabled={!selected.length||busy}>{teacher?'Назначить ученику':'Начать диагностику'}</Button>
-      </form>
+      {teacher&&<p>Пробные попытки преподавателя видны только вам.</p>}
+      <Field label="Уровень для подбора заданий"><select value={level} onChange={event=>setLevel(event.target.value as typeof level)}>
+        {catalog?.levels.map(item=><option key={item}>{item}</option>)}
+      </select></Field>
+      <div className="diagnostic-skills">
+        {catalog?.skills.map(skill=>{
+          const ready=pilot&&available.some(item=>item.skill===skill.id);
+          const unavailable=skill.id==='DIA'?'Нужны записи реплик для диалога.':skill.id==='LIS'?'Нужна запись для аудирования.':
+            'Для этого уровня пока нет доступных заданий.';
+          return <section className="diagnostic-test" key={skill.id}>
+            <h2>{skill.ru}</h2>
+            <Button disabled={!ready||!!busy} onClick={()=>void start(skill.id)}>
+              {busy===skill.id?'Открываем…':teacher?'Попробовать тест':'Пройти тест'}
+            </Button>
+            {!ready&&pilot&&<small>{unavailable}</small>}
+          </section>;
+        })}
+      </div>
     </Panel>
-    <Panel><h2>История и назначения</h2>
+    <Panel><h2>История тестов</h2>
       {!history.length&&<Empty>Попыток пока нет.</Empty>}
       {history.map(attempt=><div className="list-row" key={attempt.id}>
         <div><strong>{formatDate(attempt.at,true)}</strong><small>{attempt.form.modules.map(id=>catalog?.skills.find(skill=>skill.id===id)?.ru??id).join(', ')}</small></div>
         <Badge>{stateLabel[attempt.state]} · {attempt.answered} / {attempt.total}</Badge>
+        {attempt.preview&&<Badge>Проба преподавателя</Badge>}
         {attempt.reviewRequested&&<Badge>Запрошена проверка</Badge>}
-        {(attempt.state==='finished'||!teacher)&&<Button secondary onClick={()=>go('diagnostics',{view:attempt.state==='finished'?'report':'attempt',id:attempt.id})}>
+        {(attempt.state==='finished'||!teacher||attempt.preview)&&<Button secondary onClick={()=>go('diagnostics',{view:attempt.state==='finished'?'report':'attempt',id:attempt.id})}>
           {attempt.state==='finished'?'Открыть отчёт':'Продолжить'}
         </Button>}
       </div>)}
@@ -132,7 +123,7 @@ function DiagnosticSession({id,back}:{id:string;back:()=>void}){
     <SectionTitle eyebrow="" title="Диагностика" action={<Button secondary onClick={back}>К списку</Button>}/>
     {error&&<p role="alert">{error}</p>}
     {session&&<Panel>
-      <div className="section-heading"><h2>{stateLabel[session.state]}</h2><Badge>{session.answered} / {session.total}</Badge></div>
+      <div className="section-heading"><h2>{session.preview?'Проба преподавателя':stateLabel[session.state]}</h2><Badge>{session.answered} / {session.total}</Badge></div>
       {(session.state==='paused'||session.state==='assigned')&&<Button disabled={busy} onClick={()=>void update('transition',{action:'resume'})}>Продолжить</Button>}
       {session.state==='finished'&&<Button onClick={()=>go('diagnostics',{view:'report',id})}>Открыть отчёт</Button>}
       {session.current&&<DiagnosticTask key={session.current.slot} id={id} item={session.current} busy={busy} send={body=>update('responses',body)}

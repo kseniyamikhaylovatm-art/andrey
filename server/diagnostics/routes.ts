@@ -5,7 +5,7 @@ import type {Store} from '../store.js';
 import type {Principal} from '../access.js';
 import {AppError} from '../ai.js';
 import {itemSchema,levels,skills} from './model.js';
-import {DiagnosticsStore,type Audio} from './store.js';
+import {canPreview,DiagnosticsStore,type Audio} from './store.js';
 import {assessPronunciation,pronunciationWav,providersAvailable,rateText,transcribe} from './providers.js';
 import taxonomy from './taxonomy.json' with {type:'json'};
 import blueprints from './blueprints.json' with {type:'json'};
@@ -45,8 +45,18 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
   if(!db)return router;
   const student=(res:Response):string=>res.locals.studentId;
   const checkPilot=()=>{if(!pilot)throw new AppError(409,'Прохождение пилота пока выключено.');};
+  const previewOwner=(res:Response)=>{
+    const principal=res.locals.principal as Principal;
+    return principal.role==='teacher'?principal.colleagueId??'owner':undefined;
+  };
+  router.use(['/attempts/:id','/reports/:id'],(req,res,next)=>{
+    const attempt=db.attempt(student(res),z.uuid().parse(req.params.id));
+    if(attempt.preview&&attempt.preview!==previewOwner(res))throw new AppError(404,'Попытка не найдена.');
+    res.locals.diagnosticPreview=Boolean(attempt.preview);
+    next();
+  });
   router.get('/catalog',(_req,res)=>{
-    const rows=db.bank().filter(row=>row.status==='pilot');
+    const rows=db.bank().filter(row=>row.status==='pilot'||(previewOwner(res)==='owner'&&row.status==='draft'&&canPreview(row)));
     res.json({skills:taxonomy.competencies.map(skill=>({...skill,available:pilot&&rows.some(row=>row.item.skill===skill.id)})),
       levels,topics:taxonomy.topics,options:rows.map(({item})=>({skill:item.skill,level:item.target_level_hint,topics:item.topic_ids})),
       modes:blueprints.modes.map(mode=>mode.id)});
@@ -79,11 +89,10 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
     if(!audio)throw new AppError(404,'Запись задания отсутствует.');
     res.json(audio);
   });
-  router.get('/history',(_req,res)=>res.json(db.history(student(res)).map(attempt=>db.summary(attempt))));
+  router.get('/history',(_req,res)=>res.json(db.history(student(res)).filter(attempt=>!attempt.preview||attempt.preview===previewOwner(res)).map(attempt=>db.summary(attempt))));
   router.post('/attempts',(req,res)=>{
     checkPilot();
-    if(isTeacher(res))throw new AppError(403,'Преподаватель назначает диагностику своему ученику.');
-    res.status(201).json(db.summary(db.create(student(res),form.parse(req.body),false)));
+    res.status(201).json(db.summary(db.create(student(res),form.parse(req.body),false,previewOwner(res))));
   });
   router.post('/assignments',(req,res)=>{
     checkPilot();requireTeacher(res);
@@ -91,11 +100,11 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
   });
   router.get('/attempts/:id',(req,res)=>{
     const attempt=db.attempt(student(res),req.params.id);
-    res.json({...db.summary(attempt),current:isTeacher(res)?null:db.present(attempt)});
+    res.json({...db.summary(attempt),current:isTeacher(res)&&!attempt.preview?null:db.present(attempt)});
   });
   router.post('/attempts/:id/responses',(req,res)=>{
     checkPilot();
-    if(isTeacher(res))throw new AppError(403,'Ответ сохраняется из кабинета ученика.');
+    if(isTeacher(res)&&!res.locals.diagnosticPreview)throw new AppError(403,'Ответ сохраняется из кабинета ученика.');
     const answer=z.object({slot:z.number().int().nonnegative(),requestId:z.uuid(),status:z.enum(['answered','skipped','unknown','technical']),
       text:z.string().trim().min(1).max(12000).optional(),audio:audioInput.optional(),consent:z.literal(true).optional(),providerConsent:z.boolean().optional()}).strict().parse(req.body);
     if(answer.audio&&!answer.consent)throw new AppError(400,'Подтвердите согласие на сохранение записи.');
@@ -107,7 +116,7 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
   });
   router.post('/attempts/:id/play',(req,res)=>{
     checkPilot();
-    if(isTeacher(res))throw new AppError(403,'Запись ученика открывается в сеансе.');
+    if(isTeacher(res)&&!res.locals.diagnosticPreview)throw new AppError(403,'Запись ученика открывается в сеансе.');
     const {slot}=z.object({slot:z.number().int().nonnegative()}).strict().parse(req.body);
     res.json(db.update(student(res),req.params.id,attempt=>{
       const current=db.current(attempt);
@@ -120,7 +129,7 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
   });
   router.post('/attempts/:id/transition',(req,res)=>{
     checkPilot();
-    if(isTeacher(res))throw new AppError(403,'Сеанс меняется из кабинета ученика.');
+    if(isTeacher(res)&&!res.locals.diagnosticPreview)throw new AppError(403,'Сеанс меняется из кабинета ученика.');
     const {action}=z.object({action:z.enum(['pause','resume','finish'])}).strict().parse(req.body);
     db.update(student(res),req.params.id,attempt=>{
       if(action==='pause'&&attempt.state==='running')attempt.state='paused';

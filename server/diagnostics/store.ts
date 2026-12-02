@@ -15,7 +15,16 @@ export type Answer={slot:number;requestId:string;status:'answered'|'skipped'|'un
   reviews?:{at:string;criteria:Record<string,number|null>;reason:string}[]};
 export type Form={modules:Item['skill'][];level:Item['target_level_hint'];topic?:string};
 export type Attempt={id:string;form:Form;items:{id:string;version:number;turn?:number}[];state:'assigned'|'running'|'paused'|'finished';
-  at:string;finishedAt?:string;answers:Answer[];replays:Record<number,number>;reviewRequested?:boolean};
+  at:string;preview?:string;finishedAt?:string;answers:Answer[];replays:Record<number,number>;reviewRequested?:boolean};
+
+export function canPreview(row:BankItem){
+  if(row.item.type==='voice_dialogue'){
+    const turns=row.item.scenario?.turns;
+    return turns?.length===5&&turns.length<=row.item.scenario!.max_turns&&turns.every((turn,index)=>
+      turn.state===['OPEN','GOAL','CONSTRAINT','OPTIONS','CONFIRM'][index]&&row.turnAudio?.[index]);
+  }
+  return row.item.stimulus?.kind!=='audio'||!!row.audio;
+}
 
 export class DiagnosticsStore{
   constructor(private db:DatabaseSync){
@@ -43,7 +52,7 @@ export class DiagnosticsStore{
   itemStats(id:string,version:number){
     this.item(id,version);
     const rows=this.db.prepare(`SELECT a.student_id, a.json FROM ele_attempts a
-      WHERE EXISTS (
+      WHERE json_extract(a.json,'$.preview') IS NULL AND EXISTS (
         SELECT 1 FROM json_each(a.json,'$.items')
         WHERE json_extract(value,'$.id')=? AND json_extract(value,'$.version')=?
       ) ORDER BY a.rowid`).all(id,version) as {student_id:string;json:string}[];
@@ -120,13 +129,13 @@ export class DiagnosticsStore{
     if(!row)throw new AppError(404,'Попытка не найдена.');
     return JSON.parse(row.json);
   }
-  create(student:string,form:Form,assigned:boolean){
+  create(student:string,form:Form,assigned:boolean,preview?:string){
     return this.transaction(()=>{
-      const history=this.history(student);
+      const history=this.history(student).filter(attempt=>attempt.preview===preview);
       if(history.filter(a=>a.state!=='finished').length>=10)throw new AppError(409,'Завершите или удалите одну из открытых попыток.');
       const seen=new Set(history.flatMap(a=>a.answers.map(answer=>a.items[answer.slot]?.id)));
       const latest=new Set<string>();
-      const candidates=this.bank().filter(row=>row.status==='pilot'&&row.item.target_level_hint===form.level&&
+      const candidates=this.bank().filter(row=>(row.status==='pilot'||(preview==='owner'&&row.status==='draft'&&canPreview(row)))&&row.item.target_level_hint===form.level&&
         (!form.topic||row.item.topic_ids.includes(form.topic))).filter(row=>{
         if(latest.has(row.item.id))return false;
         latest.add(row.item.id);return true;
@@ -146,7 +155,7 @@ export class DiagnosticsStore{
           :[{id:item.id,version:item.version}]);
       });
       if(!items.length)throw new AppError(409,'Для этой подборки пока нет проверенных заданий.');
-      const value:Attempt={id:randomUUID(),form,items,state:assigned?'assigned':'running',at:new Date().toISOString(),answers:[],replays:{}};
+      const value:Attempt={id:randomUUID(),form,items,preview,state:assigned?'assigned':'running',at:new Date().toISOString(),answers:[],replays:{}};
       this.db.prepare('INSERT INTO ele_attempts VALUES (?,?,?)').run(value.id,student,JSON.stringify(value));
       return value;
     });
@@ -179,7 +188,8 @@ export class DiagnosticsStore{
   }
   private historyItemWasSeen(attempt:Attempt,id:string){
     const rows=this.db.prepare(`SELECT a.json FROM ele_attempts a JOIN ele_attempts b ON b.student_id=a.student_id
-      WHERE b.id=? AND a.id<>? AND a.rowid<b.rowid`).all(attempt.id,attempt.id) as {json:string}[];
+      WHERE b.id=? AND a.id<>? AND a.rowid<b.rowid
+      AND json_extract(a.json,'$.preview') IS json_extract(b.json,'$.preview')`).all(attempt.id,attempt.id) as {json:string}[];
     return rows.some(row=>{const previous:Attempt=JSON.parse(row.json);return previous.answers.some(answer=>previous.items[answer.slot]?.id===id);});
   }
   answer(student:string,id:string,answer:Omit<Answer,'score'>){
@@ -207,7 +217,7 @@ export class DiagnosticsStore{
   }
   summary(attempt:Attempt){
     return {id:attempt.id,state:attempt.state,at:attempt.at,finishedAt:attempt.finishedAt,form:attempt.form,
-      answered:attempt.answers.length,total:attempt.items.length,reviewRequested:attempt.reviewRequested};
+      answered:attempt.answers.length,total:attempt.items.length,preview:!!attempt.preview,reviewRequested:attempt.reviewRequested};
   }
   report(attempt:Attempt,teacher:boolean){
     if(attempt.state!=='finished')throw new AppError(409,'Отчёт будет доступен после завершения.');

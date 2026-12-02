@@ -39,6 +39,16 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     assert.equal((await send('/diagnostics/catalog',pupil)).body.options.length,0);
     const form={modules:['REA'],level:'A1'};
     assert.equal((await send('/diagnostics/attempts',pupil,form)).status,409);
+    const preview=await send('/diagnostics/attempts',teacher,form,a.student.id);
+    assert.equal(preview.status,201);
+    assert.equal(preview.body.preview,true);
+    const previewPath='/diagnostics/attempts/'+preview.body.id;
+    assert.equal((await send(previewPath,pupil)).status,404);
+    assert.equal((await send('/diagnostics/history',pupil)).body.length,0);
+    assert.equal((await send(previewPath+'/responses',teacher,
+      {slot:0,requestId:randomUUID(),status:'answered',text:'1'},a.student.id)).status,200);
+    assert.equal((await send('/diagnostics/reports/'+preview.body.id,pupil)).status,404);
+
     const item=bank.body.find((row:{item:{id:string}})=>row.item.id==='REA-A1-001').item;
     assert.equal((await send('/diagnostics/bank/'+item.id+'/1',teacher,{status:'pilot',reviewed:true},undefined,'PATCH')).status,200);
     const assigned=await send('/diagnostics/assignments',teacher,form,a.student.id);
