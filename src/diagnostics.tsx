@@ -1,3 +1,4 @@
+import {PlacementTest} from './placement-test';
 import {DiagnosticsReading} from './diagnostics-reading';
 import {useEffect,useRef,useState} from 'react';
 import {useApp} from './context';
@@ -42,7 +43,7 @@ export function DiagnosticsPage(){
   const [busy,setBusy]=useState<Summary['form']['modules'][number]>();
   const teacher=meta.role==='teacher';
   useEffect(()=>{
-    if(!meta.diagnostics||view==='bank'||view==='attempt'||view==='reading')return;
+    if(!meta.diagnostics||view==='placement'||view==='bank'||view==='attempt'||view==='reading')return;
     let active=true;
     Promise.all([api<Catalog>('/diagnostics/catalog'),api<Summary[]>('/diagnostics/history'),api<{pilot:boolean}>('/diagnostics/settings')])
       .then(([catalog,history,settings])=>{if(active){setCatalog(catalog);setHistory(history);setPilot(settings.pilot);}})
@@ -51,6 +52,8 @@ export function DiagnosticsPage(){
   },[api,meta.diagnostics,view]);
   if(!meta.diagnostics)return <Panel><Empty>Диагностика пока недоступна.</Empty></Panel>;
   const home=()=>go('diagnostics');
+  if(view==='placement')return <PlacementTest id={id} back={home}
+    open={next=>go('diagnostics',{view:'placement',...(next?{id:next}:{})})}/>;
   if(view==='reading')return <DiagnosticsReading key={id??'reading'} id={id} back={home}
     open={next=>go('diagnostics',{view:'reading',...(next?{id:next}:{})})}/>;
   if(view==='bank'&&teacher&&!meta.colleague)return <DiagnosticBank back={home}/>;
@@ -69,6 +72,12 @@ export function DiagnosticsPage(){
     <SectionTitle eyebrow="" title="Diagnóstico ELE" description="Пилотная проверка навыков испанского"
       action={teacher&&!meta.colleague?<Button secondary onClick={()=>go('diagnostics',{view:'bank'})}>Банк заданий</Button>:undefined}/>
     {error&&<p role="alert">{error}</p>}
+    <Panel>
+      <h2>Тест на уровень испанского</h2>
+      <p>Грамматика и лексика. Сложность растёт от A1 до C2, а ориентировочный результат появляется в конце.</p>
+      <Button disabled={!pilot} onClick={()=>go('diagnostics',{view:'placement'})}>Открыть тест на уровень</Button>
+    </Panel>
+    <h2>Отдельные навыки</h2>
     <Panel>
       <p>Результаты показывают наблюдения по конкретным заданиям. Общий уровень A1–C2 в пилоте не выставляется.</p>
       {!pilot&&<Empty>Прохождение пилота пока выключено.</Empty>}

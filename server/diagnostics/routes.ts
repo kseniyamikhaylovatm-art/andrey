@@ -1,3 +1,4 @@
+import {placementRoutes} from './placement.js';
 import {ReadingPilot} from './rea.js';
 import {readingRoutes} from './rea-routes.js';
 import {Router,type Response} from 'express';
@@ -45,6 +46,7 @@ export function diagnosticsRoutes(store:Store,{enabled,pilot}:ReturnType<typeof 
   const db=enabled?new DiagnosticsStore(store.db):undefined;
   router.get('/settings',(_req,res)=>res.json({enabled,pilot:enabled&&pilot,calibrated:false,providers:enabled?providersAvailable():undefined}));
   if(!db)return router;
+  router.use('/placement',placementRoutes(store.db,pilot));
   router.use('/reading',readingRoutes(new ReadingPilot(store.db),pilot));
   const student=(res:Response):string=>res.locals.studentId;
   const checkPilot=()=>{if(!pilot)throw new AppError(409,'Прохождение пилота пока выключено.');};
