@@ -91,7 +91,13 @@ function StudentWorkspace({studentId,session,notify,expired,logout,roster}:{stud
   const cabinetTab=!teacher&&(['cabinet','progress','diagnostics'] as Tab[]).includes(tab);
   const activeTab=cabinetTab?'progress':tab;
   const Page=cabinetTab?StudentCabinet:components[tab],due=data.state.cards.filter(c=>c.enabled&&(c.seen===0||Date.parse(c.due)<=Date.now())).length;
-  const available=tabs.filter(({id})=>(id==='ready'||id==='edwise')?teacher:id==='diagnostics'?teacher&&data.meta.diagnostics:id!=='cabinet'||teacher),exportURL='/api/export?studentId='+encodeURIComponent(studentId);
+  const available=tabs.filter(({id})=>{
+    if(id==='speech'||id==='listening')return false;
+    if(id==='ready'||id==='edwise'||id==='cabinet')return teacher;
+    if(id==='diagnostics')return teacher&&data.meta.diagnostics;
+    return true;
+  });
+  const exportURL='/api/export?studentId='+encodeURIComponent(studentId);
   const balance=!teacher&&!balanceAcknowledged?paymentBalance(data.state):null;
   const dismissBalance=()=>setBalanceAcknowledged(true);
   return <AppContext.Provider value={{...data,api:client,uploadPdf:file=>uploadPdf(file,studentId),refresh,notify,go,run}}>{balance&&<Modal title="Остаток оплаченных уроков" close={dismissBalance}>

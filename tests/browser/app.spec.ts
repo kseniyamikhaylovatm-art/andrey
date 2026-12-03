@@ -16,12 +16,16 @@ test('study, conjugate, track lessons and retain progress after reload',async({p
  await page.getByRole('button',{name:'Добавить',exact:true}).click();await page.getByRole('dialog').getByRole('textbox').first().fill('Разговор о сёрфинге');await page.getByRole('button',{name:'Сохранить урок'}).click();
  await page.getByRole('combobox',{name:'Статус занятия Разговор о сёрфинге'}).selectOption('held');await expect(page.locator('.stat').filter({hasText:'Оплаченных осталось'}).locator('.stat-value')).toHaveText('11');
  await page.getByRole('combobox',{name:'Статус занятия Разговор о сёрфинге'}).selectOption('cancelled');await expect(page.locator('.stat').filter({hasText:'Оплаченных осталось'}).locator('.stat-value')).toHaveText('12');
- await page.getByRole('link',{name:'Слух',exact:true}).click();await expect(page.getByText('Полкило помидоров',{exact:false})).toHaveCount(0);await page.getByRole('textbox').fill('Покупатель хочет помидоры и апельсины.');await page.getByRole('button',{name:'Сравнить с образцом'}).click();await expect(page.getByText('Полкило помидоров',{exact:false})).toBeVisible();
+ await page.goto('/#listening');await expect(page.getByText('Полкило помидоров',{exact:false})).toHaveCount(0);await page.getByRole('textbox').fill('Покупатель хочет помидоры и апельсины.');await page.getByRole('button',{name:'Сравнить с образцом'}).click();await expect(page.getByText('Полкило помидоров',{exact:false})).toBeVisible();
  await page.getByRole('link',{name:'Прогресс',exact:true}).click();await expect(page.locator('.heatmap .heat-cell')).toHaveCount(84);expect(errors).toEqual([]);
 });
-test('all ten tabs work on a phone without horizontal overflow',async({page})=>{
+test('visible tabs work on a phone without horizontal overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/#plan');
- for(const [tab,heading] of [['Слова','Слова'],['Кабинет','Кабинет преподавателя'],['Автоматизация','Автоматизация'],['Глаголы','Глаголы без спешки'],['Речь','Ваш голос на испанском'],['Слух','Услышать и понять'],['Чтение','Чтение'],['Прогресс','Ваш испанский растёт'],['Оплата','Встречаемся и учимся'],['План','Сегодня']]){
+ await page.getByRole('button',{name:'Открыть меню'}).click();
+ const nav=page.getByRole('navigation',{name:'Основная навигация'});
+ for(const name of ['Речь','Слух'])await expect(nav.getByRole('link',{name,exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Закрыть меню'}).click();
+ for(const [tab,heading] of [['Слова','Слова'],['Кабинет','Кабинет преподавателя'],['Автоматизация','Автоматизация'],['Глаголы','Глаголы без спешки'],['Чтение','Чтение'],['Прогресс','Ваш испанский растёт'],['Оплата','Встречаемся и учимся'],['План','Сегодня']]){
   await page.getByRole('button',{name:'Открыть меню'}).click();await page.getByRole('link',{name:tab,exact:tab!=='Автоматизация'}).click();
   if(tab==='Глаголы')await page.getByRole('button',{name:'Закрыть',exact:true}).click();
   if(tab==='Чтение')await expect(page.getByRole('button',{name:'A1–A2',exact:true})).toBeVisible();else await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
