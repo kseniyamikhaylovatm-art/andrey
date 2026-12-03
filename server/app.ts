@@ -1,3 +1,4 @@
+import {installPlacementRelease} from './diagnostics/placement.js';
 import {fileURLToPath} from 'node:url';
 import {diagnosticsConfig} from './diagnostics/config.js';
 import {diagnosticsRoutes} from './diagnostics/routes.js';
@@ -65,6 +66,11 @@ export function createApp(store:Store) {
       if(!sameOrigin){res.status(403).json({error:'Запрос с другого сайта отклонён.'});return;}
     }
     next();
+  });
+  if(diagnostics.enabled)app.post('/api/placement-release/v2',express.raw({type:'application/json',limit:'1mb'}),(req,res)=>{
+    const signature=req.get('X-Placement-Signature');
+    if(!signature||!Buffer.isBuffer(req.body))throw new AppError(403,'Требуется подпись пакета.');
+    res.json(installPlacementRelease(store.db,req.body,signature));
   });
   app.use('/api/lesson-words/batch',express.json({limit:'16mb'}));
   if(diagnostics.enabled)app.use('/api/diagnostics',express.json({limit:'10mb'}));

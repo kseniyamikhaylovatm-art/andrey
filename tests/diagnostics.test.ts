@@ -32,6 +32,19 @@ test('pilot authorization, assignments, draft protection, idempotency, reports a
     const teacher=(await send('/login',undefined,{code:process.env.TEACHER_ACCESS_CODE})).cookie;
     const pupil=(await send('/login',undefined,{code:a.code})).cookie;
     const other=(await send('/login',undefined,{code:b.code})).cookie;
+    const oldPlacement={id:randomUUID(),finished:true,blocks:[{levelIndex:0,answers:Array(8).fill(null)}]};
+    const oldRow=JSON.stringify(oldPlacement);
+    store.db.prepare('INSERT INTO placement_v1 VALUES (?,?,?,?)').run(oldPlacement.id,a.student.id,'student',oldRow);
+    const placementRoot='/diagnostics/placement';
+    assert.deepEqual((await send(placementRoot+'/history',pupil)).body,[{
+      id:oldPlacement.id,mode:'general',target:null,finished:true,bankVersion:'v1',readOnly:true,
+    }]);
+    assert.deepEqual((await send(placementRoot+'/attempts/'+oldPlacement.id,pupil)).body.result.blocks,[{
+      level:'A1',correct:0,total:8,passed:false,
+    }]);
+    assert.equal((await send(placementRoot+'/attempts/'+oldPlacement.id,other)).status,404);
+    assert.deepEqual((await send(placementRoot+'/history',teacher,undefined,a.student.id)).body[0].readOnly,true);
+    assert.equal((store.db.prepare('SELECT json FROM placement_v1 WHERE id=?').get(oldPlacement.id) as {json:string}).json,oldRow);
     assert.equal((await send('/diagnostics/bank',pupil)).status,403);
     const bank=await send('/diagnostics/bank',teacher);
     assert.equal(bank.body.length,72);

@@ -52,7 +52,7 @@ export function DiagnosticsPage(){
   },[api,meta.diagnostics,view]);
   if(!meta.diagnostics)return <Panel><Empty>Диагностика пока недоступна.</Empty></Panel>;
   const home=()=>go('diagnostics');
-  if(view==='placement')return <PlacementTest id={id} back={home}
+  if(view==='placement')return <PlacementTest key={id??'placement'} id={id} back={home}
     open={next=>go('diagnostics',{view:'placement',...(next?{id:next}:{})})}/>;
   if(view==='reading')return <DiagnosticsReading key={id??'reading'} id={id} back={home}
     open={next=>go('diagnostics',{view:'reading',...(next?{id:next}:{})})}/>;
@@ -74,7 +74,7 @@ export function DiagnosticsPage(){
     {error&&<p role="alert">{error}</p>}
     <Panel>
       <h2>Тест на уровень испанского</h2>
-      <p>Грамматика и лексика. Сложность растёт от A1 до C2, а ориентировочный результат появляется в конце.</p>
+      <p>Грамматика, лексика, ситуации общения и чтение. Можно пройти общий тест A1–C2 или проверить один уровень.</p>
       <Button disabled={!pilot} onClick={()=>go('diagnostics',{view:'placement'})}>Открыть тест на уровень</Button>
     </Panel>
     <h2>Отдельные навыки</h2>

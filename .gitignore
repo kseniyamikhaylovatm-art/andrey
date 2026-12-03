@@ -7,3 +7,5 @@ playwright-report/
 *.log
 # REA answer keys are uploaded by the site owner and stored in the server database.
 server/diagnostics/rea-bank.json
+
+server/diagnostics/private-placement/
